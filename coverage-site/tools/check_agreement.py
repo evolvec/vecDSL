@@ -33,6 +33,7 @@ class Shown(HTMLParser):
         self.cells = cells
         self.construct = None
         self.capture = None
+        self.capture_tag = None
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
@@ -40,6 +41,7 @@ class Shown(HTMLParser):
             self.construct = attributes.get("data-construct")
         if "data-status" in attributes:
             self.capture = (attributes["data-vendor"], attributes["data-status"])
+            self.capture_tag = tag
             self.counts.setdefault(self.capture, []).append([self.page, ""])
         if "data-cell" in attributes:
             key = (attributes["data-vendor"], self.construct)
@@ -52,7 +54,7 @@ class Shown(HTMLParser):
             self.counts[self.capture][-1][1] += data
 
     def handle_endtag(self, tag):
-        if tag in ("td", "th"):
+        if self.capture and tag == self.capture_tag:
             self.capture = None
 
 
