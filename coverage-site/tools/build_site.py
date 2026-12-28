@@ -239,11 +239,83 @@ def load(workspace):
     return inputs, vendors, data, constructs, ordered, samples
 
 
+SCRIPT = """
+(function () {
+  var box = document.querySelector('[data-filter]');
+  if (!box) return;
+  var table = document.querySelector(box.getAttribute('data-filter'));
+  var search = box.querySelector('input[type=search]');
+  var chips = box.querySelectorAll('.chip');
+  var count = box.querySelector('.count');
+  var rows = table.tBodies[0].rows;
+  function pressed(group) {
+    var on = box.querySelector('.chip[data-group=' + group + '][aria-pressed=true]');
+    return on ? on.getAttribute('data-value') : '';
+  }
+  function apply() {
+    var text = search.value.trim().toLowerCase(), area = pressed('area'), status = pressed('status');
+    var shown = 0, header = null, headerShown = false;
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      if (row.classList.contains('area')) {
+        if (header && !headerShown) header.hidden = true;
+        header = row; headerShown = false; row.hidden = false;
+        if (area && row.getAttribute('data-area') !== area) { row.hidden = true; header = null; }
+        continue;
+      }
+      var ok = (!area || row.getAttribute('data-area') === area)
+        && (!text || row.getAttribute('data-construct').toLowerCase().indexOf(text) >= 0)
+        && (!status || row.getAttribute('data-row-status') === status);
+      row.hidden = !ok;
+      if (ok) { shown++; headerShown = true; }
+    }
+    if (header && !headerShown) header.hidden = true;
+    if (count) count.textContent = shown + ' of ' + box.getAttribute('data-total') + ' constructs';
+  }
+  search.addEventListener('input', apply);
+  for (var j = 0; j < chips.length; j++) chips[j].addEventListener('click', function () {
+    var group = this.getAttribute('data-group');
+    var same = this.getAttribute('aria-pressed') === 'true';
+    var all = box.querySelectorAll('.chip[data-group=' + group + ']');
+    for (var k = 0; k < all.length; k++) all[k].setAttribute('aria-pressed', 'false');
+    if (!same) this.setAttribute('aria-pressed', 'true');
+    apply();
+  });
+  apply();
+})();
+"""
+
+
+CHIP_LABELS = {"Schema definition statements": "Schema (DDL)", "Data manipulation statements": "Data (DML)",
+               "Operational statements": "Operational", "Query statements": "Queries",
+               "Structural concepts": "Structure", "Extension mechanism": "Extensions"}
+
+
+def chip_label(heading):
+    """A short label of an area for the filter chips."""
+    words = re.sub(r"\s*\(.*\)$", "", heading).strip()
+    return CHIP_LABELS.get(words, words)
+
+
+def toolbar(target, total, areas, statuses=False):
+    """The filter row above a table: a search box, one chip per area and, on a vendor page, one per status."""
+    chips = "".join(f'<button type="button" class="chip" data-group="area" data-value="area-{number}" aria-pressed="false">'
+                    f'{esc(chip_label(heading))}</button>' for number, heading, _ in areas)
+    if statuses:
+        chips += '<span class="sep"></span>' + "".join(
+            f'<button type="button" class="chip" data-group="status" data-value="{status}" aria-pressed="false">{status}</button>'
+            for status in STATUSES)
+    return (f'<div class="tools" data-filter="{target}" data-total="{total}">'
+            f'<input type="search" placeholder="Find a construct, for example create or hybrid" aria-label="Find a construct">'
+            f'{chips}<span class="count"></span></div>')
+
+
 class Writer:
     def __init__(self, out, date):
         self.out = out
         self.date = date
         self.files = {}
+        self.engines = []
 
     def add(self, relative, text):
         self.files[relative] = text.encode("utf-8")
@@ -251,8 +323,10 @@ class Writer:
     def page(self, relative, heading, body, wide=False):
         depth = relative.count("/")
         root = "../" * depth
-        nav = (f'<nav><a href="{root}index.html">Matrix</a> <a href="{root}about.html">About</a> '
-               f'<a href="{REPOSITORY}">Repository</a></nav>')
+        menu = "".join(f'<a href="{root}vendors/{vendor}.html">{vendor}</a>' for vendor in self.engines)
+        nav = (f'<nav><a href="{root}index.html#matrix">Matrix</a>'
+               f'<details><summary>Engines</summary><div class="menu">{menu}</div></details>'
+               f'<a href="{root}about.html">About</a> <a href="{REPOSITORY}">GitHub</a></nav>')
         self.add(relative, f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -262,11 +336,13 @@ class Writer:
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body{' class="wide"' if wide else ''}>
-<header>{nav}<p class="site">vecDSL Capability Matrix</p><h1>{esc(heading)}</h1></header>
+<header class="top"><a class="brand" href="{root}index.html">vecDSL<span>Capability Matrix</span></a>{nav}</header>
 <main>
+<h1>{esc(heading)}</h1>
 {body}
 </main>
-<footer>Generated {self.date} by build_site.py from the coverage indexes of the vecDSL runtime bundle.</footer>
+<footer><span>vecDSL Capability Matrix, specification 1.1, {self.date}</span><a href="{root}about.html">How it is produced</a><a href="{REPOSITORY}">GitHub</a></footer>
+<script>{SCRIPT}</script>
 </body>
 </html>
 """)
@@ -288,9 +364,33 @@ class Writer:
         (self.out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
-def count_cells(vendor, counts):
-    return "".join(f'<td class="num" data-vendor="{vendor}" data-status="{column}">{counts[column]}</td>'
-                   for column in COLUMNS)
+def engine_row(vendor, info, prefix):
+    """One row of the engines table on the start page."""
+    counts, rows = info["counts"], info["index"]["rows"]
+    tier_tag = f' <span class="tier">tier {info["tier"]}</span>' if info["tierSource"] else ""
+    runs = counts["native"] + counts["concealed"]
+    cells = "".join(f'<td class="num {column}" data-vendor="{vendor}" data-status="{column}">{counts[column]}</td>'
+                    for column in COLUMNS)
+    return (f'<tr><th scope="row"><a href="{prefix}{vendor}.html">{vendor}</a>{tier_tag}</th>'
+            f'<td class="num"><b>{runs}</b> <span class="of">of <span data-vendor="{vendor}" data-status="rows">{rows}</span></span></td>'
+            f'<td class="share">{bar(counts, rows)}</td>{cells}</tr>')
+
+
+def tiles(vendor, info):
+    """The figures at the top of an engine page."""
+    counts, rows = info["counts"], info["index"]["rows"]
+    items = [f'<div><dt data-vendor="{vendor}" data-status="rows">{rows}</dt><dd>constructs of the language</dd></div>']
+    items += [f'<div class="{status}"><dt data-vendor="{vendor}" data-status="{status}">{counts[status]}</dt>'
+              f'<dd>{status.replace("-", " ")}</dd></div>' for status in STATUSES]
+    items.append(f'<div><dt data-vendor="{vendor}" data-status="pending">{counts["pending"]}</dt><dd>pending</dd></div>')
+    return f'<dl class="figures">{"".join(items)}</dl><div class="wide-bar">{bar(counts, rows)}</div>'
+
+
+def bar(counts, rows):
+    """A thin bar with the share of each status, for the overview."""
+    parts = "".join(f'<i class="{status}" style="width:{100 * counts[status] / rows:.1f}%"></i>'
+                    for status in STATUSES if counts[status])
+    return f'<span class="bar" role="img" aria-label="{", ".join(f"{counts[s]} {s}" for s in STATUSES)}">{parts}</span>'
 
 
 def status_definitions(vendor, paragraphs):
@@ -343,22 +443,25 @@ def build(workspace, out, date, ci_run):
     writer = Writer(out, date)
     writer.add("style.css", (workspace / STYLESHEET).read_text(encoding="utf-8"))
     present = [vendor for vendor in vendors if data[vendor]]
+    writer.engines = present
 
-    legend = ('<p class="legend">Cells: <b>N</b> native, <b>C</b> concealed, <b>U</b> unsupported, <b>-</b> '
-              'not-applicable; <b>*</b> supported by the vendor, not generated yet (counted as pending); <b>+</b> a '
-              'part of the construct not generated yet. Definitions on the <a href="about.html">About</a> page.</p>')
+    legend = ('<p class="legend"><span class="key native">N</span> native <span class="key concealed">C</span> concealed '
+              '<span class="key unsupported">U</span> unsupported <span class="key not-applicable">-</span> not applicable '
+              '&nbsp; <b>*</b> supported by the engine, not generated yet (counted as pending); <b>+</b> a part of the '
+              'construct not generated yet. A letter leads to the calls and notes of that engine; a construct name to its '
+              'row across all engines. Definitions on the <a href="about.html">About</a> page.</p>')
     summary_rows = []
+    source_rows = []
     for vendor in vendors:
         if not data[vendor]:
-            summary_rows.append(f'<tr><th scope="row">{vendor}</th><td colspan="9">no coverage data</td></tr>')
+            summary_rows.append(f'<tr><th scope="row">{vendor}</th><td colspan="8">no coverage data</td></tr>')
             continue
         info = data[vendor]
         index = info["index"]
-        summary_rows.append(
-            f'<tr><th scope="row"><a href="vendors/{vendor}.html">{vendor}</a></th>'
-            f'<td class="num" data-vendor="{vendor}" data-status="rows">{index["rows"]}</td>'
-            f'{count_cells(vendor, info["counts"])}'
-            f'<td><code>{esc(index["source"])}</code><br><code class="hash">{index["sourceSha256"]}</code></td>'
+        summary_rows.append(engine_row(vendor, info, "vendors/"))
+        source_rows.append(
+            f'<tr><th scope="row">{vendor}</th><td><code>{esc(index["source"])}</code></td>'
+            f'<td><code class="hash">{index["sourceSha256"]}</code></td>'
             f'<td><a href="badges/{vendor}.svg">{vendor}.svg</a></td></tr>')
     head_names = "".join(f'<th scope="col" class="vendor"><a href="vendors/{v}.html">{v}</a></th>' for v in present)
     head_counts = "".join(
@@ -368,7 +471,8 @@ def build(workspace, out, date, ci_run):
         for column in COLUMNS)
     body_rows = []
     for number, heading, names in areas:
-        body_rows.append(f'<tr class="area"><th colspan="{len(present) + 1}" id="area-{number}">{inline(heading)}</th></tr>')
+        body_rows.append(f'<tr class="area" data-area="area-{number}"><th colspan="{len(present) + 1}" id="area-{number}">'
+                         f'{inline(heading)}</th></tr>')
         for construct in names:
             cells = []
             for vendor in present:
@@ -380,29 +484,46 @@ def build(workspace, out, date, ci_run):
                              f'title="{vendor}: {esc(status_text(entry, vendor))}">'
                              f'<a href="vendors/{vendor}.html#{slug(construct)}">'
                              f'{CODE[entry["status"]]}{MARK[entry["pending"]]}</a></td>')
-            body_rows.append(f'<tr data-construct="{esc(construct)}"><th scope="row">'
+            body_rows.append(f'<tr data-construct="{esc(construct)}" data-area="area-{number}"><th scope="row">'
                              f'<a href="constructs/{slug(construct)}.html">{esc(construct)}</a></th>{"".join(cells)}</tr>')
-    toc = " ".join(f'<a href="#area-{number}">{esc(heading)}</a>' for number, heading, _ in areas)
     writer.page("index.html", "Capability Matrix", f"""
-<p><a href="{REPOSITORY}">vecDSL</a> is a language for vector databases: one program runs on {len(present)} engines. This page
-shows what each engine supports, for each of the {len(constructs)} constructs of the language (specification 1.1).
+<p class="lead"><a href="{REPOSITORY}">vecDSL</a> is a domain-specific language for vector databases: one program runs on
+{len(present)} engines. This site shows what each engine supports, for each construct of the language.
 <b>Native</b> and <b>concealed</b> constructs run; a concealed one is composed from other calls. A program that uses an
-<b>unsupported</b> one is refused with the reason before anything is sent to the engine. A letter in the matrix leads to
-the calls, the source of the entry and the notes. Generated {date}.</p>
-<h2>Systems</h2>
-<table class="summary">
-<thead><tr><th scope="col">system</th><th scope="col">rows</th>
-{''.join(f'<th scope="col">{column}</th>' for column in COLUMNS)}<th scope="col">source and SHA-256</th>
-<th scope="col">badge</th></tr></thead>
+<b>unsupported</b> construct is refused with the reason before anything is sent to the engine.</p>
+<dl class="figures">
+<div><dt>{len(present)}</dt><dd>engines</dd></div>
+<div><dt>{len(constructs)}</dt><dd>constructs of the language</dd></div>
+<div><dt>{len(LANGUAGES)}</dt><dd>host languages: Python, TypeScript and Java</dd></div>
+<div><dt>{sum(data[v]["counts"]["native"] + data[v]["counts"]["concealed"] for v in present) * 100
+          // (len(present) * len(constructs))}%</dt><dd>of all engine and construct pairs run</dd></div>
+</dl>
+<h2 id="engines">Engines</h2>
+<p class="note">How much of the language each engine runs. Open an engine for the call behind every construct, the
+reference in its documentation and the test that covers it.</p>
+<table class="engines">
+<thead><tr><th scope="col">engine</th><th scope="col" class="num">runs</th><th scope="col" class="share">share of the language</th>
+{''.join(f'<th scope="col" class="num">{column}</th>' for column in COLUMNS)}</tr></thead>
 <tbody>
 {chr(10).join(summary_rows)}
 </tbody>
 </table>
-<p class="note">Pending counts the rows whose construct the system supports but the generator does not emit yet; such
-a row is not counted under its status. The same counts are printed by <code>vecdsl coverage</code>.</p>
-<h2>Matrix</h2>
-<p class="toc">{toc}</p>
+<p class="note">Pending counts the constructs the engine supports but the generator does not emit yet; such a row is not
+counted under its status. <code>vecdsl coverage</code> prints the same counts.</p>
+<details class="more"><summary>Where the numbers come from</summary>
+<p class="note">Each engine's coverage matrix is a file of the repository; the SHA-256 identifies the version these
+pages were built from. The badges are for README files.</p>
+<table class="sources">
+<thead><tr><th scope="col">engine</th><th scope="col">source</th><th scope="col">SHA-256</th><th scope="col">badge</th></tr></thead>
+<tbody>
+{chr(10).join(source_rows)}
+</tbody>
+</table>
+</details>
+<h2 id="matrix">Matrix</h2>
 {legend}
+{toolbar("table.matrix", len(constructs), areas)}
+<div class="scroll">
 <table class="matrix">
 <thead><tr><th scope="col">construct</th>{head_names}</tr>
 {head_counts}</thead>
@@ -410,6 +531,7 @@ a row is not counted under its status. The same counts are printed by <code>vecd
 {chr(10).join(body_rows)}
 </tbody>
 </table>
+</div>
 """, wide=True)
 
     for vendor in present:
@@ -417,45 +539,50 @@ a row is not counted under its status. The same counts are printed by <code>vecd
         index = info["index"]
         rows = []
         for number, heading, names in areas:
-            rows.append(f'<tr class="area"><th colspan="9">{inline(heading)}</th></tr>')
+            rows.append(f'<tr class="area" data-area="area-{number}"><th colspan="8">{inline(heading)}</th></tr>')
             for construct in names:
                 entry = info["entries"].get(construct)
                 if entry is None:
                     continue
                 notes = "" if entry["notes"] == entry["reason"] else inline(entry["notes"])
                 rows.append(
-                    f'<tr id="{slug(construct)}"><th scope="row"><a href="../constructs/{slug(construct)}.html">'
-                    f'{esc(construct)}</a></th><td class="{entry["status"]}">{esc(status_text(entry, vendor))}</td>'
+                    f'<tr id="{slug(construct)}" data-construct="{esc(construct)}" data-area="area-{number}" '
+                    f'data-row-status="{entry["status"]}"><th scope="row"><a href="../constructs/{slug(construct)}.html">'
+                    f'{esc(construct)}</a></th><td class="status {entry["status"]}">{esc(status_text(entry, vendor))}</td>'
                     f'<td>{inline(entry["reason"])}</td>'
                     + "".join(f'<td>{inline(entry["calls"][key])}</td>' for key, _ in LANGUAGES)
-                    + f'<td class="ref">{inline(entry["reference"])}</td><td>{esc(entry["test"])}</td>'
-                    f'<td>{notes}</td></tr>')
+                    + f'<td class="ref">{inline(entry["reference"])}</td>'
+                    f'<td class="notes">{notes}<div class="test">{esc(entry["test"])}</div></td></tr>')
         sample_links = ", ".join(f'<a href="../samples/{name}.html">{name}</a>' for name, _ in samples[vendor]) or "none"
         tier_line = f"<dt>Tier</dt><dd>Tier {info['tier']} ({esc(info['tierSource'])})</dd>" if info["tierSource"] else ""
         header = "\n".join(f"<p>{inline(paragraph)}</p>" for paragraph in info["header"])
         writer.page(f"vendors/{vendor}.html", vendor, f"""
-<table class="summary">
-<thead><tr><th scope="col">rows</th>{''.join(f'<th scope="col">{column}</th>' for column in COLUMNS)}</tr></thead>
-<tbody><tr><td class="num" data-vendor="{vendor}" data-status="rows">{index['rows']}</td>{count_cells(vendor, info['counts'])}</tr></tbody>
-</table>
-<p><img src="../badges/{vendor}.svg" alt="coverage badge of {vendor}"></p>
-<dl>
+{tiles(vendor, info)}
+<dl class="facts">
 {tier_line}
-<dt>Source</dt><dd><code>{esc(index['source'])}</code>, SHA-256 <code class="hash">{index['sourceSha256']}</code></dd>
 <dt>Sample programs</dt><dd>{sample_links}</dd>
+<dt>Badge</dt><dd><img src="../badges/{vendor}.svg" alt="coverage badge of {vendor}"></dd>
 </dl>
-<h2>Versions and statuses, from COVERAGE.md</h2>
+<details class="more"><summary>Versions of {vendor} these pages describe, and how the statuses were decided</summary>
 {header}
-<h2>Constructs</h2>
-<p class="note">Notes are shown where they say more than the reason.</p>
+<p class="note">Source: <code>{esc(index['source'])}</code>, SHA-256 <code class="hash">{index['sourceSha256']}</code>.</p>
+</details>
+<h2 id="constructs">Constructs</h2>
+<p class="note">Every construct of the language with its status on {vendor}, the call the generated code makes in each
+host language, the reference in the engine's documentation and the test that covers it. Notes are shown where they say
+more than the reason.</p>
+{toolbar("table.rows", index['rows'], areas, statuses=True)}
+<div class="scroll">
 <table class="rows">
+<colgroup><col class="c-construct"><col class="c-status"><col class="c-reason"><col class="c-call"><col class="c-call"><col class="c-call"><col class="c-ref"><col class="c-notes"></colgroup>
 <thead><tr><th scope="col">construct</th><th scope="col">status</th><th scope="col">reason</th>
 {''.join(f'<th scope="col">{label} call</th>' for _, label in LANGUAGES)}<th scope="col">reference</th>
-<th scope="col">test</th><th scope="col">notes</th></tr></thead>
+<th scope="col">notes and test</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody>
 </table>
+</div>
 """, wide=True)
         for name, text in samples[vendor]:
             numbered = "\n".join(f'<span class="ln">{number:4d}</span> {esc(line)}'
@@ -480,7 +607,7 @@ a row is not counted under its status. The same counts are printed by <code>vecd
                 continue
             tally[cell(entry)] += 1
             rows.append(f'<tr><th scope="row"><a href="../vendors/{vendor}.html#{slug(construct)}">{vendor}</a></th>'
-                        f'<td class="{entry["status"]}">{esc(status_text(entry, vendor))}</td>'
+                        f'<td class="status {entry["status"]}">{esc(status_text(entry, vendor))}</td>'
                         f'<td>{inline(entry["notes"] if entry["reason"].endswith(" ...") else entry["reason"])}</td></tr>')
         feature = f"<dt>Feature</dt><dd><code>{esc(first['feature'])}</code></dd>" if first["feature"] else ""
         writer.page(f"constructs/{slug(construct)}.html", construct, f"""
@@ -488,16 +615,17 @@ a row is not counted under its status. The same counts are printed by <code>vecd
 <dt>Area</dt><dd>{esc(area_of[construct])}</dd>
 <dt>Metamodel class</dt><dd><code>{esc(first['eClass'])}</code></dd>{feature}
 <dt>Grammar rule</dt><dd><code>{esc(first['rule'])}</code></dd>
-<dt>Across the systems</dt><dd>{', '.join(f'{column} {tally[column]}' for column in COLUMNS)}</dd>
+<dt>Across the engines</dt><dd>{', '.join(f'{column} {tally[column]}' for column in COLUMNS)}</dd>
 </dl>
-<table class="rows">
-<thead><tr><th scope="col">system</th><th scope="col">status</th><th scope="col">reason</th></tr></thead>
+<table class="rows short">
+<colgroup><col class="c-construct"><col class="c-status"><col></colgroup>
+<thead><tr><th scope="col">engine</th><th scope="col">status</th><th scope="col">reason</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody>
 </table>
-<p class="note">The reason is the index's; where the index cut it at 200 characters, the full notes of COVERAGE.md are
-shown. References, calls and tests are on each system's page, linked from the system's name.</p>
+<p class="note">Reasons are kept to 200 characters; where one was cut, the full note is shown. The calls, references
+and tests are on each engine's page, linked from the engine's name.</p>
 """)
 
     definitions = status_definitions(present[0], data[present[0]]["header"])
