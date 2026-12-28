@@ -1,0 +1,10 @@
+{
+  "sample": "chroma_full",
+  "target": "duckdb",
+  "targetsClause": "targets [ duckdb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 99, "column": 17}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "temurin": {
+    "version": "21.0.13+9",
+    "release": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%2B9/",
+    "note": "the same Temurin release as the Python toolchain wheel; each asset has a .sha256.txt beside it"
+  },
+  "platforms": {
+    "linux-x64": {"os": "linux", "cpu": "x64", "libc": "glibc", "asset": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz", "runner": "ubuntu-24.04", "removed": ["lib/libjsound.so"]},
+    "linux-arm64": {"os": "linux", "cpu": "arm64", "libc": "glibc", "asset": "OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13_9.tar.gz", "runner": "ubuntu-24.04-arm", "removed": ["lib/libjsound.so"]},
+    "darwin-x64": {"os": "darwin", "cpu": "x64", "asset": "OpenJDK21U-jdk_x64_mac_hotspot_21.0.13_9.tar.gz", "runner": "macos-13", "removed": []},
+    "darwin-arm64": {"os": "darwin", "cpu": "arm64", "asset": "OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13_9.tar.gz", "runner": "macos-14", "removed": []},
+    "win32-x64": {"os": "win32", "cpu": "x64", "asset": "OpenJDK21U-jdk_x64_windows_hotspot_21.0.13_9.zip", "runner": "windows-2022", "removed": []}
+  }
+}

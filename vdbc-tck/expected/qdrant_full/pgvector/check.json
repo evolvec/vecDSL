@@ -1,0 +1,12 @@
+{
+  "sample": "qdrant_full",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 162, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 174, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 182, "column": 14}
+  ]
+}

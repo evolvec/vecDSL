@@ -1,0 +1,23 @@
+{
+  "sample": "weaviate_full",
+  "target": "chroma",
+  "targetsClause": "targets [ chroma ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no generation API (its queries return records)", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no analyzers: the document is indexed by a fixed full-text index", "line": 18, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no collection aliases", "line": 26, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no collection aliases", "line": 46, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no collection aliases", "line": 46, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma maintains its indexes with every write and has no rebuild call", "line": 68, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server ranks by vector distance only (its executor does not implement the Search API, which ranks BM25 and sparse vectors in Chroma Cloud).", "line": 76, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server ranks by vector distance only (its executor does not implement the Search API, which ranks BM25 and sparse vectors in Chroma Cloud).", "line": 78, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no generation API (its queries return records)", "line": 93, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no generation API (its queries return records)", "line": 95, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma loads HNSW segments on demand and has no release call", "line": 118, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no collection aliases", "line": 130, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no snapshot or backup API (a server keeps its data in its persist path)", "line": 134, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no snapshot or backup API (a server keeps its data in its persist path)", "line": 142, "column": 15}
+  ]
+}

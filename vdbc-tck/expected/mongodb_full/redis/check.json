@@ -1,0 +1,14 @@
+{
+  "sample": "mongodb_full",
+  "target": "redis",
+  "targetsClause": "targets [ redis ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis does not validate document values (JSON documents have no constraints)", "line": 55, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: the Query Engine has fixed limits (1024 attributes per index, 128 of them TEXT) and no per-index limit settings", "line": 69, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis keys carry no version number, and the generator adds no version field (WATCH protects a write only within one client's read-modify-write)", "line": 125, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source keeps data in memory and persists it with RDB and AOF files configured on the server", "line": 225, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: the program targets one Redis Open Source server; replication (REPLICAOF) and Redis Cluster are configured on the servers, not by a client", "line": 248, "column": 5}
+  ]
+}

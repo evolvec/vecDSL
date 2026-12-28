@@ -1,0 +1,112 @@
+# API, SPI, schema and protocol compatibility (D36; vdbc/COMPATIBILITY.md). The job "api" compares every
+# contract of the inventory with the base of the change (the pull request's base, or the commit before a push) and with
+# the committed baselines under vdbc/api/baseline: a breaking difference that vdbc/api/baseline/announced.json does not
+# announce fails, an additive one passes. It also checks the compatibility matrix and the TCK adapter document against
+# the runner, and runs the tool's unit tests, which prove a synthetic breaking and a synthetic additive change for each
+# contract. The job "api-live" builds the vecdsl-cli jar and checks the CLI contract and the serve protocol against the
+# running process.
+name: API
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: "21"
+  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.11"
+
+jobs:
+  api:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: npm ci --prefix vdbc/api/check --no-audit --no-fund
+      - name: unit tests (synthetic breaking and additive change per contract)
+        env:
+          VDBC_API_TESTS_STRICT: "0"
+        run: python -m unittest discover -s vdbc/api/check/tests -v
+      - name: contracts against the base and the committed baselines
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=HEAD~1
+          if [ "$EVENT" = "pull_request" ] && [ -n "$PR_BASE" ]; then
+            base=$(git merge-base "$PR_BASE" HEAD)
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            if git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then base=$BEFORE; fi
+          fi
+          echo "base: $base"
+          python vdbc/api/check/api_check.py check --base-rev "$base"
+      - name: compatibility matrix
+        run: python vdbc/api/check/api_check.py matrix
+      - name: TCK adapter document against the runner
+        run: python vdbc/api/check/api_check.py live
+
+  api-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - run: npm ci --prefix vdbc/api/check --no-audit --no-fund
+      - name: build the vecdsl-cli jar
+        run: (cd vecdsl-cli && timeout 1800 mvn -B -q -DskipTests package)
+      - name: CLI contract and serve protocol against the jar
+        env:
+          VECDSL_CLI_JAR: ${{ github.workspace }}/vecdsl-cli/target/vecdsl-cli.jar
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base=HEAD~1
+          if [ "$EVENT" = "pull_request" ] && [ -n "$PR_BASE" ]; then base=$(git merge-base "$PR_BASE" HEAD); fi
+          python vdbc/api/check/api_check.py --strict check --contract cli --base-rev "$base"
+          python vdbc/api/check/api_check.py --strict live
+      - name: unit tests, no contract skipped
+        env:
+          VECDSL_CLI_JAR: ${{ github.workspace }}/vecdsl-cli/target/vecdsl-cli.jar
+          VDBC_API_TESTS_STRICT: "1"
+        run: python -m unittest discover -s vdbc/api/check/tests

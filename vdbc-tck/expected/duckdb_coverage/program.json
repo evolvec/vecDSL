@@ -1,0 +1,1 @@
+{"name": "duckdb_coverage", "kind": "sample", "program": "spec/conformance/duckdb_coverage/program.vecDSL", "ir": "spec/conformance/duckdb_coverage/ir.json", "diagnostics": "spec/conformance/duckdb_coverage/diagnostics.json", "targets": ["duckdb"], "irHash": "a7fc2332394e679006c639eeaf2f5934319e222ad4955261739b243b1d8ccfc1"}

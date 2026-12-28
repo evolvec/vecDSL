@@ -1,0 +1,27 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "pgvector",
+  "statements": [
+    {"label": "connectRoot", "statement": "Method Create", "line": 7, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"label": "dropShelf", "statement": "Method Drop", "line": 9, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"label": "createShelf", "statement": "Method Create", "line": 11, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept VectorIndex", "native"]]},
+    {"label": "loadShelf", "statement": "Method Load", "line": 21, "constructs": [["Method Load", "native"], ["Load.name", "not-applicable"], ["Load.collection", "native"]]},
+    {"label": "shelfCount", "statement": "Method Count", "line": 23, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {"label": "inStock", "statement": "Method Count", "line": 25, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"label": "nearest", "statement": "Method VectorSearch", "line": 27, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]},
+    {"label": "nearestInStock", "statement": "Method VectorSearch", "line": 29, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]},
+    {"label": "bySku", "statement": "Method GetById", "line": 31, "constructs": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]},
+    {"label": "shelfScroll", "statement": "Method Scroll", "line": 33, "constructs": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.output", "native"]]},
+    {"label": "refreshLater", "statement": "Method RefreshExternal", "line": 35, "constructs": [["Method RefreshExternal", "unsupported"], ["RefreshExternal.name", "not-applicable"], ["RefreshExternal.collection", "unsupported"], ["RefreshExternal.async", "unsupported"]]},
+    {"label": "refreshNow", "statement": "Method RefreshExternal", "line": 37, "constructs": [["Method RefreshExternal", "unsupported"], ["RefreshExternal.name", "not-applicable"], ["RefreshExternal.collection", "unsupported"]]},
+    {"label": "countAfterRefresh", "statement": "Method Count", "line": 39, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {"label": "describeShelf", "statement": "Method Describe", "line": 41, "constructs": [["Method Describe", "native"], ["Describe.name", "not-applicable"], ["Describe.collection", "native"]]},
+    {"label": "dropAccessBefore", "statement": "Method Drop", "line": 43, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"label": "createAccess", "statement": "Method Create", "line": 45, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept AuthConfig", "concealed"], ["Concept RoleBinding", "native"]]},
+    {"label": "dropWriter", "statement": "Method Drop", "line": 50, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"label": "createShop", "statement": "Method Create", "line": 52, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorDatabase", "concealed"], ["Concept Connection", "native"], ["Concept AuthConfig", "concealed"], ["Concept RoleBinding", "native"]]},
+    {"label": "dropReaderAuth", "statement": "Method Drop", "line": 59, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"label": "dropAccess", "statement": "Method Drop", "line": 61, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"label": "dropShelfAgain", "statement": "Method Drop", "line": 63, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]}
+  ]
+}

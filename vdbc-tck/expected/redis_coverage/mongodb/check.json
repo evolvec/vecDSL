@@ -1,0 +1,16 @@
+{
+  "sample": "redis_coverage",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: $vectorSearch returns no score details (explain describes the query plan, not the score)", "line": 36, "column": 84},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 38, "column": 89},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 82, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: maximal marginal relevance compares the hits' vectors with a query vector, which a text query has not", "line": 84, "column": 74},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 103, "column": 58},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 136, "column": 72},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger compacts collection files and has no segments", "line": 212, "column": 47}
+  ]
+}

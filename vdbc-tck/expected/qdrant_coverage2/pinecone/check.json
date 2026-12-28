@@ -1,0 +1,27 @@
+{
+  "sample": "qdrant_coverage2",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no grouping", "line": 31, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no grouping", "line": 33, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: see group-by", "line": 33, "column": 96},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no grouping", "line": 35, "column": 88},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no grouping", "line": 37, "column": 82},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: see group-by", "line": 37, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no grouping", "line": 39, "column": 65},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: see group-by", "line": 39, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no grouping", "line": 44, "column": 78},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: see group-by", "line": 44, "column": 89},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 50, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 53, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 56, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 58, "column": 62},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 63, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 69, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no grouping", "line": 69, "column": 96},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: see group-by", "line": 69, "column": 107}
+  ]
+}

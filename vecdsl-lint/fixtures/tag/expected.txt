@@ -1,0 +1,10 @@
+fixtures/tag/Catalog.java:26:72: error org.eclipse.xtext.diagnostics.Diagnostic.Syntax no viable alternative at input 'colections'
+fixtures/tag/catalog.ts:27:13: error VL001 the vecdsl tag refuses this interpolation, in a name, keyword or other non-value position: it binds every ${...} as a parameter and only a value (Literal) position takes one
+fixtures/tag/catalog.ts:27:33: error org.eclipse.xtext.diagnostics.Diagnostic.Syntax no viable alternative at input 'eq'
+fixtures/tag/catalog.ts:27:49: error VL001 the vecdsl tag refuses this interpolation, inside a string literal; interpolate the whole value instead: it binds every ${...} as a parameter and only a value (Literal) position takes one
+fixtures/tag/catalog.ts:28:21: error VL001 the vecdsl tag refuses this interpolation, in a name, keyword or other non-value position: it binds every ${...} as a parameter and only a value (Literal) position takes one
+fixtures/tag/catalog.ts:28:39: error VL001 the vecdsl tag refuses this interpolation, in a name, keyword or other non-value position: it binds every ${...} as a parameter and only a value (Literal) position takes one
+fixtures/tag/catalog.ts:28:74: error org.eclipse.xtext.diagnostics.Diagnostic.Syntax no viable alternative at input 'output'
+fixtures/tag/catalog.ts:28:92: error org.eclipse.xtext.diagnostics.Diagnostic.Syntax no viable alternative at input ']'
+fixtures/tag/catalog.ts:41:65: error org.eclipse.xtext.diagnostics.Diagnostic.Linking Couldn't resolve reference to VectorField 'embeding'.
+2 files, 6 fragments, 9 errors, 0 warnings

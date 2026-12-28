@@ -1,0 +1,16 @@
+{
+  "sample": "vespa_coverage2",
+  "target": "chroma",
+  "targetsClause": "targets [ chroma ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma metadata has no nested elements", "line": 27, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma metadata has no nested elements", "line": 29, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma metadata has no nested elements", "line": 31, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma metadata has no nested elements", "line": 33, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server stores full-precision HNSW graphs", "line": 54, "column": 47},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server stores full-precision HNSW graphs", "line": 57, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server stores full-precision HNSW graphs", "line": 60, "column": 48}
+  ]
+}

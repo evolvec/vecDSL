@@ -1,0 +1,12 @@
+{
+  "sample": "lancedb_full",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch searches the current state of an index (a point in time pins a state for paging, not a past one)", "line": 286, "column": 35},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch searches the current state of an index (a point in time pins a state for paging, not a past one)", "line": 288, "column": 46},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch searches the current state of an index (a point in time pins a state for paging, not a past one)", "line": 318, "column": 50}
+  ]
+}

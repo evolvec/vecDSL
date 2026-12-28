@@ -1,0 +1,56 @@
+# The public pages: the Capability Matrix (coverage-site/), and packages.html, which pip reads the files of the releases
+# from. Runs when a release is published, or by hand. In a private repository it is skipped. It needs
+# Settings > Pages > Source "GitHub Actions", and in the environment github-pages a rule that lets the tags v* deploy,
+# because a published release runs on its tag.
+name: Pages
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -I coverage-site/tools/build_site.py --workspace .
+      - run: python -I coverage-site/tools/build_site.py --workspace . --check
+      - name: packages.html, from the checksums of every published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir sums
+          for tag in $(gh release list --exclude-drafts --limit 100 --json tagName --jq '.[].tagName'); do
+            gh release download "$tag" --pattern SHA256SUMS --dir "sums/$tag" || echo "$tag has no SHA256SUMS"
+          done
+          python ci/release_files.py page sums coverage-site/site/packages.html || echo "no Python package in a release yet"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: coverage-site/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,22 @@
+{
+  "sample": "elasticsearch_full",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: the Atlas Local image runs one mongod as a single-node replica set; more members and shards are server deployments, not database commands", "line": 209, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger evicts cached data by itself, and MongoDB has no command that loads or evicts a collection", "line": 214, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger reads documents and indexes into its cache when they are accessed, and MongoDB has no command that loads or evicts a collection", "line": 216, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger compacts collection files and has no segments", "line": 220, "column": 45},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 252, "column": 90},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: the text operator matches any or all terms (matchCriteria), and compound minimumShouldMatch counts clauses, not the terms of one query", "line": 260, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 272, "column": 82},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 299, "column": 61},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 326, "column": 89},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 390, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 394, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: snapshots; MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 398, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 402, "column": 13}
+  ]
+}

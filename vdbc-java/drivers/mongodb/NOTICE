@@ -1,0 +1,10 @@
+vecDSL
+Copyright 2025-2026 Elena Akik
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Developed as part of a doctoral thesis at the Faculty of Technical Sciences, University of Novi Sad.
+
+The classes org.ftn.vecdsl.vdbc.driver.mongodb.runtime.MongodbRuntime and org.ftn.vecdsl.vdbc.driver.mongodb.runtime.Shapes
+are the runtime library and the shared result-shape module the vecDSL generator writes for mongodb
+(org.ftn.vecDSL/src/org/ftn/vecDSL/generator/mongodb/java and generator/common/shapes/java), byte for byte apart from
+their package line (vdbc-java/drivers/tools/sync_runtime.py).

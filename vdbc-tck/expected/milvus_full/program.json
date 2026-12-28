@@ -1,0 +1,1 @@
+{"name": "milvus_full", "kind": "sample", "program": "spec/conformance/milvus_full/program.vecDSL", "ir": "spec/conformance/milvus_full/ir.json", "diagnostics": "spec/conformance/milvus_full/diagnostics.json", "targets": ["milvus"], "irHash": "a0dac6ad3caf49a23cdb7cfc7d59432fddf94f9a7a66dc5d46f27828c1d0ebc1"}

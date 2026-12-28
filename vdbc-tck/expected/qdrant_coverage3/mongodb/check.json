@@ -1,0 +1,12 @@
+{
+  "sample": "qdrant_coverage3",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: the Atlas Local image runs one mongod as a single-node replica set; more members and shards are server deployments, not database commands", "line": 18, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 29, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 33, "column": 12}
+  ]
+}

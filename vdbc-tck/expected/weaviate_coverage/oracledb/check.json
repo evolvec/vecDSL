@@ -1,0 +1,17 @@
+{
+  "sample": "weaviate_coverage",
+  "target": "oracledb",
+  "targetsClause": "targets [ oracledb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: generated Oracle programs call no generative model", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle has no reranking model in the database for generated programs", "line": 12, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle explains query plans (EXPLAIN PLAN), not scores", "line": 47, "column": 78},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle has no reranking model in the database for generated programs", "line": 49, "column": 84},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle explains query plans (EXPLAIN PLAN), not scores", "line": 62, "column": 58},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle has no reranking model in the database for generated programs", "line": 67, "column": 64},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: generated Oracle programs call no generative model (DBMS_VECTOR_CHAIN.UTL_TO_GENERATE_TEXT needs a third-party provider and credentials)", "line": 109, "column": 18},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: generated Oracle programs call no generative model (DBMS_VECTOR_CHAIN.UTL_TO_GENERATE_TEXT needs a third-party provider and credentials)", "line": 112, "column": 18}
+  ]
+}

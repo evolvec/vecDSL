@@ -1,0 +1,23 @@
+{
+  "sample": "lancedb_full",
+  "target": "duckdb",
+  "targetsClause": "targets [ duckdb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 122, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 123, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 129, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 131, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 136, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 139, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 141, "column": 38},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the vss extension indexes FLOAT[n] arrays only (\"Only vectors consisting of FLOATs (32-bit, single precision) are supported\"), and DuckDB has no half-precision, binary or sparse vector type with dista ...", "line": 150, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the vss extension indexes FLOAT[n] arrays only (\"Only vectors consisting of FLOATs (32-bit, single precision) are supported\"), and DuckDB has no half-precision, binary or sparse vector type with dista ...", "line": 160, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 181, "column": 22},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 183, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB reads the current committed state and keeps no queryable history of a table", "line": 286, "column": 35},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB reads the current committed state and keeps no queryable history of a table", "line": 288, "column": 46},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB reads the current committed state and keeps no queryable history of a table", "line": 318, "column": 50}
+  ]
+}

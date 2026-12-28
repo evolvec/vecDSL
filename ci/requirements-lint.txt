@@ -1,0 +1,3 @@
+# The linters of ci/ruff.sh and ci/shellcheck.sh. A new version can report new findings: raise it in a change of its own.
+ruff==0.17.8
+shellcheck-py==0.12.0.1

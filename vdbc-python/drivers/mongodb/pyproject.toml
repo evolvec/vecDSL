@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecdsl-driver-mongodb"
+version = "0.1.0"
+description = "VDBC 0.1 vendor driver for MongoDB with MongoDB Search and Vector Search (mongod and mongot, the Atlas Local image) through PyMongo: executes vecDSL programs through the vecdsl core"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Elena Akik" }]
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["vecdsl>=0.2.0,<0.3", "pymongo>=4.20.0,<4.21"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.13", "pytest>=8"]
+
+[project.entry-points."vecdsl.drivers"]
+mongodb = "vecdsl_driver_mongodb:driver"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["vecdsl_driver_mongodb"]
+py-modules = ["vecdsl_mongodb_runtime", "vecdsl_shapes"]
+
+[tool.setuptools.package-data]
+vecdsl_driver_mongodb = ["py.typed"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["vecdsl_mongodb_runtime", "vecdsl_shapes", "pymongo", "pymongo.*", "bson", "bson.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

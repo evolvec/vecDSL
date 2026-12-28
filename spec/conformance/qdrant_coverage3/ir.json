@@ -1,0 +1,1016 @@
+{
+  "vecdsl-ir": "1.1",
+  "program": {
+    "$type": "Script",
+    "name": "qdrantCoverage3",
+    "targets": ["qdrant"],
+    "version": "1.0",
+    "hostLanguage": null,
+    "description": "The Qdrant coverage sample: a shard snapshot of every shard of a two-shard collection (Snapshot.scope shard), listed and dropped; the max_size and vector_dim field limits beside array_len, checked before each write; on a fresh server, which the program leaves as found",
+    "createdAt": null,
+    "lastModifiedAt": null,
+    "hints": [],
+    "provenance": null,
+    "parameters": [],
+    "methods": [
+      {
+        "$type": "Create",
+        "name": "connectLocal",
+        "target": null,
+        "definition": {
+          "$type": "Connection",
+          "name": "local",
+          "description": null,
+          "host": null,
+          "port": null,
+          "uri": "http://localhost:6333",
+          "localPath": null,
+          "inMemory": false,
+          "grpcPort": 6334,
+          "apiKey": null,
+          "username": null,
+          "password": null,
+          "token": null,
+          "tls": false,
+          "cloud": null,
+          "region": null,
+          "project": null,
+          "databaseName": null,
+          "deployment": null,
+          "timeoutMillis": null,
+          "extensions": {}
+        },
+        "ifNotExists": false,
+        "nested": []
+      },
+      {
+        "$type": "Drop",
+        "name": "dropNotes",
+        "target": "shelfCluster.notes",
+        "ifExists": true
+      },
+      {
+        "$type": "Create",
+        "name": "createShelf",
+        "target": null,
+        "definition": {
+          "$type": "Cluster",
+          "name": "shelfCluster",
+          "description": null,
+          "extensions": {},
+          "collections": [
+            {
+              "$type": "VectorCollection",
+              "name": "notes",
+              "description": null,
+              "cluster": null,
+              "dynamic": false,
+              "autoId": false,
+              "idType": null,
+              "ttlSeconds": null,
+              "ttlField": null,
+              "consistency": null,
+              "embeddingModel": null,
+              "generativeModel": null,
+              "tags": [],
+              "deletionProtection": false,
+              "external": null,
+              "primaryKey": "shelfCluster.notes.id",
+              "defaultPartition": null,
+              "extensions": {},
+              "analyzers": [],
+              "fields": [
+                {
+                  "$type": "PayloadField",
+                  "name": "id",
+                  "description": null,
+                  "nullable": false,
+                  "limits": [],
+                  "extensions": {},
+                  "type": "int",
+                  "maxLength": null,
+                  "elementType": null,
+                  "nested": false,
+                  "defaultValue": null,
+                  "partitionKey": false,
+                  "documentBody": false,
+                  "fullText": false,
+                  "analyzer": null,
+                  "subFields": []
+                },
+                {
+                  "$type": "PayloadField",
+                  "name": "body",
+                  "description": null,
+                  "nullable": false,
+                  "limits": [
+                    {
+                      "$type": "FieldLimit",
+                      "name": "bodySize",
+                      "description": null,
+                      "value": 24,
+                      "type": "max_size"
+                    }
+                  ],
+                  "extensions": {},
+                  "type": "varchar",
+                  "maxLength": null,
+                  "elementType": null,
+                  "nested": false,
+                  "defaultValue": null,
+                  "partitionKey": false,
+                  "documentBody": false,
+                  "fullText": false,
+                  "analyzer": null,
+                  "subFields": []
+                },
+                {
+                  "$type": "PayloadField",
+                  "name": "tags",
+                  "description": null,
+                  "nullable": false,
+                  "limits": [
+                    {
+                      "$type": "FieldLimit",
+                      "name": "tagLimit",
+                      "description": null,
+                      "value": 3,
+                      "type": "array_len"
+                    }
+                  ],
+                  "extensions": {},
+                  "type": "array",
+                  "maxLength": null,
+                  "elementType": "varchar",
+                  "nested": false,
+                  "defaultValue": null,
+                  "partitionKey": false,
+                  "documentBody": false,
+                  "fullText": false,
+                  "analyzer": null,
+                  "subFields": []
+                },
+                {
+                  "$type": "VectorField",
+                  "name": "embedding",
+                  "description": null,
+                  "nullable": false,
+                  "limits": [
+                    {
+                      "$type": "FieldLimit",
+                      "name": "dimLimit",
+                      "description": null,
+                      "value": 4,
+                      "type": "vector_dim"
+                    }
+                  ],
+                  "extensions": {},
+                  "type": "float_vector",
+                  "dimension": 4,
+                  "metric": "cosine",
+                  "normalized": false,
+                  "multiVector": false,
+                  "comparator": null,
+                  "modifier": null,
+                  "model": null,
+                  "sourceFields": [],
+                  "onDisk": false,
+                  "index": null,
+                  "$norm": {
+                    "name": "embedding",
+                    "index": null
+                  }
+                }
+              ],
+              "indexes": [],
+              "partitions": [],
+              "functions": [],
+              "namespaces": [],
+              "tenants": [],
+              "aliases": [],
+              "limits": [],
+              "generativeModels": [],
+              "storage": null,
+              "storedSourceFields": [],
+              "crossReferences": []
+            }
+          ],
+          "limits": [],
+          "replication": null,
+          "sharding": {
+            "$type": "ShardConfig",
+            "name": null,
+            "description": null,
+            "shards": 2,
+            "strategy": null,
+            "key": null,
+            "extensions": {}
+          }
+        },
+        "ifNotExists": false,
+        "nested": []
+      },
+      {
+        "$type": "Insert",
+        "name": "seed",
+        "collection": "shelfCluster.notes",
+        "namespace": null,
+        "tenant": null,
+        "partition": null,
+        "extensions": {},
+        "source": {
+          "$type": "InlineRecords",
+          "records": [
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 1
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.body",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "first note"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.tags",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "StringLit",
+                        "value": "a"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.9
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 2
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.body",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "second note"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.tags",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "StringLit",
+                        "value": "a"
+                      },
+                      {
+                        "$type": "StringLit",
+                        "value": "b"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.9
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 3
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.body",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "third, a longer note"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.tags",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "StringLit",
+                        "value": "a"
+                      },
+                      {
+                        "$type": "StringLit",
+                        "value": "b"
+                      },
+                      {
+                        "$type": "StringLit",
+                        "value": "c"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelfCluster.notes.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.9
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "recordCountHint": null,
+        "ttlSeconds": null,
+        "onConflict": null,
+        "writeConsistency": null,
+        "waitForPersistence": true
+      },
+      {
+        "$type": "Count",
+        "name": "countAll",
+        "collection": "shelfCluster.notes",
+        "exact": false,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "filter": null,
+        "extensions": {}
+      },
+      {
+        "$type": "Snapshot",
+        "name": "byShard",
+        "collection": "shelfCluster.notes",
+        "snapshotName": "notesByShard",
+        "scope": "shard",
+        "incremental": false,
+        "tenant": null,
+        "location": null,
+        "description": null,
+        "extensions": {},
+        "$norm": {
+          "snapshotName": "notesByShard"
+        }
+      },
+      {
+        "$type": "ListObjects",
+        "name": "shardNames",
+        "kind": "snapshots",
+        "scope": "shelfCluster.notes",
+        "prefix": null,
+        "listLimit": null
+      },
+      {
+        "$type": "DropSnapshot",
+        "name": "dropShard",
+        "snapshotName": "notesByShard",
+        "location": null
+      },
+      {
+        "$type": "ListObjects",
+        "name": "namesAfter",
+        "kind": "snapshots",
+        "scope": "shelfCluster.notes",
+        "prefix": null,
+        "listLimit": null
+      },
+      {
+        "$type": "GetById",
+        "name": "readBack",
+        "collection": "shelfCluster.notes",
+        "ids": [
+          {
+            "$type": "NumberLit",
+            "value": 1
+          },
+          {
+            "$type": "NumberLit",
+            "value": 3
+          }
+        ],
+        "withVectors": false,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["shelfCluster.notes.body", "shelfCluster.notes.tags"]
+        },
+        "extensions": {}
+      },
+      {
+        "$type": "Drop",
+        "name": "dropAgain",
+        "target": "shelfCluster.notes",
+        "ifExists": false
+      }
+    ],
+    "$norm": {
+      "restricted": true
+    }
+  },
+  "spans": {
+    "/": {
+      "offset": 0,
+      "length": 1438,
+      "line": 1,
+      "column": 1,
+      "endLine": 39
+    },
+    "/methods/0": {
+      "offset": 340,
+      "length": 80,
+      "line": 6,
+      "column": 1,
+      "endLine": 6
+    },
+    "/methods/0/definition": {
+      "offset": 361,
+      "length": 59,
+      "line": 6,
+      "column": 22,
+      "endLine": 6
+    },
+    "/methods/1": {
+      "offset": 422,
+      "length": 31,
+      "line": 8,
+      "column": 1,
+      "endLine": 8
+    },
+    "/methods/2": {
+      "offset": 455,
+      "length": 398,
+      "line": 10,
+      "column": 1,
+      "endLine": 19
+    },
+    "/methods/2/definition": {
+      "offset": 475,
+      "length": 378,
+      "line": 10,
+      "column": 21,
+      "endLine": 19
+    },
+    "/methods/2/definition/collections/0": {
+      "offset": 502,
+      "length": 327,
+      "line": 11,
+      "column": 5,
+      "endLine": 17
+    },
+    "/methods/2/definition/collections/0/fields/0": {
+      "offset": 548,
+      "length": 17,
+      "line": 13,
+      "column": 9,
+      "endLine": 13
+    },
+    "/methods/2/definition/collections/0/fields/1": {
+      "offset": 574,
+      "length": 58,
+      "line": 14,
+      "column": 9,
+      "endLine": 14
+    },
+    "/methods/2/definition/collections/0/fields/1/limits/0": {
+      "offset": 598,
+      "length": 34,
+      "line": 14,
+      "column": 33,
+      "endLine": 14
+    },
+    "/methods/2/definition/collections/0/fields/2": {
+      "offset": 641,
+      "length": 77,
+      "line": 15,
+      "column": 9,
+      "endLine": 15
+    },
+    "/methods/2/definition/collections/0/fields/2/limits/0": {
+      "offset": 684,
+      "length": 34,
+      "line": 15,
+      "column": 52,
+      "endLine": 15
+    },
+    "/methods/2/definition/collections/0/fields/3": {
+      "offset": 727,
+      "length": 96,
+      "line": 16,
+      "column": 9,
+      "endLine": 16
+    },
+    "/methods/2/definition/collections/0/fields/3/limits/0": {
+      "offset": 788,
+      "length": 35,
+      "line": 16,
+      "column": 70,
+      "endLine": 16
+    },
+    "/methods/2/definition/sharding": {
+      "offset": 834,
+      "length": 17,
+      "line": 18,
+      "column": 5,
+      "endLine": 18
+    },
+    "/methods/3": {
+      "offset": 855,
+      "length": 307,
+      "line": 21,
+      "column": 1,
+      "endLine": 25
+    },
+    "/methods/3/source": {
+      "offset": 879,
+      "length": 278,
+      "line": 21,
+      "column": 25,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0": {
+      "offset": 892,
+      "length": 75,
+      "line": 22,
+      "column": 5,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/0": {
+      "offset": 894,
+      "length": 5,
+      "line": 22,
+      "column": 7,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/0/value": {
+      "offset": 898,
+      "length": 1,
+      "line": 22,
+      "column": 11,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/1": {
+      "offset": 901,
+      "length": 18,
+      "line": 22,
+      "column": 14,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/1/value": {
+      "offset": 907,
+      "length": 12,
+      "line": 22,
+      "column": 20,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/2": {
+      "offset": 921,
+      "length": 11,
+      "line": 22,
+      "column": 34,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/2/value": {
+      "offset": 927,
+      "length": 5,
+      "line": 22,
+      "column": 40,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/2/value/items/0": {
+      "offset": 928,
+      "length": 3,
+      "line": 22,
+      "column": 41,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/3": {
+      "offset": 934,
+      "length": 31,
+      "line": 22,
+      "column": 47,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/3/value": {
+      "offset": 945,
+      "length": 20,
+      "line": 22,
+      "column": 58,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/3/value/items/0": {
+      "offset": 946,
+      "length": 3,
+      "line": 22,
+      "column": 59,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/3/value/items/1": {
+      "offset": 951,
+      "length": 3,
+      "line": 22,
+      "column": 64,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/3/value/items/2": {
+      "offset": 956,
+      "length": 3,
+      "line": 22,
+      "column": 69,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/3/value/items/3": {
+      "offset": 961,
+      "length": 3,
+      "line": 22,
+      "column": 74,
+      "endLine": 22
+    },
+    "/methods/3/source/records/1": {
+      "offset": 973,
+      "length": 81,
+      "line": 23,
+      "column": 5,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/0": {
+      "offset": 975,
+      "length": 5,
+      "line": 23,
+      "column": 7,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/0/value": {
+      "offset": 979,
+      "length": 1,
+      "line": 23,
+      "column": 11,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/1": {
+      "offset": 982,
+      "length": 19,
+      "line": 23,
+      "column": 14,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/1/value": {
+      "offset": 988,
+      "length": 13,
+      "line": 23,
+      "column": 20,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/2": {
+      "offset": 1003,
+      "length": 16,
+      "line": 23,
+      "column": 35,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/2/value": {
+      "offset": 1009,
+      "length": 10,
+      "line": 23,
+      "column": 41,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/2/value/items/0": {
+      "offset": 1010,
+      "length": 3,
+      "line": 23,
+      "column": 42,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/2/value/items/1": {
+      "offset": 1015,
+      "length": 3,
+      "line": 23,
+      "column": 47,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/3": {
+      "offset": 1021,
+      "length": 31,
+      "line": 23,
+      "column": 53,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/3/value": {
+      "offset": 1032,
+      "length": 20,
+      "line": 23,
+      "column": 64,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/3/value/items/0": {
+      "offset": 1033,
+      "length": 3,
+      "line": 23,
+      "column": 65,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/3/value/items/1": {
+      "offset": 1038,
+      "length": 3,
+      "line": 23,
+      "column": 70,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/3/value/items/2": {
+      "offset": 1043,
+      "length": 3,
+      "line": 23,
+      "column": 75,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/3/value/items/3": {
+      "offset": 1048,
+      "length": 3,
+      "line": 23,
+      "column": 80,
+      "endLine": 23
+    },
+    "/methods/3/source/records/2": {
+      "offset": 1060,
+      "length": 95,
+      "line": 24,
+      "column": 5,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/0": {
+      "offset": 1062,
+      "length": 5,
+      "line": 24,
+      "column": 7,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/0/value": {
+      "offset": 1066,
+      "length": 1,
+      "line": 24,
+      "column": 11,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/1": {
+      "offset": 1069,
+      "length": 28,
+      "line": 24,
+      "column": 14,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/1/value": {
+      "offset": 1075,
+      "length": 22,
+      "line": 24,
+      "column": 20,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/2": {
+      "offset": 1099,
+      "length": 21,
+      "line": 24,
+      "column": 44,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/2/value": {
+      "offset": 1105,
+      "length": 15,
+      "line": 24,
+      "column": 50,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/2/value/items/0": {
+      "offset": 1106,
+      "length": 3,
+      "line": 24,
+      "column": 51,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/2/value/items/1": {
+      "offset": 1111,
+      "length": 3,
+      "line": 24,
+      "column": 56,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/2/value/items/2": {
+      "offset": 1116,
+      "length": 3,
+      "line": 24,
+      "column": 61,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/3": {
+      "offset": 1122,
+      "length": 31,
+      "line": 24,
+      "column": 67,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/3/value": {
+      "offset": 1133,
+      "length": 20,
+      "line": 24,
+      "column": 78,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/3/value/items/0": {
+      "offset": 1134,
+      "length": 3,
+      "line": 24,
+      "column": 79,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/3/value/items/1": {
+      "offset": 1139,
+      "length": 3,
+      "line": 24,
+      "column": 84,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/3/value/items/2": {
+      "offset": 1144,
+      "length": 3,
+      "line": 24,
+      "column": 89,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/3/value/items/3": {
+      "offset": 1149,
+      "length": 3,
+      "line": 24,
+      "column": 94,
+      "endLine": 24
+    },
+    "/methods/4": {
+      "offset": 1164,
+      "length": 24,
+      "line": 27,
+      "column": 1,
+      "endLine": 27
+    },
+    "/methods/5": {
+      "offset": 1190,
+      "length": 53,
+      "line": 29,
+      "column": 1,
+      "endLine": 29
+    },
+    "/methods/6": {
+      "offset": 1245,
+      "length": 35,
+      "line": 31,
+      "column": 1,
+      "endLine": 31
+    },
+    "/methods/7": {
+      "offset": 1282,
+      "length": 39,
+      "line": 33,
+      "column": 1,
+      "endLine": 33
+    },
+    "/methods/8": {
+      "offset": 1323,
+      "length": 35,
+      "line": 35,
+      "column": 1,
+      "endLine": 35
+    },
+    "/methods/9": {
+      "offset": 1360,
+      "length": 55,
+      "line": 37,
+      "column": 1,
+      "endLine": 37
+    },
+    "/methods/9/ids/0": {
+      "offset": 1390,
+      "length": 1,
+      "line": 37,
+      "column": 31,
+      "endLine": 37
+    },
+    "/methods/9/ids/1": {
+      "offset": 1393,
+      "length": 1,
+      "line": 37,
+      "column": 34,
+      "endLine": 37
+    },
+    "/methods/9/output": {
+      "offset": 1396,
+      "length": 19,
+      "line": 37,
+      "column": 37,
+      "endLine": 37
+    },
+    "/methods/10": {
+      "offset": 1417,
+      "length": 21,
+      "line": 39,
+      "column": 1,
+      "endLine": 39
+    }
+  },
+  "literals": {}
+}

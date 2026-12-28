@@ -1,0 +1,16 @@
+{
+  "sample": "vespa_coverage",
+  "target": "qdrant",
+  "targetsClause": "targets [ qdrant ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 34, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 43, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant applies MMR to nearest-vector queries only", "line": 45, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 55, "column": 71},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant applies MMR to nearest-vector queries only", "line": 60, "column": 60},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 72, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant applies MMR to nearest-vector queries only", "line": 74, "column": 88}
+  ]
+}

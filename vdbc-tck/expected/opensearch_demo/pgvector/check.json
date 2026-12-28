@@ -1,0 +1,1 @@
+{"sample": "opensearch_demo", "target": "pgvector", "targetsClause": "targets [ pgvector ]", "status": 0, "errors": [], "warnings": []}

@@ -1,0 +1,13 @@
+{
+  "sample": "pgvector_coverage",
+  "target": "qdrant",
+  "targetsClause": "targets [ qdrant ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant scores whole points, not array elements", "line": 25, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant scores whole points, not array elements", "line": 27, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant scores whole points, not array elements", "line": 29, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant scores whole points, not array elements", "line": 31, "column": 74}
+  ]
+}

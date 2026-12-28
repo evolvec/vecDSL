@@ -1,0 +1,21 @@
+{
+  "sample": "vespa_coverage",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no aggregations", "line": 34, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no maximal marginal relevance", "line": 36, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 39, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no aggregations", "line": 43, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no maximal marginal relevance", "line": 45, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 48, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no aggregations", "line": 55, "column": 71},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no maximal marginal relevance", "line": 60, "column": 60},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 65, "column": 62},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no aggregations", "line": 72, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no maximal marginal relevance", "line": 74, "column": 88},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 77, "column": 11}
+  ]
+}

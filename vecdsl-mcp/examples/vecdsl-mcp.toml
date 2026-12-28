@@ -1,0 +1,18 @@
+# Configuration of vecdsl-mcp (README, "Configuration and the safety model"). Connections are listed here and only
+# here; the model names one, it cannot supply a URL. Writes are allowed only by the command-line flag --allow-write.
+# Relative paths are resolved from the server's working directory, which an MCP client chooses: use absolute paths.
+
+row_limit = 100      # rows returned per result set
+timeout_ms = 30000   # per vecdsl_execute call
+
+[connections.catalog]
+url = "vecdsl:duckdb:C:/path/to/vecDSL/catalog.duckdb"
+description = "the tutorial catalogue (DuckDB file; create it with the tutorial or with --allow-write)"
+
+# A second lock in the engine: the DuckDB driver attaches the file read-only. Remove it to allow --allow-write.
+[connections.catalog.options]
+readOnly = true
+
+# [connections.memory]
+# url = "vecdsl:duckdb::memory:"     # an empty in-memory database for the server's lifetime
+# description = "scratch database"

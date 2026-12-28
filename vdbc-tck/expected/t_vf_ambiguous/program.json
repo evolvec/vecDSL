@@ -1,0 +1,1 @@
+{"name": "t_vf_ambiguous", "kind": "rejected", "program": "spec/conformance/t_vf_ambiguous/program.vecDSL", "ir": null, "diagnostics": "spec/conformance/t_vf_ambiguous/diagnostics.json", "targets": [], "irHash": null}

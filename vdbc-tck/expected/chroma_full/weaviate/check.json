@@ -1,0 +1,15 @@
+{
+  "sample": "chroma_full",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate namespaces need a license key and NAMESPACES_ENABLED, and no client SDK manages them", "line": 11, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: ", "line": 62, "column": 27},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 80, "column": 71},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 82, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate compacts its storage in the background and has no API to start it", "line": 103, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: collection names are immutable", "line": 170, "column": 36}
+  ]
+}

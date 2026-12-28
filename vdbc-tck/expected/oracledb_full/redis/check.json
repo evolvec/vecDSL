@@ -1,0 +1,13 @@
+{
+  "sample": "oracledb_full",
+  "target": "redis",
+  "targetsClause": "targets [ redis ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis does not validate document values (JSON documents have no constraints)", "line": 42, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis keeps every document and index in memory and has no command that evicts one index", "line": 153, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis keys carry no version number, and the generator adds no version field (WATCH protects a write only within one client's read-modify-write)", "line": 320, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis keeps every document and index in memory and has no command that evicts one index", "line": 324, "column": 15}
+  ]
+}

@@ -1,0 +1,158 @@
+{
+ "contract": "mcp",
+ "elements": {
+  "tool:vecdsl_capabilities": {
+   "kind": "tool",
+   "returns": "CallToolResult",
+   "role": "out",
+   "sig": "tool vecdsl_capabilities"
+  },
+  "tool:vecdsl_capabilities.construct": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "construct: Annotated[str | None, Field(description='substring of the construct name, case-insensitive')]"
+  },
+  "tool:vecdsl_capabilities.eClass": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "eClass: Annotated[str | None, Field(description='metamodel class, for example VectorSearch, HybridSearch, Create, Connection, VectorIndex')]"
+  },
+  "tool:vecdsl_capabilities.limit": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "limit: Annotated[int, Field(ge=1, le=1000, description='rows of the page')]"
+  },
+  "tool:vecdsl_capabilities.offset": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "offset: Annotated[int, Field(ge=0)]"
+  },
+  "tool:vecdsl_capabilities.status": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "status: Annotated[list[Literal['native', 'concealed', 'unsupported', 'not-applicable', 'pending']] | None, Field(description='keep rows with these statuses')]"
+  },
+  "tool:vecdsl_capabilities.target": {
+   "kind": "member",
+   "role": "in",
+   "sig": "target: Target"
+  },
+  "tool:vecdsl_execute": {
+   "kind": "tool",
+   "returns": "CallToolResult",
+   "role": "out",
+   "sig": "tool vecdsl_execute"
+  },
+  "tool:vecdsl_execute.connection": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "connection: Annotated[str | None, Field(description=\"name of a connection from the server's configuration; may be omitted when there is exactly one\")]"
+  },
+  "tool:vecdsl_execute.maxRows": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "maxRows: Annotated[int | None, Field(ge=1, description=\"rows per result set, at most the server's row limit\")]"
+  },
+  "tool:vecdsl_execute.parameters": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "parameters: Annotated[dict[str, Any] | None, Field(description=\"values for the program's $parameters, by name without '$'\")]"
+  },
+  "tool:vecdsl_execute.program": {
+   "kind": "member",
+   "role": "in",
+   "sig": "program: Program"
+  },
+  "tool:vecdsl_execute.statement": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "statement: StatementSel"
+  },
+  "tool:vecdsl_execute.timeoutMs": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "timeoutMs: Annotated[int | None, Field(ge=1, description=\"at most the server's timeout\")]"
+  },
+  "tool:vecdsl_explain": {
+   "kind": "tool",
+   "returns": "CallToolResult",
+   "role": "out",
+   "sig": "tool vecdsl_explain"
+  },
+  "tool:vecdsl_explain.detail": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "detail: Annotated[Literal['summary', 'full'], Field(description='summary: only constructs that are not native; full: every construct with its vendor calls per host')]"
+  },
+  "tool:vecdsl_explain.program": {
+   "kind": "member",
+   "role": "in",
+   "sig": "program: Program"
+  },
+  "tool:vecdsl_explain.statement": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "statement: StatementSel"
+  },
+  "tool:vecdsl_explain.targets": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "targets: Annotated[list[str] | None, Field(description=\"target ids; default: the targets the program's targets line admits (all 14 without a line)\")]"
+  },
+  "tool:vecdsl_generate": {
+   "kind": "tool",
+   "returns": "CallToolResult",
+   "role": "out",
+   "sig": "tool vecdsl_generate"
+  },
+  "tool:vecdsl_generate.host": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "host: Annotated[Literal['python', 'typescript', 'java'], Field(description='host language of the module')]"
+  },
+  "tool:vecdsl_generate.program": {
+   "kind": "member",
+   "role": "in",
+   "sig": "program: Program"
+  },
+  "tool:vecdsl_generate.target": {
+   "kind": "member",
+   "role": "in",
+   "sig": "target: Target"
+  },
+  "tool:vecdsl_validate": {
+   "kind": "tool",
+   "returns": "CallToolResult",
+   "role": "out",
+   "sig": "tool vecdsl_validate"
+  },
+  "tool:vecdsl_validate.program": {
+   "kind": "member",
+   "role": "in",
+   "sig": "program: Program"
+  },
+  "tool:vecdsl_validate.target": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "target: Annotated[str | None, Field(description='optional target id; without it only the language is checked (syntax, references, validation rules)')]"
+  }
+ },
+ "format": 1,
+ "marker": "0.1.0",
+ "title": "vecdsl-mcp tools and arguments"
+}

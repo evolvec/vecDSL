@@ -1,0 +1,935 @@
+{
+  "format": "vdbc-tck results 1",
+  "sample": "redis_coverage",
+  "target": "redis",
+  "recorded": {
+    "host": "python",
+    "toolchain": "0.1.0",
+    "irHash": "3bd07ce051e8ec7c5fdb9af644ec35d2b9888f0f6c7511a1fea3790bc2d79817",
+    "sdk": {"package": "redis", "version": "8.1.0"},
+    "server": "Redis 8.10.3, Query Engine 81001",
+    "date": "2026-12-25",
+    "reviewed": false,
+    "engine": "server"
+  },
+  "connection": "vecdsl:redis:redis://127.0.0.1:6379",
+  "steps": [
+    {"op": "fixture", "files": ["org.ftn.vecDSL/src/org/ftn/vecDSL/generator/redis/environment/books.jsonl", "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/redis/environment/docker-compose.yml"], "cwd": "python"},
+    {"op": "connect", "url": "{connection}"},
+    {"op": "prepare", "targets": "redis"},
+    {"op": "execute"}
+  ],
+  "statements": [
+    {"index": 0, "label": "connectLocal", "construct": "Method Create", "kind": "SKIPPED", "reason": "connection statements are not executed under VDBC", "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"index": 1, "label": "cleanBooks", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 2, "label": "cleanShelf", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 3, "label": "createBooks", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept VectorCollection", "native"], ["Concept Analyzer", "concealed"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"]]},
+    {
+      "index": 4,
+      "label": "seedBooks",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 7,
+      "counts": {"insert_count": 7},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.recordCountHint", "concealed"], ["Insert.writeConsistency", "concealed"], ["Insert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 5,
+      "label": "vExplain",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {
+            "title": "Vector databases",
+            "explanation": {"metric": "cosine", "distance": 0, "score": 1}
+          }
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {
+            "title": "Approximate nearest neighbour search",
+            "explanation": {"metric": "cosine", "distance": 0.022159, "score": 0.977841}
+          }
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.explain", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 6,
+      "label": "vAfter",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 5,
+          "score": "0.949424",
+          "fields": {"title": "Vector search engines in daily practice"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.cursor", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 7,
+      "label": "vDiverse",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector databases"}
+        },
+        {
+          "key": 6,
+          "score": "0.158548",
+          "fields": {"title": "Coffee grinders"}
+        },
+        {
+          "key": 4,
+          "score": "0.754831",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.mmr", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 8,
+      "label": "vBoosted",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 7,
+          "score": "3.865328",
+          "fields": {"title": "Transactions and isolation in relational databases", "price": 41}
+        },
+        {
+          "key": 1,
+          "score": "2.257603",
+          "fields": {"title": "Vector databases", "price": 35}
+        },
+        {
+          "key": 4,
+          "score": "2.004831",
+          "fields": {"title": "Graph databases explained", "price": 30}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.boost", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 9,
+      "label": "vGrouped",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector databases"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 6,
+          "score": "0.158548",
+          "fields": {"title": "Coffee grinders"}
+        },
+        {
+          "key": 3,
+          "score": "0.046026",
+          "fields": {"title": "Espresso at home"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.groupBy", "concealed"], ["VectorSearch.groupSize", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 10,
+      "label": "vSorted",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector databases", "price": 35}
+        },
+        {
+          "key": 5,
+          "score": "0.949424",
+          "fields": {"title": "Vector search engines in daily practice", "price": 45}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search", "price": 52}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.sortClauses", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 11,
+      "label": "vAggregated",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector databases"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.withTotal", "native"], ["VectorSearch.aggregations", "concealed"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 12,
+      "label": "vStaged",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": "0.754831",
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 6,
+          "score": "0.158548",
+          "fields": {"title": "Coffee grinders"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 13,
+      "label": "vNested",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 5,
+          "score": "0.949424",
+          "fields": {"title": "Vector search engines in daily practice"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 14,
+      "label": "kExplain",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 7,
+          "score": "3.011913",
+          "fields": {"title": "Transactions and isolation in relational databases", "explanation": ["Final BM25 : words BM25 3.01 * document score 1.00", [["(Weight 1.00 * children BM25 3.01)", ["transactions: (1.51 = Weight 1.00 * IDF 1.67 * (F 1.00 * (k1 1.2 + 1)) / (F 1.00 + k1 1.2 * (1 - b 0.75 + b 0.75 * Doc Len 4 / Average Doc Len 3.14)))", "+transact: (1.51 = Weight 1.00 * IDF 1.67 * (F 1.00 * (k1 1.2 + 1)) / (F 1.00 + k1 1.2 * (1 - b 0.75 + b 0.75 * Doc Len 4 / Average Doc Len 3.14)))"]]]]}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.explain", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 15,
+      "label": "kAfter",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 5,
+          "score": "0.936714",
+          "fields": {"title": "Vector search engines in daily practice"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.cursor", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 16,
+      "label": "kDiverse",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.366420",
+          "fields": {"title": "Vector databases"}
+        },
+        {
+          "key": 5,
+          "score": "0.936714",
+          "fields": {"title": "Vector search engines in daily practice"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.mmr", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 17,
+      "label": "kBoosted",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.478247",
+          "fields": {"title": "Vector databases", "price": 35}
+        },
+        {
+          "key": 5,
+          "score": "0.421521",
+          "fields": {"title": "Vector search engines in daily practice", "price": 45}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.boost", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 18,
+      "label": "kGrouped",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.942293",
+          "fields": {"title": "Vector databases"}
+        },
+        {
+          "key": 4,
+          "score": "1.684684",
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 7,
+          "score": "1.487407",
+          "fields": {"title": "Transactions and isolation in relational databases"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.groupBy", "concealed"], ["KeywordSearch.groupSize", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 19,
+      "label": "kMarked",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "3.308713",
+          "fields": {
+            "title": "Vector databases",
+            "highlight": {"title": ["<b>Vector</b> <b>databases</b>"]}
+          }
+        },
+        {
+          "key": 4,
+          "score": "1.684684",
+          "fields": {
+            "title": "Graph databases explained",
+            "highlight": {"title": ["Graph <b>databases</b> explained"]}
+          }
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.highlighted", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 20,
+      "label": "kSorted",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 7,
+          "score": "1.487407",
+          "fields": {"title": "Transactions and isolation in relational databases", "price": 41}
+        },
+        {
+          "key": 1,
+          "score": "1.942293",
+          "fields": {"title": "Vector databases", "price": 35}
+        },
+        {
+          "key": 4,
+          "score": "1.684684",
+          "fields": {"title": "Graph databases explained", "price": 30}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.sortClauses", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 21,
+      "label": "kAggregated",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.942293",
+          "fields": {"title": "Vector databases"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.aggregations", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 22,
+      "label": "hExplain",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 7,
+          "score": "0.032018",
+          "fields": {
+            "title": "Transactions and isolation in relational databases",
+            "explanation": {
+              "fusion": "rrf",
+              "legs": [
+                {"rank": 4, "score": 0.874482},
+                {"rank": 1, "score": 3.011913, "explanation": ["Final BM25 : words BM25 3.01 * document score 1.00", [["(Weight 1.00 * children BM25 3.01)", ["transactions: (1.51 = Weight 1.00 * IDF 1.67 * (F 1.00 * (k1 1.2 + 1)) / (F 1.00 + k1 1.2 * (1 - b 0.75 + b 0.75 * Doc Len 4 / Average Doc Len 3.14)))", "+transact: (1.51 = Weight 1.00 * IDF 1.67 * (F 1.00 * (k1 1.2 + 1)) / (F 1.00 + k1 1.2 * (1 - b 0.75 + b 0.75 * Doc Len 4 / Average Doc Len 3.14)))"]]]]}
+              ]
+            }
+          }
+        },
+        {
+          "key": 1,
+          "score": "0.016393",
+          "fields": {
+            "title": "Vector databases",
+            "explanation": {
+              "fusion": "rrf",
+              "legs": [
+                {"rank": 1, "score": 1},
+                null
+              ]
+            }
+          }
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.explain", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 23,
+      "label": "hAfter",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 5,
+          "score": "0.032002",
+          "fields": {"title": "Vector search engines in daily practice"}
+        },
+        {
+          "key": 2,
+          "score": "0.016129",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.cursor", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 24,
+      "label": "hDiverse",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.032787",
+          "fields": {"title": "Vector databases"}
+        },
+        {
+          "key": 7,
+          "score": "0.015625",
+          "fields": {"title": "Transactions and isolation in relational databases"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.mmr", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 25,
+      "label": "hBoosted",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 3,
+          "score": "1.016393",
+          "fields": {"title": "Espresso at home"}
+        },
+        {
+          "key": 6,
+          "score": "1.016129",
+          "fields": {"title": "Coffee grinders"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.boost", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 26,
+      "label": "hGrouped",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.032787",
+          "fields": {
+            "title": "Vector databases",
+            "highlight": {"title": ["<b>Vector</b> <b>databases</b>"]}
+          }
+        },
+        {
+          "key": 6,
+          "score": "0.015152",
+          "fields": {
+            "title": "Coffee grinders",
+            "highlight": {"title": ["Coffee grinders"]}
+          }
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.groupBy", "concealed"], ["HybridSearch.groupSize", "concealed"], ["HybridSearch.withTotal", "concealed"], ["HybridSearch.highlighted", "native"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 27,
+      "label": "hSorted",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.032787",
+          "fields": {"title": "Vector databases", "price": 35}
+        },
+        {
+          "key": 5,
+          "score": "0.032002",
+          "fields": {"title": "Vector search engines in daily practice", "price": 45}
+        },
+        {
+          "key": 2,
+          "score": "0.016129",
+          "fields": {"title": "Approximate nearest neighbour search", "price": 52}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.sortClauses", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 28,
+      "label": "hAggregated",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.032787",
+          "fields": {"title": "Vector databases"}
+        },
+        {
+          "key": 5,
+          "score": "0.032002",
+          "fields": {"title": "Vector search engines in daily practice"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.aggregations", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 29,
+      "label": "rAfter",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 5,
+          "score": "0.949424",
+          "fields": {"title": "Vector search engines in daily practice"}
+        },
+        {
+          "key": 7,
+          "score": "0.874482",
+          "fields": {"title": "Transactions and isolation in relational databases"}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.cursor", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 30,
+      "label": "rDiverse",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 3,
+          "score": "0.046026",
+          "fields": {"title": "Espresso at home", "price": 249}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search", "price": 52}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.mmr", "concealed"], ["RecommendSearch.sortClauses", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 31,
+      "label": "rBoosted",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.836365",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 5,
+          "score": "0.781391",
+          "fields": {"title": "Vector search engines in daily practice"}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.boost", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 32,
+      "label": "rGrouped",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 6,
+          "score": "0.158548",
+          "fields": {"title": "Coffee grinders"}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.groupBy", "concealed"], ["RecommendSearch.groupSize", "concealed"], ["RecommendSearch.aggregations", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 33,
+      "label": "sAfter",
+      "construct": "Method Scroll",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 7,
+          "score": null,
+          "fields": {"title": "Transactions and isolation in relational databases", "price": 41}
+        },
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"title": "Vector databases", "price": 35}
+        }
+      ],
+      "provenance": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.cursor", "concealed"], ["Scroll.sortClauses", "native"], ["Scroll.output", "native"]]
+    },
+    {
+      "index": 34,
+      "label": "sFirstSlice",
+      "construct": "Method Scroll",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": null,
+          "fields": {"title": "Approximate nearest neighbour search"}
+        }
+      ],
+      "provenance": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.sliceIndex", "concealed"], ["Scroll.sliceTotal", "concealed"], ["Scroll.output", "native"]]
+    },
+    {
+      "index": 35,
+      "label": "sSecondSlice",
+      "construct": "Method Scroll",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"title": "Vector databases"}
+        },
+        {
+          "key": 3,
+          "score": null,
+          "fields": {"title": "Espresso at home"}
+        },
+        {
+          "key": 4,
+          "score": null,
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 5,
+          "score": null,
+          "fields": {"title": "Vector search engines in daily practice"}
+        },
+        {
+          "key": 6,
+          "score": null,
+          "fields": {"title": "Coffee grinders"}
+        },
+        {
+          "key": 7,
+          "score": null,
+          "fields": {"title": "Transactions and isolation in relational databases"}
+        }
+      ],
+      "provenance": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.sliceIndex", "concealed"], ["Scroll.sliceTotal", "concealed"], ["Scroll.output", "native"]]
+    },
+    {
+      "index": 36,
+      "label": "createShelf",
+      "construct": "Method Create",
+      "kind": "DONE",
+      "applied": null,
+      "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept Partition", "concealed"], ["Concept Namespace", "concealed"], ["Concept Tenant", "concealed"]]
+    },
+    {
+      "index": 37,
+      "label": "importShelf",
+      "construct": "Method BulkImport",
+      "kind": "COUNT",
+      "count": 2,
+      "counts": {"insert_count": 2},
+      "provenance": [["Method BulkImport", "concealed"], ["BulkImport.name", "not-applicable"], ["BulkImport.collection", "native"], ["BulkImport.namespace", "concealed"], ["BulkImport.tenant", "concealed"], ["BulkImport.partition", "concealed"], ["BulkImport.location", "concealed"], ["BulkImport.format", "concealed"], ["BulkImport.parallelism", "concealed"], ["BulkImport.async", "concealed"]]
+    },
+    {
+      "index": 38,
+      "label": "placeTeam",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"insert_count": 1},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.namespace", "concealed"], ["Insert.source", "native"], ["Insert.recordCountHint", "concealed"], ["Insert.writeConsistency", "concealed"], ["Insert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 39,
+      "label": "placeNorth",
+      "construct": "Method Upsert",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"upsert_count": 1},
+      "provenance": [["Method Upsert", "native"], ["Upsert.name", "not-applicable"], ["Upsert.collection", "native"], ["Upsert.namespace", "concealed"], ["Upsert.tenant", "concealed"], ["Upsert.partition", "concealed"], ["Upsert.source", "native"], ["Upsert.recordCountHint", "concealed"], ["Upsert.ttlSeconds", "native"], ["Upsert.writeConsistency", "concealed"], ["Upsert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 40,
+      "label": "repriceShelf",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.namespace", "concealed"], ["Update.tenant", "concealed"], ["Update.partition", "concealed"], ["Update.values", "native"], ["Update.writeConsistency", "concealed"], ["Update.waitForPersistence", "native"], ["Update.filter", "native"]]
+    },
+    {
+      "index": 41,
+      "label": "dropGrinders",
+      "construct": "Method Delete",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"delete_count": 1},
+      "provenance": [["Method Delete", "native"], ["Delete.name", "not-applicable"], ["Delete.collection", "native"], ["Delete.namespace", "concealed"], ["Delete.partition", "concealed"], ["Delete.writeConsistency", "concealed"], ["Delete.waitForPersistence", "native"], ["Delete.filter", "native"]]
+    },
+    {"index": 42, "label": "shelfCount", "construct": "Method Count", "kind": "VALUE", "value": 3, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.exact", "native"], ["Count.consistency", "concealed"]]},
+    {
+      "index": 43,
+      "label": "shelfGet",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 5,
+          "score": null,
+          "fields": {"title": "Vector search in practice"}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.withVectors", "native"], ["GetById.consistency", "concealed"], ["GetById.output", "native"]]
+    },
+    {
+      "index": 44,
+      "label": "shelfPairs",
+      "construct": "Method DistanceMatrix",
+      "kind": "VALUE",
+      "size": 0,
+      "provenance": [["Method DistanceMatrix", "concealed"], ["DistanceMatrix.name", "not-applicable"], ["DistanceMatrix.collection", "native"], ["DistanceMatrix.vectorField", "native"], ["DistanceMatrix.sampleSize", "concealed"], ["DistanceMatrix.matrixLimit", "concealed"], ["DistanceMatrix.namespace", "concealed"], ["DistanceMatrix.tenant", "concealed"], ["DistanceMatrix.partitions", "concealed"], ["DistanceMatrix.consistency", "concealed"]]
+    },
+    {
+      "index": 45,
+      "label": "shelfSample",
+      "construct": "Method Sample",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 5,
+          "score": null,
+          "fields": {"title": "Vector search in practice"}
+        }
+      ],
+      "provenance": [["Method Sample", "concealed"], ["Sample.name", "not-applicable"], ["Sample.collection", "native"], ["Sample.sampleSize", "concealed"], ["Sample.method", "native"], ["Sample.namespace", "concealed"], ["Sample.tenant", "concealed"], ["Sample.partitions", "concealed"], ["Sample.consistency", "concealed"], ["Sample.output", "native"]]
+    },
+    {
+      "index": 46,
+      "label": "shelfScroll",
+      "construct": "Method Scroll",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 5,
+          "score": null,
+          "fields": {"title": "Vector search in practice"}
+        },
+        {
+          "key": 8,
+          "score": null,
+          "fields": {"title": "Vector indexes"}
+        }
+      ],
+      "provenance": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.withVectors", "native"], ["Scroll.namespace", "concealed"], ["Scroll.tenant", "concealed"], ["Scroll.partitions", "concealed"], ["Scroll.consistency", "concealed"], ["Scroll.output", "native"]]
+    },
+    {
+      "index": 47,
+      "label": "shelfNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 8,
+          "score": "0.996315",
+          "fields": {"title": "Vector indexes", "price": 28}
+        },
+        {
+          "key": 5,
+          "score": "0.949424",
+          "fields": {"title": "Vector search in practice", "price": 39}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.metric", "native"], ["VectorSearch.namespace", "concealed"], ["VectorSearch.consistency", "concealed"], ["VectorSearch.excluded", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 48,
+      "label": "shelfKeyword",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 8,
+          "score": "0.499358",
+          "fields": {"title": "Vector indexes", "price": 28}
+        },
+        {
+          "key": 5,
+          "score": "0.379512",
+          "fields": {"title": "Vector search in practice", "price": 39}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.offset", "native"], ["KeywordSearch.namespace", "concealed"], ["KeywordSearch.tenant", "concealed"], ["KeywordSearch.partitions", "concealed"], ["KeywordSearch.consistency", "concealed"], ["KeywordSearch.scoreForm", "concealed"], ["KeywordSearch.bounds", "concealed"], ["KeywordSearch.withVectors", "native"], ["KeywordSearch.excluded", "native"], ["KeywordSearch.params", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 49,
+      "label": "shelfHybrid",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 8,
+          "score": "0.032787",
+          "fields": {"title": "Vector indexes", "price": 28}
+        },
+        {
+          "key": 5,
+          "score": "0.032258",
+          "fields": {"title": "Vector search in practice", "price": 39}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.offset", "native"], ["HybridSearch.namespace", "concealed"], ["HybridSearch.tenant", "concealed"], ["HybridSearch.partitions", "concealed"], ["HybridSearch.consistency", "concealed"], ["HybridSearch.scoreForm", "concealed"], ["HybridSearch.bounds", "concealed"], ["HybridSearch.withVectors", "native"], ["HybridSearch.excluded", "native"], ["HybridSearch.params", "native"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 50,
+      "label": "shelfRecommend",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 8,
+          "score": "0.971570",
+          "fields": {"title": "Vector indexes", "price": 28}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.offset", "native"], ["RecommendSearch.namespace", "concealed"], ["RecommendSearch.tenant", "concealed"], ["RecommendSearch.partitions", "concealed"], ["RecommendSearch.consistency", "concealed"], ["RecommendSearch.scoreForm", "concealed"], ["RecommendSearch.bounds", "concealed"], ["RecommendSearch.withVectors", "native"], ["RecommendSearch.withTotal", "native"], ["RecommendSearch.excluded", "native"], ["RecommendSearch.params", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 51,
+      "label": "shelfBatch",
+      "construct": "Method BatchQuery",
+      "kind": "BATCH",
+      "results": [
+        {"kind": "VALUE", "value": 3},
+        {"kind": "VALUE", "value": 3}
+      ],
+      "provenance": [["Method BatchQuery", "concealed"], ["BatchQuery.name", "not-applicable"], ["BatchQuery.queries", "concealed"], ["Method Count", "native"], ["Count.collection", "native"], ["Count.filter", "native"]]
+    },
+    {"index": 52, "label": "shelfNames", "construct": "Method ListObjects", "kind": "VALUE", "value": ["cvbooks"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.prefix", "native"], ["ListObjects.listLimit", "native"]]},
+    {"index": 53, "label": "compactShelf", "construct": "Method Compact", "kind": "DONE", "applied": null, "provenance": [["Method Compact", "concealed"], ["Compact.name", "not-applicable"], ["Compact.collection", "native"], ["Compact.targetSegments", "concealed"], ["Compact.async", "concealed"]]},
+    {"index": 54, "label": "dropShelf", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 55, "label": "dropBooks", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

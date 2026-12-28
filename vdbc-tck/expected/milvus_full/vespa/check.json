@@ -1,0 +1,19 @@
+{
+  "sample": "milvus_full",
+  "target": "vespa",
+  "targetsClause": "targets [ vespa ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa validates the value types of a document, not their sizes", "line": 25, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa computes BM25 over index fields itself (bm25(field) with enable-bm25) and has no function that writes sparse vectors. embedding functions: unsupported (generated programs deploy no models: an em ...", "line": 32, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 33, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 66, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 66, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa keeps a deployed schema's attributes in memory and has no request that evicts one document type", "line": 166, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 180, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: open-source Vespa has no snapshot or restore request (backups and restores are a Vespa Cloud service), and a copy made by visiting the documents is a feed, not a point-in-time snapshot of a schema tha ...", "line": 184, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: open-source Vespa has no snapshot or restore request (backups and restores are a Vespa Cloud service), and a copy made by visiting the documents is a feed, not a point-in-time snapshot of a schema tha ...", "line": 198, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: open-source Vespa has no snapshot or restore request (backups and restores are a Vespa Cloud service), and a copy made by visiting the documents is a feed, not a point-in-time snapshot of a schema tha ...", "line": 202, "column": 14}
+  ]
+}

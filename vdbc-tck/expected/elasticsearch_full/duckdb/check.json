@@ -1,0 +1,28 @@
+{
+  "sample": "elasticsearch_full",
+  "target": "duckdb",
+  "targetsClause": "targets [ duckdb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB has no per-table limit settings", "line": 63, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB rows carry no version number (MVCC versions are internal), and the generator adds no version column", "line": 119, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 141, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 142, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 148, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 150, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 155, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 158, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 160, "column": 47},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 162, "column": 38},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the vss extension indexes FLOAT[n] arrays only (\"Only vectors consisting of FLOATs (32-bit, single precision) are supported\"), and DuckDB has no half-precision, binary or sparse vector type with dista ...", "line": 178, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 214, "column": 22},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 216, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts index stores which terms occur in which field of a document (table terms: termid, docid, fieldid), not their positions, so match_bm25 scores bags of terms and cannot match a phrase", "line": 256, "column": 103},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: match_bm25 requires all terms (conjunctive) or any term, with no minimum number of matching terms", "line": 260, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: match_bm25 matches stemmed terms exactly", "line": 262, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts extension returns scores only and has no highlighting function", "line": 270, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB explains query plans (EXPLAIN), not scores", "line": 289, "column": 55},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts extension returns scores only and has no highlighting function", "line": 289, "column": 74}
+  ]
+}

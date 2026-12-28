@@ -1,0 +1,25 @@
+{
+  "sample": "mongodb_full",
+  "target": "milvus",
+  "targetsClause": "targets [ milvus ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: inside a collection definition: listed as ignored; created on its own: unsupported (proxy.maxFieldNum, proxy.maxShardNum, proxy.maxDimension, rootCoord.maxPartitionNum)", "line": 69, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus adds and drops fields but cannot rename them", "line": 95, "column": 27},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus writes have no version condition", "line": 125, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no transaction API (every write commits on its own).", "line": 127, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus expires records by the collection ttl or by a timestamptz ttl field; with a ttl-field: not generated in 2.0, give the collection a ttl in seconds", "line": 145, "column": 118},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus expires records by the collection ttl or by a timestamptz ttl field; with a ttl-field: not generated in 2.0, give the collection a ttl in seconds", "line": 147, "column": 119},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus sets the replica count per load request (replica_number); load takes replica_number through extension milvus", "line": 248, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no per-query exact search (a FLAT index is always exhaustive)", "line": 276, "column": 83},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 284, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus BM25 has no fuzzy matching", "line": 294, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 301, "column": 40},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 323, "column": 83},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 339, "column": 55},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus pages searches by offset and scrolls by primary key, not by an opaque cursor", "line": 369, "column": 42},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no parallel scroll slices", "line": 371, "column": 40},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: with slice", "line": 371, "column": 45}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "sample": "opensearch_full",
+  "target": "oracledb",
+  "targetsClause": "targets [ oracledb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle has fixed limits (1000 columns per table, 65535 vector dimensions) and no per-table limit settings", "line": 63, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: generated programs create tables in the user's default tablespace (tablespaces are created by a DBA)", "line": 182, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: one Oracle AI Database Free instance holds the data; the Free edition has no Real Application Clusters and no Data Guard (Licensing Information, Free column)", "line": 211, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: one Oracle AI Database Free instance holds the data; the Free edition has no Real Application Clusters and no Data Guard (Licensing Information, Free column)", "line": 212, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: an Oracle Text query combines terms with AND, OR and ACCUM and has no minimum number of matching terms", "line": 263, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle explains query plans (EXPLAIN PLAN), not scores", "line": 292, "column": 55},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle explains query plans (EXPLAIN PLAN), not scores", "line": 297, "column": 73},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle backs up with RMAN and Data Pump, outside a SQL session (restore points need SYSDBA or the SELECT ANY DICTIONARY and CREATE ANY RESTORE POINT privileges and flashback logging)", "line": 410, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle backs up with RMAN and Data Pump, outside a SQL session (restore points need SYSDBA or the SELECT ANY DICTIONARY and CREATE ANY RESTORE POINT privileges and flashback logging)", "line": 414, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle backs up with RMAN, outside a SQL session", "line": 418, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle backs up with RMAN and Data Pump, outside a SQL session (restore points need SYSDBA or the SELECT ANY DICTIONARY and CREATE ANY RESTORE POINT privileges and flashback logging)", "line": 422, "column": 13}
+  ]
+}

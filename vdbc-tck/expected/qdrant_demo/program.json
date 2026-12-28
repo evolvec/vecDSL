@@ -1,0 +1,1 @@
+{"name": "qdrant_demo", "kind": "sample", "program": "spec/conformance/qdrant_demo/program.vecDSL", "ir": "spec/conformance/qdrant_demo/ir.json", "diagnostics": "spec/conformance/qdrant_demo/diagnostics.json", "targets": ["qdrant"], "irHash": "94230d0b35e2501413bf429ae89e2131ec507927d22d688c7cd2e6b675b2d450"}

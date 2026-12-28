@@ -1,0 +1,6 @@
+duckdb
+  0.994  Vector search in practice
+  0.647  Graph databases
+lancedb
+  0.994  Vector search in practice
+  0.647  Graph databases

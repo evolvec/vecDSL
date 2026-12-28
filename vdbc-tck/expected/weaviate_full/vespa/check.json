@@ -1,0 +1,19 @@
+{
+  "sample": "weaviate_full",
+  "target": "vespa",
+  "targetsClause": "targets [ vespa ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: generation needs an LLM client component in services.xml, with a local model file in the application package or an external service and its API key", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 26, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 46, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 46, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: generation needs an LLM client component in services.xml, with a local model file in the application package or an external service and its API key", "line": 93, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: generation needs an LLM client component in services.xml, with a local model file in the application package or an external service and its API key", "line": 95, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa keeps a deployed schema's attributes in memory and has no request that evicts one document type", "line": 118, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 130, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: open-source Vespa has no snapshot or restore request (backups and restores are a Vespa Cloud service), and a copy made by visiting the documents is a feed, not a point-in-time snapshot of a schema tha ...", "line": 134, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: open-source Vespa has no snapshot or restore request (backups and restores are a Vespa Cloud service), and a copy made by visiting the documents is a feed, not a point-in-time snapshot of a schema tha ...", "line": 142, "column": 15}
+  ]
+}

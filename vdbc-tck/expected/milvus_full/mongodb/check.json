@@ -1,0 +1,16 @@
+{
+  "sample": "milvus_full",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: Atlas Search scores string fields with BM25 directly and has no sparse vector field for BM25 weights. text_embedding, sparse_encoding: automated embedding (not configured in the Atlas Local image) ...", "line": 32, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger reads documents and indexes into its cache when they are accessed, and MongoDB has no command that loads or evicts a collection", "line": 100, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger evicts cached data by itself, and MongoDB has no command that loads or evicts a collection", "line": 166, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger reads documents and indexes into its cache when they are accessed, and MongoDB has no command that loads or evicts a collection", "line": 168, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 184, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 198, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 202, "column": 14}
+  ]
+}

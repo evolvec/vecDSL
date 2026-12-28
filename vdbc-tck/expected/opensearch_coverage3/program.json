@@ -1,0 +1,1 @@
+{"name": "opensearch_coverage3", "kind": "sample", "program": "spec/conformance/opensearch_coverage3/program.vecDSL", "ir": "spec/conformance/opensearch_coverage3/ir.json", "diagnostics": "spec/conformance/opensearch_coverage3/diagnostics.json", "targets": ["opensearch"], "irHash": "b0f492522d5f75a86e93cf138e432d705c0513b5b6a8ba5bc7e7c302a898697e"}

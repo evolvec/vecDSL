@@ -1,0 +1,28 @@
+{
+  "sample": "oracledb_full",
+  "target": "duckdb",
+  "targetsClause": "targets [ duckdb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 128, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 129, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 135, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 137, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 142, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 145, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 147, "column": 38},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 151, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 151, "column": 32},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 153, "column": 21},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 153, "column": 38},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the vss extension indexes FLOAT[n] arrays only (\"Only vectors consisting of FLOATs (32-bit, single precision) are supported\"), and DuckDB has no half-precision, binary or sparse vector type with dista ...", "line": 191, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts extension returns scores only and has no highlighting function", "line": 295, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts extension returns scores only and has no highlighting function", "line": 309, "column": 100},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: match_bm25 matches stemmed terms exactly", "line": 316, "column": 88},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts index stores which terms occur in which field of a document (table terms: termid, docid, fieldid), not their positions, so match_bm25 scores bags of terms and cannot match a phrase", "line": 318, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB rows carry no version number (MVCC versions are internal), and the generator adds no version column", "line": 320, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 322, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 324, "column": 23}
+  ]
+}

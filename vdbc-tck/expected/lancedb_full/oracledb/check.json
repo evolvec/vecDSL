@@ -1,0 +1,12 @@
+{
+  "sample": "lancedb_full",
+  "target": "oracledb",
+  "targetsClause": "targets [ oracledb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle backs up with RMAN and Data Pump, outside a SQL session (restore points need SYSDBA or the SELECT ANY DICTIONARY and CREATE ANY RESTORE POINT privileges and flashback logging)", "line": 72, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle backs up with RMAN and Data Pump, outside a SQL session (restore points need SYSDBA or the SELECT ANY DICTIONARY and CREATE ANY RESTORE POINT privileges and flashback logging)", "line": 330, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle backs up with RMAN and Data Pump, outside a SQL session (restore points need SYSDBA or the SELECT ANY DICTIONARY and CREATE ANY RESTORE POINT privileges and flashback logging)", "line": 334, "column": 14}
+  ]
+}

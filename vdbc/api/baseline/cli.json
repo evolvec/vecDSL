@@ -1,0 +1,224 @@
+{
+ "contract": "cli",
+ "elements": {
+  "command:check": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl check"
+  },
+  "command:check.--json": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--json"
+  },
+  "command:check.--no-coverage": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--no-coverage"
+  },
+  "command:check.--target": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--target <vendor,...>"
+  },
+  "command:check.-o": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "-o <folder>"
+  },
+  "command:coverage": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl coverage"
+  },
+  "command:coverage.--construct": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--construct <id>"
+  },
+  "command:coverage.--json": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--json"
+  },
+  "command:coverage.--status": {
+   "kind": "flag",
+   "literals": [
+    "concealed",
+    "native",
+    "not-applicable",
+    "pending",
+    "unsupported"
+   ],
+   "optional": true,
+   "role": "out",
+   "sig": "--status"
+  },
+  "command:coverage.--target": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--target <vendor>"
+  },
+  "command:explain": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl explain"
+  },
+  "command:explain.--json": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--json"
+  },
+  "command:explain.--statement": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--statement <label>"
+  },
+  "command:explain.--target": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--target <vendor,...>"
+  },
+  "command:fmt": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl fmt"
+  },
+  "command:fmt.--check": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--check"
+  },
+  "command:fmt.--indent": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--indent N|tab"
+  },
+  "command:fmt.--width": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--width N"
+  },
+  "command:fmt.--write": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--write"
+  },
+  "command:gen": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl gen"
+  },
+  "command:gen.--dry-run": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--dry-run"
+  },
+  "command:gen.--lang": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--lang <py,ts,java|all>"
+  },
+  "command:gen.--manifest": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--manifest"
+  },
+  "command:gen.--target": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--target <vendor,...|all>"
+  },
+  "command:gen.-o": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "-o <folder>"
+  },
+  "command:ir": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl ir"
+  },
+  "command:ir.--check": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--check <folder>"
+  },
+  "command:ir.--export": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--export <folder>"
+  },
+  "command:ir.--hash": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "--hash"
+  },
+  "command:ir.-o": {
+   "kind": "flag",
+   "optional": true,
+   "role": "out",
+   "sig": "-o out.json"
+  },
+  "command:serve": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl serve"
+  },
+  "command:version": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl version"
+  },
+  "exit:0": {
+   "kind": "exit",
+   "role": "out",
+   "sig": "0 ok"
+  },
+  "exit:1": {
+   "kind": "exit",
+   "role": "out",
+   "sig": "1 diagnostics or differences"
+  },
+  "exit:2": {
+   "kind": "exit",
+   "role": "out",
+   "sig": "2 usage error"
+  },
+  "exit:3": {
+   "kind": "exit",
+   "role": "out",
+   "sig": "3 internal error"
+  },
+  "global:--verbose": {
+   "kind": "flag",
+   "role": "out",
+   "sig": "--verbose"
+  }
+ },
+ "format": 1,
+ "marker": "0.1.0",
+ "title": "vecdsl-cli commands, flags and exit codes"
+}

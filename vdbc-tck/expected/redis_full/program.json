@@ -1,0 +1,1 @@
+{"name": "redis_full", "kind": "sample", "program": "spec/conformance/redis_full/program.vecDSL", "ir": "spec/conformance/redis_full/ir.json", "diagnostics": "spec/conformance/redis_full/diagnostics.json", "targets": ["redis"], "irHash": "10feebfef1b894f69516e331b2b0d3d6ae07043598354302b6980ee816a9c11e"}

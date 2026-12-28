@@ -1,0 +1,20 @@
+{
+  "sample": "milvus_coverage",
+  "target": "qdrant",
+  "targetsClause": "targets [ qdrant ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 42, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant orders query results by score (order_by replaces the query)", "line": 44, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 51, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant orders query results by score (order_by replaces the query)", "line": 53, "column": 82},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant applies MMR to nearest-vector queries only", "line": 55, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 60, "column": 71},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant orders query results by score (order_by replaces the query)", "line": 65, "column": 62},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant applies MMR to nearest-vector queries only", "line": 70, "column": 60},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 81, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant orders query results by score (order_by replaces the query)", "line": 83, "column": 90},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant applies MMR to nearest-vector queries only", "line": 85, "column": 88}
+  ]
+}

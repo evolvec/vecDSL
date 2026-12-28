@@ -1,0 +1,1 @@
+{"sample": "mongodb_demo", "target": "lancedb", "targetsClause": "targets [ lancedb ]", "status": 0, "errors": [], "warnings": []}

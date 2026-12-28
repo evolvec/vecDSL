@@ -1,0 +1,23 @@
+{
+  "sample": "elasticsearch_full",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB OSS has no table limits", "line": 63, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: an embedded library has no users or authentication (access is the file system's)", "line": 67, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 93, "column": 24},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 93, "column": 34},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: Lance versions whole tables, not records", "line": 119, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: an embedded LanceDB keeps each table in a directory of the storage URI", "line": 181, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: the embedded LanceDB library runs inside the program on one machine", "line": 208, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: the embedded LanceDB library runs inside the program on one machine", "line": 209, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB full-text queries join terms with and or or", "line": 260, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB full-text search returns no highlighted fragments", "line": 270, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB explains query plans (explain_plan), not scores", "line": 289, "column": 55},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB full-text search returns no highlighted fragments", "line": 289, "column": 74},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: an embedded library runs no scheduler (tags are created by the program)", "line": 398, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 406, "column": 11}
+  ]
+}

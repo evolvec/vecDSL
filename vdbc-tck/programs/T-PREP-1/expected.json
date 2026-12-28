@@ -1,0 +1,30 @@
+{
+  "check": "T-PREP-1",
+  "level": "Core",
+  "code": "VC004",
+  "about": "A program whose targets list excludes the connection's target is refused with VC004 and nothing else, as vecdsl gen refuses it.",
+  "program": "vdbc-tck/programs/T-PREP-1/program.vecDSL",
+  "target": "milvus",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "excluded",
+      "steps": [
+        {"op": "prepare"}
+      ],
+      "expect": [
+        {"step": 0, "raises": "VC004", "statement": null, "onlyError": true}
+      ]
+    },
+    {
+      "case": "admitted",
+      "target": "qdrant",
+      "steps": [
+        {"op": "prepare"}
+      ],
+      "expect": [
+        {"step": 0, "ok": true}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "sample": "redis_full",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate namespaces need a license key and NAMESPACES_ENABLED, and no client SDK manages them", "line": 20, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: ", "line": 83, "column": 27},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 103, "column": 71},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 105, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate writes each object on its own and has no multi-object transactions.", "line": 113, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards are placed by object id and cannot be named; a multi-tenant request names one tenant", "line": 134, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards are placed by object id and cannot be named; a multi-tenant request names one tenant", "line": 135, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards cannot be named", "line": 141, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards cannot be named", "line": 143, "column": 103},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: object ttl is set on the collection", "line": 143, "column": 87},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards are placed by object id and cannot be named; a multi-tenant request names one tenant", "line": 148, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards cannot be named", "line": 163, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards cannot be named", "line": 165, "column": 38},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards cannot be named", "line": 169, "column": 32},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate compacts its storage in the background and has no API to start it", "line": 210, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no per-query exact search", "line": 231, "column": 83},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no phrase slop", "line": 241, "column": 101},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no fuzzy matching", "line": 247, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards cannot be named", "line": 318, "column": 47},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: collection names are immutable", "line": 352, "column": 36}
+  ]
+}

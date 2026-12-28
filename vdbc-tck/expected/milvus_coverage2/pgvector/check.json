@@ -1,0 +1,12 @@
+{
+  "sample": "milvus_coverage2",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL full-text search indexes text columns directly (tsvector) and has no BM25 function producing sparse vectors. text_embedding, sparse_encoding, rerank: no models in the image ...", "line": 27, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 61, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 63, "column": 15}
+  ]
+}

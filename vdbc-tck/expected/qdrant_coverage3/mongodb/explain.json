@@ -1,0 +1,22 @@
+{
+  "sample": "qdrant_coverage3",
+  "target": "mongodb",
+  "statements": [
+    {"label": "connectLocal", "statement": "Method Create", "line": 6, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"label": "dropNotes", "statement": "Method Drop", "line": 8, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {
+      "label": "createShelf",
+      "statement": "Method Create",
+      "line": 10,
+      "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Cluster", "concealed"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept FieldLimit", "native"], ["Concept VectorField", "native"], ["Concept ShardConfig", "unsupported"]]
+    },
+    {"label": "seed", "statement": "Method Insert", "line": 21, "constructs": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.waitForPersistence", "concealed"]]},
+    {"label": "countAll", "statement": "Method Count", "line": 27, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {"label": "byShard", "statement": "Method Snapshot", "line": 29, "constructs": [["Method Snapshot", "unsupported"], ["Snapshot.name", "not-applicable"], ["Snapshot.collection", "unsupported"], ["Snapshot.snapshotName", "unsupported"], ["Snapshot.scope", "unsupported"]]},
+    {"label": "shardNames", "statement": "Method ListObjects", "line": 31, "constructs": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {"label": "dropShard", "statement": "Method DropSnapshot", "line": 33, "constructs": [["Method DropSnapshot", "unsupported"], ["DropSnapshot.name", "not-applicable"], ["DropSnapshot.snapshotName", "unsupported"]]},
+    {"label": "namesAfter", "statement": "Method ListObjects", "line": 35, "constructs": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {"label": "readBack", "statement": "Method GetById", "line": 37, "constructs": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]},
+    {"label": "dropAgain", "statement": "Method Drop", "line": 39, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

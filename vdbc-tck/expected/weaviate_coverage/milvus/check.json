@@ -1,0 +1,22 @@
+{
+  "sample": "weaviate_coverage",
+  "target": "milvus",
+  "targetsClause": "targets [ milvus ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no generation API", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: as an object; rankers are per search (rrf, weighted, decay)", "line": 12, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 35, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no score explanation", "line": 47, "column": 78},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus embeds text and reranks hits through external model providers configured on the server (text_embedding functions, model rankers), and a generated program deploys no models", "line": 49, "column": 84},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 51, "column": 74},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no score explanation", "line": 62, "column": 58},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus embeds text and reranks hits through external model providers configured on the server (text_embedding functions, model rankers), and a generated program deploys no models", "line": 67, "column": 64},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 72, "column": 54},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 98, "column": 82},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no generation API (its functions are BM25, text embedding, rerank, MinHash and molecular fingerprints)", "line": 109, "column": 18},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no generation API (its functions are BM25, text embedding, rerank, MinHash and molecular fingerprints)", "line": 112, "column": 18},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus pages searches by offset and scrolls by primary key, not by an opaque cursor", "line": 117, "column": 42}
+  ]
+}

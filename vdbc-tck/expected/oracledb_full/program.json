@@ -1,0 +1,1 @@
+{"name": "oracledb_full", "kind": "sample", "program": "spec/conformance/oracledb_full/program.vecDSL", "ir": "spec/conformance/oracledb_full/ir.json", "diagnostics": "spec/conformance/oracledb_full/diagnostics.json", "targets": ["oracledb"], "irHash": "716cae1e51574d83934e65af985cf21103c39bd8c727134429238d1764e4e10f"}

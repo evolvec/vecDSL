@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch scores text fields with BM25 directly ...", "line": 24, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: MMR reranking supports only a knn or neural query as the top-level query of a search", "line": 55, "column": 80}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sample": "vespa_full",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch documents do not expire (Index State Management deletes whole indices, not single documents)", "line": 124, "column": 87},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch opens and closes whole indices", "line": 148, "column": 32}
+  ]
+}

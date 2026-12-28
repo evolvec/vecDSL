@@ -1,0 +1,16 @@
+{
+  "sample": "weaviate_coverage",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB has no generative model stage", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB has no reranking stage in the Atlas Local deployment (Voyage AI reranking is an Atlas model API, outside the database)", "line": 12, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: rerankers; MongoDB has no reranking stage in the Atlas Local deployment (Voyage AI reranking is an Atlas model API, outside the database)", "line": 49, "column": 84},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: maximal marginal relevance compares the hits' vectors with a query vector, which a text query has not", "line": 57, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: rerankers; MongoDB has no reranking stage in the Atlas Local deployment (Voyage AI reranking is an Atlas model API, outside the database)", "line": 67, "column": 64},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB has no generative model stage", "line": 109, "column": 18},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB has no generative model stage", "line": 112, "column": 18}
+  ]
+}

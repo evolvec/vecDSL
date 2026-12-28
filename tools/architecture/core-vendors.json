@@ -1,0 +1,21 @@
+{
+ "decision": "D38",
+ "about": "Every vendor id, vendor SDK name and comparison on a value named vendor or target in the code of the three cores (comments and docstrings excluded), with the reason it is there. An occurrence without an entry fails the check; an entry no occurrence uses fails it too. None of the entries is vendor-specific behavior: each compares a vendor id with another vendor id (a lookup) or tests for absence.",
+ "justified": [
+  {"host": "python", "file": "_coverage\\.py$", "line": "vendor not in vendors\\(\\)", "reason": "lookup: is the vendor one of the coverage indexes shipped with the core"},
+  {"host": "python", "file": "_load\\.py$", "line": "target == \"(names|program)\"", "reason": "not a vendor: the name of an assignment target in the generated module's AST (`names`, `program`)"},
+  {"host": "python", "file": "vdbc\\.py$", "line": "found\\.vendor\\(\\) == vendor", "reason": "lookup: the registered driver whose descriptor names the vendor of the URL"},
+  {"host": "python", "file": "vdbc\\.py$", "line": "driver is None and (vendor|target) not in _coverage\\.vendors\\(\\)", "reason": "lookup: an unknown vendor id is refused when no driver is registered for it"},
+  {"host": "typescript", "file": "cache\\.ts$", "line": "manifest\\.target === this\\.target", "reason": "the cache key of SPEC 3.1 item 3: a cached module is used only for the same target"},
+  {"host": "typescript", "file": "core\\.ts$", "line": "d\\.vendor !== null", "reason": "absence test: the first diagnostic that carries a vendor code"},
+  {"host": "typescript", "file": "core\\.ts$", "line": "\\.vendor\\(\\) === vendor", "reason": "lookup: the registered driver of a vendor (find, register, unregister)"},
+  {"host": "typescript", "file": "coverage\\.ts$", "line": "VENDORS === null", "reason": "absence test: the list of shipped coverage indexes is read once"},
+  {"host": "java", "file": "ConnectionImpl\\.java$", "line": "translated\\.vendorCode\\(\\) != null", "reason": "absence test: the vendor's own error code, kept in the diagnostic (SPEC 8.3)"},
+  {"host": "java", "file": "Core\\.java$", "line": "d\\.vendor\\(\\) != null", "reason": "absence test: a diagnostic that carries a vendor code"},
+  {"host": "java", "file": "CoreRegistry\\.java$", "line": "vendor\\.equals\\(driver\\.descriptor\\(\\)\\.vendor\\(\\)\\)", "reason": "lookup: the registered driver of a vendor"},
+  {"host": "java", "file": "CoreRegistry\\.java$", "line": "vendorCode != null \\? vendorCode", "reason": "absence test: the vendor's own error code, kept in the diagnostic (SPEC 8.3)"},
+  {"host": "java", "file": "CoverageIndex\\.java$", "line": "vendor == null \\|\\| !sums\\(\\)\\.containsKey\\(vendor\\)", "reason": "lookup: is the vendor one of the coverage indexes shipped with the core"},
+  {"host": "java", "file": "Events\\.java$", "line": "this\\.target = target == null", "reason": "absence test: an event without a target records an empty one"},
+  {"host": "java", "file": "ConnectionImpl\\.java$", "line": "features\\(\\)\\.timeout\\(\\) == Capabilities\\.TimeoutEnforcement\\.VENDOR", "reason": "not a vendor: the driver's declared timeout capability (D33): a statement timeout the vendor enforces gets the vendor grace before the core's deadline"}
+ ]
+}

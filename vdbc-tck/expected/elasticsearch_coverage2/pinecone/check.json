@@ -1,0 +1,25 @@
+{
+  "sample": "elasticsearch_coverage2",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 31, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 34, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 38, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 43, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no maximal marginal relevance", "line": 45, "column": 97},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 46, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no total hit count", "line": 48, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 49, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 51, "column": 62},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 56, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no score explanation", "line": 61, "column": 62},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 61, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no grouping", "line": 62, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: see group-by", "line": 62, "column": 25},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no total hit count", "line": 62, "column": 27},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no highlighted fragments", "line": 62, "column": 49}
+  ]
+}

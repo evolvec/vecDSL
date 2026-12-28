@@ -1,0 +1,1427 @@
+{
+  "vecdsl-ir": "1.1",
+  "program": {
+    "$type": "Script",
+    "name": "limitsCoverage",
+    "targets": ["weaviate", "chroma", "pinecone", "elasticsearch", "opensearch", "mongodb"],
+    "version": "1.0",
+    "hostLanguage": null,
+    "description": "Field limits on the six targets whose runtime checks them: values at max_size in UTF-8 bytes (ASCII and multi-byte), at max-length in characters, at array_len, and vector_dim equal to the dimension, written by insert, upsert, update with set and update from records, then read back and found by an exact filter through a parameter; on a fresh server, which the program leaves as found. The values one byte, one character or one item over each limit are refused before the write",
+    "createdAt": null,
+    "lastModifiedAt": null,
+    "hints": [],
+    "provenance": null,
+    "parameters": [
+      {
+        "$type": "Parameter",
+        "name": "wanted",
+        "type": "text",
+        "defaultValue": {
+          "$type": "StringLit",
+          "value": "abcdef"
+        }
+      },
+      {
+        "$type": "Parameter",
+        "name": "wantedTitles",
+        "type": "string_list",
+        "defaultValue": {
+          "$type": "ListLit",
+          "items": [
+            {
+              "$type": "StringLit",
+              "value": "abcdef"
+            },
+            {
+              "$type": "StringLit",
+              "value": "none"
+            }
+          ]
+        }
+      }
+    ],
+    "methods": [
+      {
+        "$type": "Drop",
+        "name": "dropOld",
+        "target": "notes",
+        "ifExists": true
+      },
+      {
+        "$type": "Create",
+        "name": "createNotes",
+        "target": null,
+        "definition": {
+          "$type": "VectorCollection",
+          "name": "notes",
+          "description": null,
+          "cluster": null,
+          "dynamic": false,
+          "autoId": false,
+          "idType": null,
+          "ttlSeconds": null,
+          "ttlField": null,
+          "consistency": null,
+          "embeddingModel": null,
+          "generativeModel": null,
+          "tags": [],
+          "deletionProtection": false,
+          "external": null,
+          "primaryKey": "notes.id",
+          "defaultPartition": null,
+          "extensions": {},
+          "analyzers": [],
+          "fields": [
+            {
+              "$type": "PayloadField",
+              "name": "id",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "int",
+              "maxLength": null,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "PayloadField",
+              "name": "body",
+              "description": null,
+              "nullable": false,
+              "limits": [
+                {
+                  "$type": "FieldLimit",
+                  "name": "bodySize",
+                  "description": null,
+                  "value": 8,
+                  "type": "max_size"
+                }
+              ],
+              "extensions": {},
+              "type": "varchar",
+              "maxLength": null,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "PayloadField",
+              "name": "title",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "varchar",
+              "maxLength": 6,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "PayloadField",
+              "name": "tags",
+              "description": null,
+              "nullable": false,
+              "limits": [
+                {
+                  "$type": "FieldLimit",
+                  "name": "tagLimit",
+                  "description": null,
+                  "value": 2,
+                  "type": "array_len"
+                }
+              ],
+              "extensions": {},
+              "type": "array",
+              "maxLength": null,
+              "elementType": "varchar",
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "VectorField",
+              "name": "embedding",
+              "description": null,
+              "nullable": false,
+              "limits": [
+                {
+                  "$type": "FieldLimit",
+                  "name": "dimLimit",
+                  "description": null,
+                  "value": 4,
+                  "type": "vector_dim"
+                }
+              ],
+              "extensions": {},
+              "type": "float_vector",
+              "dimension": 4,
+              "metric": "cosine",
+              "normalized": false,
+              "multiVector": false,
+              "comparator": null,
+              "modifier": null,
+              "model": null,
+              "sourceFields": [],
+              "onDisk": false,
+              "index": null,
+              "$norm": {
+                "name": "embedding",
+                "index": null
+              }
+            }
+          ],
+          "indexes": [],
+          "partitions": [],
+          "functions": [],
+          "namespaces": [],
+          "tenants": [],
+          "aliases": [],
+          "limits": [],
+          "generativeModels": [],
+          "storage": null,
+          "storedSourceFields": [],
+          "crossReferences": []
+        },
+        "ifNotExists": false,
+        "nested": []
+      },
+      {
+        "$type": "Insert",
+        "name": "atLimit",
+        "collection": "notes",
+        "namespace": null,
+        "tenant": null,
+        "partition": null,
+        "extensions": {},
+        "source": {
+          "$type": "InlineRecords",
+          "records": [
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 1
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.body",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "abcdefgh"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.title",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "abcdef"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.tags",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "StringLit",
+                        "value": "a"
+                      },
+                      {
+                        "$type": "StringLit",
+                        "value": "b"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.9
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 2
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.body",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "éééé"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.title",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "éééééé"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.tags",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "StringLit",
+                        "value": "c"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.9
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "recordCountHint": null,
+        "ttlSeconds": null,
+        "onConflict": null,
+        "writeConsistency": null,
+        "waitForPersistence": true
+      },
+      {
+        "$type": "Upsert",
+        "name": "upsertAtLimit",
+        "collection": "notes",
+        "namespace": null,
+        "tenant": null,
+        "partition": null,
+        "extensions": {},
+        "source": {
+          "$type": "InlineRecords",
+          "records": [
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 3
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.body",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "ab€def"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.title",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "日本語のメモ"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.tags",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "StringLit",
+                        "value": "d"
+                      },
+                      {
+                        "$type": "StringLit",
+                        "value": "e"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.9
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "recordCountHint": null,
+        "batchSize": null,
+        "ttlSeconds": null,
+        "writeConsistency": null,
+        "waitForPersistence": true
+      },
+      {
+        "$type": "Update",
+        "name": "setAtLimit",
+        "collection": "notes",
+        "namespace": null,
+        "tenant": null,
+        "partition": null,
+        "extensions": {},
+        "source": null,
+        "values": {
+          "$type": "RecordLiteral",
+          "entries": [
+            {
+              "$type": "RecordEntry",
+              "field": "notes.body",
+              "value": {
+                "$type": "StringLit",
+                "value": "日本ab"
+              }
+            }
+          ]
+        },
+        "mode": null,
+        "ids": [
+          {
+            "$type": "NumberLit",
+            "value": 1
+          }
+        ],
+        "removedFields": [],
+        "appendFields": [],
+        "arrayRemoveFields": [],
+        "ifVersion": null,
+        "writeConsistency": null,
+        "waitForPersistence": true,
+        "filter": null
+      },
+      {
+        "$type": "Update",
+        "name": "recordsAtLimit",
+        "collection": "notes",
+        "namespace": null,
+        "tenant": null,
+        "partition": null,
+        "extensions": {},
+        "source": {
+          "$type": "InlineRecords",
+          "records": [
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 2
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "notes.tags",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "StringLit",
+                        "value": "x"
+                      },
+                      {
+                        "$type": "StringLit",
+                        "value": "y"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "values": null,
+        "mode": null,
+        "ids": [
+          {
+            "$type": "NumberLit",
+            "value": 2
+          }
+        ],
+        "removedFields": [],
+        "appendFields": [],
+        "arrayRemoveFields": [],
+        "ifVersion": null,
+        "writeConsistency": null,
+        "waitForPersistence": true,
+        "filter": null
+      },
+      {
+        "$type": "Count",
+        "name": "countAll",
+        "collection": "notes",
+        "exact": false,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "filter": null,
+        "extensions": {}
+      },
+      {
+        "$type": "Count",
+        "name": "byTitle",
+        "collection": "notes",
+        "exact": false,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "filter": {
+          "$type": "FilterBlock",
+          "condition": {
+            "$type": "Predicate",
+            "target": {
+              "$type": "FieldPath",
+              "field": "notes.title",
+              "subFields": [],
+              "rawPath": null
+            },
+            "op": "eq",
+            "value": {
+              "$type": "ParamRef",
+              "param": "wanted",
+              "$norm": {
+                "slot": {
+                  "kind": "param",
+                  "name": "wanted",
+                  "type": "text",
+                  "hasDefault": true
+                }
+              }
+            },
+            "unaryOp": null,
+            "textOp": null,
+            "text": null,
+            "lower": null,
+            "upper": null,
+            "lengthOp": null,
+            "length": null
+          }
+        },
+        "extensions": {}
+      },
+      {
+        "$type": "Count",
+        "name": "byTitles",
+        "collection": "notes",
+        "exact": false,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "filter": {
+          "$type": "FilterBlock",
+          "condition": {
+            "$type": "Predicate",
+            "target": {
+              "$type": "FieldPath",
+              "field": "notes.title",
+              "subFields": [],
+              "rawPath": null
+            },
+            "op": "in",
+            "value": {
+              "$type": "ParamRef",
+              "param": "wantedTitles",
+              "$norm": {
+                "slot": {
+                  "kind": "param",
+                  "name": "wantedTitles",
+                  "type": "string_list",
+                  "hasDefault": true
+                }
+              }
+            },
+            "unaryOp": null,
+            "textOp": null,
+            "text": null,
+            "lower": null,
+            "upper": null,
+            "lengthOp": null,
+            "length": null
+          }
+        },
+        "extensions": {}
+      },
+      {
+        "$type": "GetById",
+        "name": "readBack",
+        "collection": "notes",
+        "ids": [
+          {
+            "$type": "NumberLit",
+            "value": 1
+          },
+          {
+            "$type": "NumberLit",
+            "value": 2
+          },
+          {
+            "$type": "NumberLit",
+            "value": 3
+          }
+        ],
+        "withVectors": false,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["notes.body", "notes.title", "notes.tags"]
+        },
+        "extensions": {}
+      },
+      {
+        "$type": "Drop",
+        "name": "dropAgain",
+        "target": "notes",
+        "ifExists": false
+      }
+    ],
+    "$norm": {
+      "restricted": true
+    }
+  },
+  "spans": {
+    "/": {
+      "offset": 0,
+      "length": 1829,
+      "line": 1,
+      "column": 1,
+      "endLine": 40
+    },
+    "/parameters/0": {
+      "offset": 603,
+      "length": 30,
+      "line": 5,
+      "column": 1,
+      "endLine": 5
+    },
+    "/parameters/0/defaultValue": {
+      "offset": 625,
+      "length": 8,
+      "line": 5,
+      "column": 23,
+      "endLine": 5
+    },
+    "/parameters/1": {
+      "offset": 634,
+      "length": 53,
+      "line": 6,
+      "column": 1,
+      "endLine": 6
+    },
+    "/parameters/1/defaultValue": {
+      "offset": 669,
+      "length": 18,
+      "line": 6,
+      "column": 36,
+      "endLine": 6
+    },
+    "/parameters/1/defaultValue/items/0": {
+      "offset": 670,
+      "length": 8,
+      "line": 6,
+      "column": 37,
+      "endLine": 6
+    },
+    "/parameters/1/defaultValue/items/1": {
+      "offset": 680,
+      "length": 6,
+      "line": 6,
+      "column": 47,
+      "endLine": 6
+    },
+    "/methods/0": {
+      "offset": 689,
+      "length": 29,
+      "line": 8,
+      "column": 1,
+      "endLine": 8
+    },
+    "/methods/1": {
+      "offset": 720,
+      "length": 364,
+      "line": 10,
+      "column": 1,
+      "endLine": 17
+    },
+    "/methods/1/definition": {
+      "offset": 740,
+      "length": 344,
+      "line": 10,
+      "column": 21,
+      "endLine": 17
+    },
+    "/methods/1/definition/fields/0": {
+      "offset": 778,
+      "length": 17,
+      "line": 12,
+      "column": 5,
+      "endLine": 12
+    },
+    "/methods/1/definition/fields/1": {
+      "offset": 800,
+      "length": 57,
+      "line": 13,
+      "column": 5,
+      "endLine": 13
+    },
+    "/methods/1/definition/fields/1/limits/0": {
+      "offset": 824,
+      "length": 33,
+      "line": 13,
+      "column": 29,
+      "endLine": 13
+    },
+    "/methods/1/definition/fields/2": {
+      "offset": 862,
+      "length": 37,
+      "line": 14,
+      "column": 5,
+      "endLine": 14
+    },
+    "/methods/1/definition/fields/3": {
+      "offset": 904,
+      "length": 77,
+      "line": 15,
+      "column": 5,
+      "endLine": 15
+    },
+    "/methods/1/definition/fields/3/limits/0": {
+      "offset": 947,
+      "length": 34,
+      "line": 15,
+      "column": 48,
+      "endLine": 15
+    },
+    "/methods/1/definition/fields/4": {
+      "offset": 986,
+      "length": 96,
+      "line": 16,
+      "column": 5,
+      "endLine": 16
+    },
+    "/methods/1/definition/fields/4/limits/0": {
+      "offset": 1047,
+      "length": 35,
+      "line": 16,
+      "column": 66,
+      "endLine": 16
+    },
+    "/methods/2": {
+      "offset": 1086,
+      "length": 234,
+      "line": 19,
+      "column": 1,
+      "endLine": 22
+    },
+    "/methods/2/source": {
+      "offset": 1113,
+      "length": 202,
+      "line": 19,
+      "column": 28,
+      "endLine": 22
+    },
+    "/methods/2/source/records/0": {
+      "offset": 1126,
+      "length": 95,
+      "line": 20,
+      "column": 5,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/0": {
+      "offset": 1128,
+      "length": 5,
+      "line": 20,
+      "column": 7,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/0/value": {
+      "offset": 1132,
+      "length": 1,
+      "line": 20,
+      "column": 11,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/1": {
+      "offset": 1135,
+      "length": 16,
+      "line": 20,
+      "column": 14,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/1/value": {
+      "offset": 1141,
+      "length": 10,
+      "line": 20,
+      "column": 20,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/2": {
+      "offset": 1153,
+      "length": 15,
+      "line": 20,
+      "column": 32,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/2/value": {
+      "offset": 1160,
+      "length": 8,
+      "line": 20,
+      "column": 39,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/3": {
+      "offset": 1170,
+      "length": 16,
+      "line": 20,
+      "column": 49,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/3/value": {
+      "offset": 1176,
+      "length": 10,
+      "line": 20,
+      "column": 55,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/3/value/items/0": {
+      "offset": 1177,
+      "length": 3,
+      "line": 20,
+      "column": 56,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/3/value/items/1": {
+      "offset": 1182,
+      "length": 3,
+      "line": 20,
+      "column": 61,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/4": {
+      "offset": 1188,
+      "length": 31,
+      "line": 20,
+      "column": 67,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/4/value": {
+      "offset": 1199,
+      "length": 20,
+      "line": 20,
+      "column": 78,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/4/value/items/0": {
+      "offset": 1200,
+      "length": 3,
+      "line": 20,
+      "column": 79,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/4/value/items/1": {
+      "offset": 1205,
+      "length": 3,
+      "line": 20,
+      "column": 84,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/4/value/items/2": {
+      "offset": 1210,
+      "length": 3,
+      "line": 20,
+      "column": 89,
+      "endLine": 20
+    },
+    "/methods/2/source/records/0/entries/4/value/items/3": {
+      "offset": 1215,
+      "length": 3,
+      "line": 20,
+      "column": 94,
+      "endLine": 20
+    },
+    "/methods/2/source/records/1": {
+      "offset": 1227,
+      "length": 86,
+      "line": 21,
+      "column": 5,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/0": {
+      "offset": 1229,
+      "length": 5,
+      "line": 21,
+      "column": 7,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/0/value": {
+      "offset": 1233,
+      "length": 1,
+      "line": 21,
+      "column": 11,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/1": {
+      "offset": 1236,
+      "length": 12,
+      "line": 21,
+      "column": 14,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/1/value": {
+      "offset": 1242,
+      "length": 6,
+      "line": 21,
+      "column": 20,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/2": {
+      "offset": 1250,
+      "length": 15,
+      "line": 21,
+      "column": 28,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/2/value": {
+      "offset": 1257,
+      "length": 8,
+      "line": 21,
+      "column": 35,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/3": {
+      "offset": 1267,
+      "length": 11,
+      "line": 21,
+      "column": 45,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/3/value": {
+      "offset": 1273,
+      "length": 5,
+      "line": 21,
+      "column": 51,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/3/value/items/0": {
+      "offset": 1274,
+      "length": 3,
+      "line": 21,
+      "column": 52,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/4": {
+      "offset": 1280,
+      "length": 31,
+      "line": 21,
+      "column": 58,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/4/value": {
+      "offset": 1291,
+      "length": 20,
+      "line": 21,
+      "column": 69,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/4/value/items/0": {
+      "offset": 1292,
+      "length": 3,
+      "line": 21,
+      "column": 70,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/4/value/items/1": {
+      "offset": 1297,
+      "length": 3,
+      "line": 21,
+      "column": 75,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/4/value/items/2": {
+      "offset": 1302,
+      "length": 3,
+      "line": 21,
+      "column": 80,
+      "endLine": 21
+    },
+    "/methods/2/source/records/1/entries/4/value/items/3": {
+      "offset": 1307,
+      "length": 3,
+      "line": 21,
+      "column": 85,
+      "endLine": 21
+    },
+    "/methods/3": {
+      "offset": 1322,
+      "length": 146,
+      "line": 24,
+      "column": 1,
+      "endLine": 26
+    },
+    "/methods/3/source": {
+      "offset": 1355,
+      "length": 108,
+      "line": 24,
+      "column": 34,
+      "endLine": 26
+    },
+    "/methods/3/source/records/0": {
+      "offset": 1368,
+      "length": 93,
+      "line": 25,
+      "column": 5,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/0": {
+      "offset": 1370,
+      "length": 5,
+      "line": 25,
+      "column": 7,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/0/value": {
+      "offset": 1374,
+      "length": 1,
+      "line": 25,
+      "column": 11,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/1": {
+      "offset": 1377,
+      "length": 14,
+      "line": 25,
+      "column": 14,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/1/value": {
+      "offset": 1383,
+      "length": 8,
+      "line": 25,
+      "column": 20,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/2": {
+      "offset": 1393,
+      "length": 15,
+      "line": 25,
+      "column": 30,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/2/value": {
+      "offset": 1400,
+      "length": 8,
+      "line": 25,
+      "column": 37,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/3": {
+      "offset": 1410,
+      "length": 16,
+      "line": 25,
+      "column": 47,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/3/value": {
+      "offset": 1416,
+      "length": 10,
+      "line": 25,
+      "column": 53,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/3/value/items/0": {
+      "offset": 1417,
+      "length": 3,
+      "line": 25,
+      "column": 54,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/3/value/items/1": {
+      "offset": 1422,
+      "length": 3,
+      "line": 25,
+      "column": 59,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/4": {
+      "offset": 1428,
+      "length": 31,
+      "line": 25,
+      "column": 65,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/4/value": {
+      "offset": 1439,
+      "length": 20,
+      "line": 25,
+      "column": 76,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/4/value/items/0": {
+      "offset": 1440,
+      "length": 3,
+      "line": 25,
+      "column": 77,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/4/value/items/1": {
+      "offset": 1445,
+      "length": 3,
+      "line": 25,
+      "column": 82,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/4/value/items/2": {
+      "offset": 1450,
+      "length": 3,
+      "line": 25,
+      "column": 87,
+      "endLine": 25
+    },
+    "/methods/3/source/records/0/entries/4/value/items/3": {
+      "offset": 1455,
+      "length": 3,
+      "line": 25,
+      "column": 92,
+      "endLine": 25
+    },
+    "/methods/4": {
+      "offset": 1470,
+      "length": 58,
+      "line": 28,
+      "column": 1,
+      "endLine": 28
+    },
+    "/methods/4/values": {
+      "offset": 1499,
+      "length": 16,
+      "line": 28,
+      "column": 30,
+      "endLine": 28
+    },
+    "/methods/4/values/entries/0": {
+      "offset": 1501,
+      "length": 12,
+      "line": 28,
+      "column": 32,
+      "endLine": 28
+    },
+    "/methods/4/values/entries/0/value": {
+      "offset": 1507,
+      "length": 6,
+      "line": 28,
+      "column": 38,
+      "endLine": 28
+    },
+    "/methods/4/ids/0": {
+      "offset": 1521,
+      "length": 1,
+      "line": 28,
+      "column": 52,
+      "endLine": 28
+    },
+    "/methods/5": {
+      "offset": 1530,
+      "length": 80,
+      "line": 30,
+      "column": 1,
+      "endLine": 30
+    },
+    "/methods/5/source": {
+      "offset": 1559,
+      "length": 38,
+      "line": 30,
+      "column": 30,
+      "endLine": 30
+    },
+    "/methods/5/source/records/0": {
+      "offset": 1568,
+      "length": 27,
+      "line": 30,
+      "column": 39,
+      "endLine": 30
+    },
+    "/methods/5/source/records/0/entries/0": {
+      "offset": 1570,
+      "length": 5,
+      "line": 30,
+      "column": 41,
+      "endLine": 30
+    },
+    "/methods/5/source/records/0/entries/0/value": {
+      "offset": 1574,
+      "length": 1,
+      "line": 30,
+      "column": 45,
+      "endLine": 30
+    },
+    "/methods/5/source/records/0/entries/1": {
+      "offset": 1577,
+      "length": 16,
+      "line": 30,
+      "column": 48,
+      "endLine": 30
+    },
+    "/methods/5/source/records/0/entries/1/value": {
+      "offset": 1583,
+      "length": 10,
+      "line": 30,
+      "column": 54,
+      "endLine": 30
+    },
+    "/methods/5/source/records/0/entries/1/value/items/0": {
+      "offset": 1584,
+      "length": 3,
+      "line": 30,
+      "column": 55,
+      "endLine": 30
+    },
+    "/methods/5/source/records/0/entries/1/value/items/1": {
+      "offset": 1589,
+      "length": 3,
+      "line": 30,
+      "column": 60,
+      "endLine": 30
+    },
+    "/methods/5/ids/0": {
+      "offset": 1603,
+      "length": 1,
+      "line": 30,
+      "column": 74,
+      "endLine": 30
+    },
+    "/methods/6": {
+      "offset": 1612,
+      "length": 24,
+      "line": 32,
+      "column": 1,
+      "endLine": 32
+    },
+    "/methods/7": {
+      "offset": 1638,
+      "length": 46,
+      "line": 34,
+      "column": 1,
+      "endLine": 34
+    },
+    "/methods/7/filter": {
+      "offset": 1662,
+      "length": 22,
+      "line": 34,
+      "column": 25,
+      "endLine": 34
+    },
+    "/methods/7/filter/condition": {
+      "offset": 1668,
+      "length": 16,
+      "line": 34,
+      "column": 31,
+      "endLine": 34
+    },
+    "/methods/7/filter/condition/target": {
+      "offset": 1668,
+      "length": 5,
+      "line": 34,
+      "column": 31,
+      "endLine": 34
+    },
+    "/methods/7/filter/condition/value": {
+      "offset": 1677,
+      "length": 7,
+      "line": 34,
+      "column": 40,
+      "endLine": 34
+    },
+    "/methods/8": {
+      "offset": 1686,
+      "length": 53,
+      "line": 36,
+      "column": 1,
+      "endLine": 36
+    },
+    "/methods/8/filter": {
+      "offset": 1711,
+      "length": 28,
+      "line": 36,
+      "column": 26,
+      "endLine": 36
+    },
+    "/methods/8/filter/condition": {
+      "offset": 1717,
+      "length": 22,
+      "line": 36,
+      "column": 32,
+      "endLine": 36
+    },
+    "/methods/8/filter/condition/target": {
+      "offset": 1717,
+      "length": 5,
+      "line": 36,
+      "column": 32,
+      "endLine": 36
+    },
+    "/methods/8/filter/condition/value": {
+      "offset": 1726,
+      "length": 13,
+      "line": 36,
+      "column": 41,
+      "endLine": 36
+    },
+    "/methods/9": {
+      "offset": 1741,
+      "length": 65,
+      "line": 38,
+      "column": 1,
+      "endLine": 38
+    },
+    "/methods/9/ids/0": {
+      "offset": 1771,
+      "length": 1,
+      "line": 38,
+      "column": 31,
+      "endLine": 38
+    },
+    "/methods/9/ids/1": {
+      "offset": 1774,
+      "length": 1,
+      "line": 38,
+      "column": 34,
+      "endLine": 38
+    },
+    "/methods/9/ids/2": {
+      "offset": 1777,
+      "length": 1,
+      "line": 38,
+      "column": 37,
+      "endLine": 38
+    },
+    "/methods/9/output": {
+      "offset": 1780,
+      "length": 26,
+      "line": 38,
+      "column": 40,
+      "endLine": 38
+    },
+    "/methods/10": {
+      "offset": 1808,
+      "length": 21,
+      "line": 40,
+      "column": 1,
+      "endLine": 40
+    }
+  },
+  "literals": {}
+}

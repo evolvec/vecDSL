@@ -1,0 +1,1 @@
+{"name": "linking_unknown_field", "kind": "rejected", "program": "spec/conformance/linking_unknown_field/program.vecDSL", "ir": null, "diagnostics": "spec/conformance/linking_unknown_field/diagnostics.json", "targets": [], "irHash": null}

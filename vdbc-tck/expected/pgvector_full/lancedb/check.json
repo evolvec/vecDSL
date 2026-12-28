@@ -1,0 +1,17 @@
+{
+  "sample": "pgvector_full",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: Lance tables have no constraints. limits inside a field declaration are listed as ignored", "line": 40, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: an embedded library has no users or authentication (access is the file system's)", "line": 57, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 83, "column": 24},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 83, "column": 34},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB commits each write to one table as its own version (single-table commits are atomic)", "line": 105, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB full-text search returns no highlighted fragments", "line": 280, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB full-text search returns no highlighted fragments", "line": 294, "column": 100},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 327, "column": 11}
+  ]
+}

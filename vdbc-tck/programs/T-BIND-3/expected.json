@@ -1,0 +1,31 @@
+{
+  "check": "T-BIND-3",
+  "level": "Core",
+  "code": "VB003",
+  "about": "Executing a statement that reads an unbound parameter without a default raises VB003 in the pre-flight check; a statement that does not read it needs no value (at level Core it then raises VC005).",
+  "program": "vdbc-tck/programs/T-BIND-3/program.vecDSL",
+  "target": "duckdb",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "reads-unbound",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "execute", "statement": "similar"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB003", "statement": "similar", "parameter": "queryVector"}
+      ]
+    },
+    {
+      "case": "does-not-read",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "execute", "statement": "createProducts"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VC005", "statement": null}
+      ]
+    }
+  ]
+}

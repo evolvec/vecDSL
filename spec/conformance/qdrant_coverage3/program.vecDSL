@@ -1,0 +1,39 @@
+script qdrantCoverage3
+targets [ qdrant ]
+version "1.0"
+description "The Qdrant coverage sample: a shard snapshot of every shard of a two-shard collection (Snapshot.scope shard), listed and dropped; the max_size and vector_dim field limits beside array_len, checked before each write; on a fresh server, which the program leaves as found"
+
+connectLocal: create connection local uri "http://localhost:6333" grpc-port 6334
+
+dropNotes: drop notes if-exists
+
+createShelf: create cluster shelfCluster {
+    collection notes {
+        primary id
+        field id type int
+        field body type varchar field-limit bodySize max_size = 24
+        field tags type array element-type varchar field-limit tagLimit array_len = 3
+        vector-field embedding type float_vector dim 4 metric cosine field-limit dimLimit vector_dim = 4
+    }
+    sharding shards 2
+}
+
+seed: insert into notes values [
+    { id: 1, body: "first note", tags: ["a"], embedding: [0.9, 0.1, 0.0, 0.1] },
+    { id: 2, body: "second note", tags: ["a", "b"], embedding: [0.1, 0.9, 0.1, 0.0] },
+    { id: 3, body: "third, a longer note", tags: ["a", "b", "c"], embedding: [0.0, 0.1, 0.9, 0.1] }
+] wait
+
+countAll: count in notes
+
+byShard: snapshot notes as "notesByShard" scope shard
+
+shardNames: list snapshots in notes
+
+dropShard: drop-snapshot "notesByShard"
+
+namesAfter: list snapshots in notes
+
+readBack: get from notes ids [1, 3] output [body, tags]
+
+dropAgain: drop notes

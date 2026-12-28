@@ -1,0 +1,10 @@
+{
+  "sample": "qdrant_coverage3",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate has no API that deletes a backup (DELETE /backups cancels a running one)", "line": 33, "column": 12}
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {"vendor": "milvus", "hasData": true, "rows": 456, "native": 223, "concealed": 106, "unsupported": 83, "not-applicable": 44, "pending": 0},
+  {"vendor": "pinecone", "hasData": true, "rows": 456, "native": 146, "concealed": 104, "unsupported": 163, "not-applicable": 43, "pending": 0},
+  {"vendor": "weaviate", "hasData": true, "rows": 456, "native": 217, "concealed": 103, "unsupported": 94, "not-applicable": 42, "pending": 0},
+  {"vendor": "qdrant", "hasData": true, "rows": 456, "native": 216, "concealed": 99, "unsupported": 101, "not-applicable": 40, "pending": 0},
+  {"vendor": "chroma", "hasData": true, "rows": 456, "native": 80, "concealed": 110, "unsupported": 223, "not-applicable": 43, "pending": 0},
+  {"vendor": "pgvector", "hasData": true, "rows": 456, "native": 203, "concealed": 109, "unsupported": 101, "not-applicable": 43, "pending": 0},
+  {"vendor": "redis", "hasData": true, "rows": 456, "native": 162, "concealed": 152, "unsupported": 99, "not-applicable": 43, "pending": 0},
+  {"vendor": "mongodb", "hasData": true, "rows": 456, "native": 188, "concealed": 121, "unsupported": 104, "not-applicable": 43, "pending": 0},
+  {"vendor": "oracledb", "hasData": true, "rows": 456, "native": 207, "concealed": 108, "unsupported": 98, "not-applicable": 43, "pending": 0},
+  {"vendor": "elasticsearch", "hasData": true, "rows": 456, "native": 211, "concealed": 123, "unsupported": 79, "not-applicable": 43, "pending": 0},
+  {"vendor": "opensearch", "hasData": true, "rows": 456, "native": 217, "concealed": 117, "unsupported": 79, "not-applicable": 43, "pending": 0},
+  {"vendor": "vespa", "hasData": true, "rows": 456, "native": 153, "concealed": 154, "unsupported": 109, "not-applicable": 40, "pending": 0},
+  {"vendor": "lancedb", "hasData": true, "rows": 456, "native": 163, "concealed": 147, "unsupported": 102, "not-applicable": 44, "pending": 0},
+  {"vendor": "duckdb", "hasData": true, "rows": 456, "native": 162, "concealed": 131, "unsupported": 91, "not-applicable": 72, "pending": 0}
+]

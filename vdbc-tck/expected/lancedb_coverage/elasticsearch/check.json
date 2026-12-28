@@ -1,0 +1,10 @@
+{
+  "sample": "lancedb_coverage",
+  "target": "elasticsearch",
+  "targetsClause": "targets [ elasticsearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: the diversify retriever compares the hits' dense vectors with a query vector, which a text query has not", "line": 51, "column": 80}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "sample": "duckdb_full",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 104, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 115, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 117, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 119, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL reads foreign files through file_fdw, which reads text and CSV, not parquet, lance, iceberg or vortex", "line": 156, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 335, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 339, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: a vecDSL database block is the server connection (CREATE DATABASE ... TEMPLATE copies one database)", "line": 349, "column": 27}
+  ]
+}

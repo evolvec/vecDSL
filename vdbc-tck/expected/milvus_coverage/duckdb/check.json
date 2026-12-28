@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage",
+  "target": "duckdb",
+  "targetsClause": "targets [ duckdb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts extension indexes text columns directly and has no BM25 function producing sparse vectors. text_embedding, sparse_encoding, rerank: no models in the core extensions ...", "line": 24, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 39, "column": 17}
+  ]
+}

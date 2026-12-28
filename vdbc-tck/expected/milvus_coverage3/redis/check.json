@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "redis",
+  "targetsClause": "targets [ redis ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis holds the documents it is given and reads no external files or tables", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis holds the documents it is given and reads no external files or tables", "line": 37, "column": 13}
+  ]
+}

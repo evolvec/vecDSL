@@ -1,0 +1,118 @@
+{
+  "format": "vdbc-tck-volatility/1",
+  "decision": "D34",
+  "about": "The one place where the TCK relaxes the equality of an observation and its Python recording (DECISIONS.md D34; vdbc-tck/expected/README.md, 'Volatility'). tcklib/volatility.py reads it, the runner (tcklib/compare.py) and the recorder (tools/record_results.py) apply it, and a recording may not carry an exception of its own. Every entry names why the variation is legitimate and the evidence that showed it. Schema: volatility.schema.json.",
+  "scores": {"fractionDigits": 6, "rounding": "ROUND_HALF_EVEN", "of": "the exact binary value of the observed score (Decimal(float(score))), on the observed side; the recording stores the rounded text", "why": "Scores are compared as equal text on a grid of 1e-6, not within a window. Vector engines compute in float32: its relative resolution is 2^-24 (6.0e-8), so for canonical scores in [-1, 1] the sixth fraction digit is the last one every engine, SDK and host carries exactly, and a seventh digit would compare float32 noise between hosts that widen the same float32 differently (TypeScript and Python parse the server's decimal text as a double, the Java SDKs keep a float). Measured in November 2026: 0 score differences across 13 vendors, 2 hosts and 3 runs, except a value the TypeScript host rounded half up (0.6015625), which the rule catches. Accepted residual: a true difference below 5e-7 passes (below float32 resolution of a score near 1), and a difference of 1e-7 straddling a rounding boundary fails (none seen).", "evidence": "comparison of repeated TCK Execute runs in the TypeScript and Java hosts: redis_full brainNearest 0.601562 against 0.601563 in TypeScript"},
+  "random": [
+    {
+      "id": "V-RANDOM-SAMPLE",
+      "targets": ["qdrant", "pgvector", "milvus", "elasticsearch", "chroma", "weaviate", "opensearch", "redis", "mongodb", "vespa", "oracledb", "pinecone", "lancedb"],
+      "node": {"$type": "Sample", "methodNot": "first"},
+      "compare": "size",
+      "distinctKeys": true,
+      "why": "A sample without method first chooses records at random on these targets (PostgreSQL ORDER BY random(), Qdrant's random sample, the runtimes' random samples of LanceDB, Chroma and Weaviate, the servers' random scoring), so which rows come back is not reproducible; the kind, the number of rows and that no record repeats are. DuckDB's sample is seeded and is compared exactly.",
+      "evidence": "rule 7 of tools/record_results.py; comparison of repeated TCK Execute runs in the TypeScript and Java hosts: the keys of Method Sample differ between runs on 12 vendors and both hosts"
+    },
+    {
+      "id": "V-RANDOM-DISTANCE-MATRIX",
+      "targets": ["qdrant", "pgvector", "milvus", "elasticsearch", "chroma", "weaviate", "opensearch", "redis", "mongodb", "vespa", "oracledb", "pinecone", "lancedb"],
+      "node": {"$type": "DistanceMatrix"},
+      "compare": "size",
+      "distinctKeys": false,
+      "why": "A distance matrix is built over a random sample (the same choice as V-RANDOM-SAMPLE), so its pairs and their scores are not reproducible; the kind and the number of items are.",
+      "evidence": "rule 7 of tools/record_results.py; comparison of repeated TCK Execute runs in the TypeScript and Java hosts: the ids and scores of Method DistanceMatrix differ between runs on 12 vendors and both hosts"
+    }
+  ],
+  "describe": [
+    {
+      "id": "V-MILVUS-DESCRIBE",
+      "targets": ["milvus"],
+      "constructs": ["Method Describe", "Method AwaitIndex"],
+      "ignore": ["collection_id", "created_timestamp", "update_timestamp", "total_rows", "indexed_rows", "pending_index_rows", "state", "schema_version_consistent_segments", "schema_version_total_segments"],
+      "unordered": ["aliases"],
+      "why": "Ids and timestamps the server assigns, and the progress of an index build and of segment sealing and compaction, which a describe right after a write catches midway: an await index returns when the build is finished but counts only the rows of the segments sealed so far (2 or 7 of the collection's rows). Milvus lists aliases in no fixed order. On Milvus D31 compares the view of the keys the program names first (tcklib/introspection.py); this rule is the projection of a value no view recognizes.",
+      "evidence": "TCK runs against Milvus 3.0.4, 30 November 2026 (indexed_rows 2 and 7, state finished); rule 8 of tools/record_results.py"
+    },
+    {
+      "id": "V-ELASTIC-DESCRIBE",
+      "targets": ["elasticsearch", "opensearch"],
+      "constructs": ["Method Describe", "Method AwaitIndex"],
+      "ignore": ["creation_date", "uuid"],
+      "keepOnly": [
+        {"whenAll": ["shard_stats"], "keep": [["docs", "count"]]},
+        {"whenAll": ["docs", "store"], "keep": [["docs", "count"]]},
+        {"whenAll": ["docs", "statistics"], "keep": [["docs", "count"]]}
+      ],
+      "why": "GET /<index> carries the index's creation time and uuid, which the server assigns; the index-statistics element (shard_stats on Elasticsearch; docs and store side by side on OpenSearch) counts deleted documents, sizes, times, loads, refreshes and merges, which follow the background merge and refresh schedule. Its document count is compared.",
+      "evidence": "comparison of repeated TCK Execute runs in the TypeScript and Java hosts: 26 statistics counters and creation_date, uuid differ between runs on both vendors and both hosts"
+    },
+    {
+      "id": "V-REDIS-DESCRIBE",
+      "targets": ["redis"],
+      "constructs": ["Method Describe", "Method AwaitIndex"],
+      "ignore": ["indexing", "percent_indexed"],
+      "ignoreBeside": {"indexing": ["count"]},
+      "why": "FT.INFO reports the Query Engine's background scan of existing keys (indexing, percent_indexed), which a describe right after FT.CREATE or FT.ALTER catches midway, and with it the number of documents indexed so far (count beside indexing: 0 or 6 right after rebuild-index).",
+      "evidence": "redis_full info, 24 November 2026 (rule 8 of tools/record_results.py); comparison of repeated TCK Execute runs in the TypeScript and Java hosts"
+    }
+  ],
+  "constraints": [
+    {
+      "id": "C-MILVUS-AWAITED",
+      "targets": ["milvus"],
+      "constructs": ["Method AwaitIndex"],
+      "keys": {
+        "state": {"equalsIgnoreCase": "finished"},
+        "pending_index_rows": {"number": 0}
+      },
+      "why": "An await index returns only when the index is built: whatever V-MILVUS-DESCRIBE and D31 leave out of the comparison with the recording, the observed state must be finished and nothing may be pending. A host that returns early or reports a failed build is caught.",
+      "evidence": "comparison of repeated TCK Execute runs in the TypeScript and Java hosts: state finished (Java) and Finished (TypeScript), pending_index_rows 0, in every run"
+    },
+    {
+      "id": "C-REDIS-AWAITED",
+      "targets": ["redis"],
+      "constructs": ["Method AwaitIndex"],
+      "keys": {
+        "percent_indexed": {"number": 1},
+        "state": {"equalsIgnoreCase": "ready"}
+      },
+      "why": "An await index on Redis returns when the background scan is complete: percent_indexed 1 and the runtime's state ready, whatever V-REDIS-DESCRIBE leaves out of the comparison.",
+      "evidence": "comparison of repeated TCK Execute runs in the TypeScript and Java hosts: percent_indexed 1, state ready, in every run of both hosts"
+    }
+  ],
+  "statements": [
+    {"id": "V-MONGODB-HOTWORDS", "target": "mongodb", "sample": "mongodb_full", "index": 49, "label": "hotWords", "compare": "multiset", "why": "D28: Atlas Search computes BM25 from per-segment statistics that a background merge changes, so the scores and the order of the same records move between executions.", "evidence": "D28 (25 November 2026), vdbc-tck/expected/README.md; formerly the recording's scoreVolatile mark"},
+    {"id": "V-MONGODB-COARSENEAREST", "target": "mongodb", "sample": "mongodb_full", "index": 63, "label": "coarseNearest", "compare": "multiset", "why": "D28: the quantized vector index's per-segment parameters change with background merges, so the scores of the same records move between executions.", "evidence": "D28 (25 November 2026); formerly the recording's scoreVolatile mark"},
+    {"id": "V-MONGODB-HYBRIDRRF", "target": "mongodb", "sample": "mongodb_full", "index": 90, "label": "hybridRrf", "compare": "multisetAtCut", "why": "D28, addendum: a rank fusion of a keyword and a quantized vector search, whose moving scores change which candidates the limit keeps.", "evidence": "D28 (25 November 2026); the keys of the rows differ between two TypeScript runs; formerly the recording's scoreVolatile and volatileCut marks"},
+    {"id": "V-VESPA-KEYWORDS", "target": "vespa", "sample": "vespa_full", "index": 57, "label": "keywords", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-PHRASED", "target": "vespa", "sample": "vespa_full", "index": 58, "label": "phrased", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-ANYTERM", "target": "vespa", "sample": "vespa_full", "index": 59, "label": "anyTerm", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-TOTALKEYWORDS", "target": "vespa", "sample": "vespa_full", "index": 60, "label": "totalKeywords", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-HYBRIDWEIGHTED", "target": "vespa", "sample": "vespa_full", "index": 62, "label": "hybridWeighted", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-HYBRIDRELATIVE", "target": "vespa", "sample": "vespa_full", "index": 63, "label": "hybridRelative", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-KEYWORDEXPLAINED", "target": "vespa", "sample": "vespa_full", "index": 78, "label": "keywordExplained", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-SORTEDKEYWORDS", "target": "vespa", "sample": "vespa_full", "index": 81, "label": "sortedKeywords", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-KEYWORDAFTER", "target": "vespa", "sample": "vespa_full", "index": 85, "label": "keywordAfter", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-KEYWORDGROUPED", "target": "vespa", "sample": "vespa_full", "index": 92, "label": "keywordGrouped", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-NEARTERMS", "target": "vespa", "sample": "vespa_full", "index": 96, "label": "nearTerms", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-ORDEREDTERMS", "target": "vespa", "sample": "vespa_full", "index": 97, "label": "orderedTerms", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."},
+    {"id": "V-VESPA-MARKED", "target": "vespa", "sample": "vespa_full", "index": 98, "label": "marked", "compare": "multiset", "why": "The program deletes a record before these searches, and Vespa counts it in the keyword statistics (BM25) until a background clean-up of the index, so the scores of the same records move between executions.", "evidence": "27 December 2026, Vespa 8.781.11: in one TCK run in Python statement 92 had the score of 6 records and statements 96 to 98 the score of 5, with no write between them; the same check passed alone, and in TypeScript and Java."}
+  ],
+  "pins": [
+    {"target": "qdrant", "setting": "QDRANT__STORAGE__OPTIMIZERS__DEFAULT_SEGMENT_NUMBER", "value": "8", "why": "The segments_count of a describe after compact target-segments follows the server's CPU count (one initial segment per CPU) unless the default is set; the recording (segments_count 1) was made with 8.", "requiredIn": [".github/workflows/ci.yml"], "proposedIn": ["org.ftn.vecDSL/src/org/ftn/vecDSL/generator/qdrant/environment/docker-compose.yml"]}
+  ],
+  "servers": {
+    "chroma": {"recorded": "Chroma API 1.0.0", "image": "chromadb/chroma:1.5.9"},
+    "elasticsearch": {"recorded": "Elasticsearch 9.5.6"},
+    "milvus": {"recorded": "Milvus 3.0.4"},
+    "mongodb": {"recorded": "MongoDB 9.0.4"},
+    "opensearch": {"recorded": "OpenSearch 3.9.0", "image": "opensearchproject/opensearch:3.9.0"},
+    "oracledb": {"recorded": "Oracle AI Database 23.26.3.0.0"},
+    "pgvector": {"recorded": ["PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2); pgvector 0.8.7", "PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2); pgvector None"], "note": "the ten demo recordings of 21 November 2026 did not read the extension version", "image": "pgvector/pgvector:0.8.7-pg18-trixie"},
+    "pinecone": {"recorded": "Pinecone serverless, API 2026-07"},
+    "qdrant": {"recorded": "Qdrant 1.20.0", "image": "qdrant/qdrant:v1.20.0"},
+    "redis": {"recorded": "Redis 8.10.3, Query Engine 81001", "image": "redis:8.10.3-trixie"},
+    "vespa": {"recorded": "Vespa 8.781.11"},
+    "weaviate": {"recorded": "Weaviate 1.40.4", "image": "cr.weaviate.io/semitechnologies/weaviate:1.40.4"}
+  }
+}

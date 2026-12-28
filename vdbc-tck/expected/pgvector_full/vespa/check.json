@@ -1,0 +1,16 @@
+{
+  "sample": "pgvector_full",
+  "target": "vespa",
+  "targetsClause": "targets [ vespa ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa validates the value types of a document, not their sizes", "line": 40, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa authorizes clients by mTLS certificates (and Vespa Cloud data-plane tokens) per endpoint and has no users or roles", "line": 57, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 83, "column": 24},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 83, "column": 34},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa applies each document operation atomically on its own and has no transaction over several documents", "line": 105, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa keeps a deployed schema's attributes in memory and has no request that evicts one document type", "line": 183, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 327, "column": 11}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "sample": "oracledb_full",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: Lance tables have no constraints. limits inside a field declaration are listed as ignored", "line": 42, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: an embedded library has no users or authentication (access is the file system's)", "line": 59, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 85, "column": 24},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 85, "column": 34},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB commits each write to one table as its own version (single-table commits are atomic)", "line": 107, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: a partition is a value of a column of the table", "line": 151, "column": 32},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: a partition is a value of a column of the table", "line": 153, "column": 38},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB full-text search returns no highlighted fragments", "line": 295, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB full-text search returns no highlighted fragments", "line": 309, "column": 100},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: Lance versions whole tables, not records", "line": 320, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 352, "column": 11}
+  ]
+}

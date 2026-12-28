@@ -1,0 +1,13 @@
+{
+  "sample": "mongodb_coverage2",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB full-text search returns no highlighted fragments", "line": 48, "column": 66},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB explains query plans (explain_plan), not scores", "line": 53, "column": 58},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB explains query plans (explain_plan), not scores", "line": 58, "column": 65},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB full-text search returns no highlighted fragments", "line": 58, "column": 95}
+  ]
+}

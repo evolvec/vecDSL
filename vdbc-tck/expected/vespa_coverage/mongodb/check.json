@@ -1,0 +1,10 @@
+{
+  "sample": "vespa_coverage",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: maximal marginal relevance compares the hits' vectors with a query vector, which a text query has not", "line": 45, "column": 80}
+  ]
+}

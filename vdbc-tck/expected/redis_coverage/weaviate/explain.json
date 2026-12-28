@@ -1,0 +1,152 @@
+{
+  "sample": "redis_coverage",
+  "target": "weaviate",
+  "statements": [
+    {"label": "connectLocal", "statement": "Method Create", "line": 8, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"label": "cleanBooks", "statement": "Method Drop", "line": 10, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "concealed"]]},
+    {"label": "cleanShelf", "statement": "Method Drop", "line": 12, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "concealed"]]},
+    {"label": "createBooks", "statement": "Method Create", "line": 14, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "concealed"], ["Concept VectorCollection", "native"], ["Concept Analyzer", "concealed"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"]]},
+    {"label": "seedBooks", "statement": "Method Insert", "line": 26, "constructs": [["Method Insert", "concealed"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.recordCountHint", "concealed"], ["Insert.writeConsistency", "native"], ["Insert.waitForPersistence", "concealed"]]},
+    {"label": "vExplain", "statement": "Method VectorSearch", "line": 36, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.explain", "unsupported"], ["VectorSearch.output", "native"]]},
+    {"label": "vAfter", "statement": "Method VectorSearch", "line": 38, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.cursor", "unsupported"], ["VectorSearch.output", "native"]]},
+    {"label": "vDiverse", "statement": "Method VectorSearch", "line": 40, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.mmr", "concealed"], ["VectorSearch.output", "native"]]},
+    {"label": "vBoosted", "statement": "Method VectorSearch", "line": 42, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.boost", "concealed"], ["VectorSearch.output", "native"]]},
+    {
+      "label": "vGrouped",
+      "statement": "Method VectorSearch",
+      "line": 50,
+      "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.groupBy", "concealed"], ["VectorSearch.groupSize", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {"label": "vSorted", "statement": "Method VectorSearch", "line": 52, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.sortClauses", "unsupported"], ["VectorSearch.output", "native"]]},
+    {
+      "label": "vAggregated",
+      "statement": "Method VectorSearch",
+      "line": 54,
+      "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.withTotal", "concealed"], ["VectorSearch.aggregations", "concealed"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {"label": "vStaged", "statement": "Method VectorSearch", "line": 70, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "unsupported"], ["VectorSearch.output", "native"]]},
+    {"label": "vNested", "statement": "Method VectorSearch", "line": 74, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "unsupported"], ["VectorSearch.output", "native"]]},
+    {"label": "kExplain", "statement": "Method KeywordSearch", "line": 80, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.explain", "native"], ["KeywordSearch.output", "native"]]},
+    {"label": "kAfter", "statement": "Method KeywordSearch", "line": 82, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.cursor", "unsupported"], ["KeywordSearch.output", "native"]]},
+    {"label": "kDiverse", "statement": "Method KeywordSearch", "line": 84, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.mmr", "concealed"], ["KeywordSearch.output", "native"]]},
+    {"label": "kBoosted", "statement": "Method KeywordSearch", "line": 86, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.boost", "concealed"], ["KeywordSearch.output", "native"]]},
+    {
+      "label": "kGrouped",
+      "statement": "Method KeywordSearch",
+      "line": 90,
+      "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.groupBy", "concealed"], ["KeywordSearch.groupSize", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {"label": "kMarked", "statement": "Method KeywordSearch", "line": 92, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.highlighted", "unsupported"], ["KeywordSearch.output", "native"]]},
+    {"label": "kSorted", "statement": "Method KeywordSearch", "line": 94, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.sortClauses", "unsupported"], ["KeywordSearch.output", "native"]]},
+    {"label": "kAggregated", "statement": "Method KeywordSearch", "line": 96, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.aggregations", "concealed"], ["KeywordSearch.output", "native"]]},
+    {"label": "hExplain", "statement": "Method HybridSearch", "line": 98, "constructs": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.explain", "native"], ["HybridSearch.legs", "native"], ["HybridSearch.output", "native"]]},
+    {"label": "hAfter", "statement": "Method HybridSearch", "line": 103, "constructs": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.cursor", "unsupported"], ["HybridSearch.legs", "native"], ["HybridSearch.output", "native"]]},
+    {"label": "hDiverse", "statement": "Method HybridSearch", "line": 108, "constructs": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.mmr", "concealed"], ["HybridSearch.legs", "native"], ["HybridSearch.output", "native"]]},
+    {"label": "hBoosted", "statement": "Method HybridSearch", "line": 113, "constructs": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.boost", "concealed"], ["HybridSearch.legs", "native"], ["HybridSearch.output", "native"]]},
+    {
+      "label": "hGrouped",
+      "statement": "Method HybridSearch",
+      "line": 121,
+      "constructs": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.groupBy", "concealed"], ["HybridSearch.groupSize", "concealed"], ["HybridSearch.withTotal", "concealed"], ["HybridSearch.highlighted", "unsupported"], ["HybridSearch.legs", "native"], ["HybridSearch.output", "native"]]
+    },
+    {"label": "hSorted", "statement": "Method HybridSearch", "line": 126, "constructs": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.sortClauses", "unsupported"], ["HybridSearch.legs", "native"], ["HybridSearch.output", "native"]]},
+    {"label": "hAggregated", "statement": "Method HybridSearch", "line": 131, "constructs": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.aggregations", "concealed"], ["HybridSearch.legs", "native"], ["HybridSearch.output", "native"]]},
+    {"label": "rAfter", "statement": "Method RecommendSearch", "line": 136, "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.cursor", "unsupported"], ["RecommendSearch.output", "native"]]},
+    {
+      "label": "rDiverse",
+      "statement": "Method RecommendSearch",
+      "line": 138,
+      "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.mmr", "concealed"], ["RecommendSearch.sortClauses", "unsupported"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "label": "rBoosted",
+      "statement": "Method RecommendSearch",
+      "line": 140,
+      "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.boost", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "label": "rGrouped",
+      "statement": "Method RecommendSearch",
+      "line": 145,
+      "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.groupBy", "concealed"], ["RecommendSearch.groupSize", "concealed"], ["RecommendSearch.aggregations", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {"label": "sAfter", "statement": "Method Scroll", "line": 147, "constructs": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.cursor", "concealed"], ["Scroll.sortClauses", "concealed"], ["Scroll.output", "native"]]},
+    {"label": "sFirstSlice", "statement": "Method Scroll", "line": 149, "constructs": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.sliceIndex", "unsupported"], ["Scroll.sliceTotal", "unsupported"], ["Scroll.output", "native"]]},
+    {"label": "sSecondSlice", "statement": "Method Scroll", "line": 151, "constructs": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.sliceIndex", "unsupported"], ["Scroll.sliceTotal", "unsupported"], ["Scroll.output", "native"]]},
+    {
+      "label": "createShelf",
+      "statement": "Method Create",
+      "line": 153,
+      "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "concealed"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept Partition", "unsupported"], ["Concept Namespace", "native"], ["Concept Tenant", "native"]]
+    },
+    {
+      "label": "importShelf",
+      "statement": "Method BulkImport",
+      "line": 170,
+      "constructs": [["Method BulkImport", "concealed"], ["BulkImport.name", "not-applicable"], ["BulkImport.collection", "native"], ["BulkImport.namespace", "native"], ["BulkImport.tenant", "native"], ["BulkImport.partition", "unsupported"], ["BulkImport.location", "concealed"], ["BulkImport.format", "concealed"], ["BulkImport.parallelism", "concealed"], ["BulkImport.async", "unsupported"]]
+    },
+    {"label": "placeTeam", "statement": "Method Insert", "line": 172, "constructs": [["Method Insert", "concealed"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.namespace", "native"], ["Insert.source", "native"], ["Insert.recordCountHint", "concealed"], ["Insert.writeConsistency", "native"], ["Insert.waitForPersistence", "concealed"]]},
+    {
+      "label": "placeNorth",
+      "statement": "Method Upsert",
+      "line": 176,
+      "constructs": [["Method Upsert", "concealed"], ["Upsert.name", "not-applicable"], ["Upsert.collection", "native"], ["Upsert.namespace", "native"], ["Upsert.tenant", "native"], ["Upsert.partition", "unsupported"], ["Upsert.source", "native"], ["Upsert.recordCountHint", "concealed"], ["Upsert.ttlSeconds", "unsupported"], ["Upsert.writeConsistency", "native"], ["Upsert.waitForPersistence", "concealed"]]
+    },
+    {
+      "label": "repriceShelf",
+      "statement": "Method Update",
+      "line": 180,
+      "constructs": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.namespace", "native"], ["Update.tenant", "native"], ["Update.partition", "unsupported"], ["Update.values", "native"], ["Update.writeConsistency", "native"], ["Update.waitForPersistence", "concealed"], ["Update.filter", "native"]]
+    },
+    {"label": "dropGrinders", "statement": "Method Delete", "line": 182, "constructs": [["Method Delete", "native"], ["Delete.name", "not-applicable"], ["Delete.collection", "native"], ["Delete.namespace", "native"], ["Delete.partition", "unsupported"], ["Delete.writeConsistency", "native"], ["Delete.waitForPersistence", "concealed"], ["Delete.filter", "native"]]},
+    {"label": "shelfCount", "statement": "Method Count", "line": 184, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.exact", "native"], ["Count.consistency", "concealed"]]},
+    {"label": "shelfGet", "statement": "Method GetById", "line": 186, "constructs": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.withVectors", "native"], ["GetById.consistency", "concealed"], ["GetById.output", "native"]]},
+    {
+      "label": "shelfPairs",
+      "statement": "Method DistanceMatrix",
+      "line": 188,
+      "constructs": [["Method DistanceMatrix", "concealed"], ["DistanceMatrix.name", "not-applicable"], ["DistanceMatrix.collection", "native"], ["DistanceMatrix.vectorField", "native"], ["DistanceMatrix.sampleSize", "concealed"], ["DistanceMatrix.matrixLimit", "concealed"], ["DistanceMatrix.namespace", "native"], ["DistanceMatrix.tenant", "native"], ["DistanceMatrix.partitions", "unsupported"], ["DistanceMatrix.consistency", "concealed"]]
+    },
+    {
+      "label": "shelfSample",
+      "statement": "Method Sample",
+      "line": 190,
+      "constructs": [["Method Sample", "concealed"], ["Sample.name", "not-applicable"], ["Sample.collection", "native"], ["Sample.sampleSize", "concealed"], ["Sample.method", "concealed"], ["Sample.namespace", "native"], ["Sample.tenant", "native"], ["Sample.partitions", "unsupported"], ["Sample.consistency", "concealed"], ["Sample.output", "native"]]
+    },
+    {
+      "label": "shelfScroll",
+      "statement": "Method Scroll",
+      "line": 192,
+      "constructs": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.withVectors", "native"], ["Scroll.namespace", "native"], ["Scroll.tenant", "native"], ["Scroll.partitions", "unsupported"], ["Scroll.consistency", "concealed"], ["Scroll.output", "native"]]
+    },
+    {
+      "label": "shelfNearest",
+      "statement": "Method VectorSearch",
+      "line": 194,
+      "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.metric", "native"], ["VectorSearch.namespace", "native"], ["VectorSearch.consistency", "concealed"], ["VectorSearch.excluded", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "label": "shelfKeyword",
+      "statement": "Method KeywordSearch",
+      "line": 196,
+      "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.offset", "native"], ["KeywordSearch.namespace", "native"], ["KeywordSearch.tenant", "native"], ["KeywordSearch.partitions", "unsupported"], ["KeywordSearch.consistency", "concealed"], ["KeywordSearch.scoreForm", "concealed"], ["KeywordSearch.bounds", "concealed"], ["KeywordSearch.withVectors", "native"], ["KeywordSearch.excluded", "native"], ["KeywordSearch.params", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "label": "shelfHybrid",
+      "statement": "Method HybridSearch",
+      "line": 198,
+      "constructs": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.offset", "native"], ["HybridSearch.namespace", "native"], ["HybridSearch.tenant", "native"], ["HybridSearch.partitions", "unsupported"], ["HybridSearch.consistency", "concealed"], ["HybridSearch.scoreForm", "concealed"], ["HybridSearch.bounds", "unsupported"], ["HybridSearch.withVectors", "native"], ["HybridSearch.excluded", "native"], ["HybridSearch.params", "unsupported"], ["HybridSearch.legs", "native"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "label": "shelfRecommend",
+      "statement": "Method RecommendSearch",
+      "line": 203,
+      "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.offset", "native"], ["RecommendSearch.namespace", "native"], ["RecommendSearch.tenant", "native"], ["RecommendSearch.partitions", "unsupported"], ["RecommendSearch.consistency", "concealed"], ["RecommendSearch.scoreForm", "concealed"], ["RecommendSearch.bounds", "concealed"], ["RecommendSearch.withVectors", "native"], ["RecommendSearch.withTotal", "concealed"], ["RecommendSearch.excluded", "native"], ["RecommendSearch.params", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {"label": "shelfBatch", "statement": "Method BatchQuery", "line": 205, "constructs": [["Method BatchQuery", "concealed"], ["BatchQuery.name", "not-applicable"], ["BatchQuery.queries", "concealed"], ["Method Count", "native"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"label": "shelfNames", "statement": "Method ListObjects", "line": 210, "constructs": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.prefix", "concealed"], ["ListObjects.listLimit", "concealed"]]},
+    {"label": "compactShelf", "statement": "Method Compact", "line": 212, "constructs": [["Method Compact", "unsupported"], ["Compact.name", "not-applicable"], ["Compact.collection", "native"], ["Compact.targetSegments", "unsupported"], ["Compact.async", "unsupported"]]},
+    {"label": "dropShelf", "statement": "Method Drop", "line": 214, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"label": "dropBooks", "statement": "Method Drop", "line": 216, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

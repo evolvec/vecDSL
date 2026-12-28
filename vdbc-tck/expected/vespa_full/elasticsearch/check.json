@@ -1,0 +1,11 @@
+{
+  "sample": "vespa_full",
+  "target": "elasticsearch",
+  "targetsClause": "targets [ elasticsearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: Elasticsearch documents do not expire (index lifecycle management deletes whole indices after rollover, not single documents)", "line": 124, "column": 87},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: Elasticsearch opens and closes whole indices", "line": 148, "column": 32}
+  ]
+}

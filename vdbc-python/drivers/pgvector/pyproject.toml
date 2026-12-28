@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecdsl-driver-pgvector"
+version = "0.1.0"
+description = "VDBC 0.1 vendor driver for PostgreSQL with pgvector (psycopg 3): executes vecDSL programs through the vecdsl core"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Elena Akik" }]
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["vecdsl>=0.2.0,<0.3", "psycopg[binary]>=3.3.8,<3.4"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.13", "pytest>=8"]
+
+[project.entry-points."vecdsl.drivers"]
+pgvector = "vecdsl_driver_pgvector:driver"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["vecdsl_driver_pgvector"]
+py-modules = ["vecdsl_pgvector_runtime"]
+
+[tool.setuptools.package-data]
+vecdsl_driver_pgvector = ["py.typed"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["vecdsl_pgvector_runtime", "psycopg", "psycopg.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,904 @@
+# vecDSL continuous integration. Every job calls one script under ci/, which runs the same way on a developer machine
+# (ci/README.md); the expected numbers are in ci/expected.env. No job needs a vendor server: the generators are
+# headless, and the runs against live vendor instances are a release-time step.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: "21"
+  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  coverage-index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: bash ci/coverage-index.sh
+
+  # The count audit, the workflow check and the secret check of the TCK recordings; Python only, no secret
+  count-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: bash ci/count-audit.sh
+
+  workflow-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: bash ci/workflow-check.sh
+
+  tck-secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: bash ci/tck-secrets.sh
+
+  # The Python and shell linters: only a finding that is not in the baseline fails (ci/README.md, "Linters")
+  ruff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: bash ci/ruff.sh
+
+  shellcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: bash ci/shellcheck.sh
+
+  build-cli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: bash ci/build-cli.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target/vecdsl-cli.jar
+          if-no-files-found: error
+
+  build-lsp:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/build-lsp.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vecdsl-lsp-jar
+          path: vecdsl-lsp/target/vecdsl-lsp.jar
+          if-no-files-found: error
+
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: bash ci/tests.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: generated-by-tests
+          path: org.ftn.vecDSL.tests/generated
+          if-no-files-found: error
+          retention-days: 7
+
+  build-extension:
+    needs: build-lsp
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: vscode-vecdsl/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-lsp-jar
+          path: vecdsl-lsp/target
+      - run: bash ci/build-extension.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vscode-vecdsl-vsix
+          path: ci/.work/*.vsix
+          include-hidden-files: true
+          if-no-files-found: error
+
+
+  # vecdsl-lint: its tests and mypy on Python 3.11 and 3.12, then the repository's embedded vecDSL; the SARIF log is an
+  # artifact.
+  lint:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/lint.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: vecdsl-lint-sarif-${{ matrix.python-version }}
+          path: ci/.work/vecdsl-lint.sarif
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+  # vdbc-python: the core and the ten vendor drivers on Python 3.11 and 3.12 (unit tests on fakes and the embedded
+  # engines, the shipped runtimes against vecdsl gen, mypy --strict, stubtest); no vendor server.
+  drivers:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/drivers.sh
+
+  # vecdsl-mcp, the vecDSL MCP server, on Python 3.11 and 3.12: resources equal to spec/, a real MCP client
+  # over stdio against the server (every tool, resource and prompt, the tutorial on DuckDB, read-only refusals), mypy
+  # --strict, python -m build and twine check. No vendor server.
+  mcp:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/mcp.sh
+
+  # The VDBC core for TypeScript, @vecdsl/driver (vdbc-typescript/core): npm ci, the shipped coverage index,
+  # tsc --strict with the vdbc.d.ts conformance, the unit tests against the toolchain, npm pack, TCK Core with the
+  # TypeScript adapter.
+  typescript-core:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/typescript-core.sh
+
+  # The TypeScript vendor drivers (vdbc-typescript/drivers), Tier 1: npm ci, tsc --strict, the unit tests
+  # against the toolchain, npm pack, sync_runtime.mjs --check --jar, and TCK Execute with the TypeScript adapter for
+  # @vecdsl/driver-duckdb and @vecdsl/driver-lancedb on embedded instances (no server).
+  typescript-drivers:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/typescript-drivers.sh
+
+  # The TypeScript drivers for server targets (vdbc-typescript/drivers/qdrant and pgvector), Tier 1 (light
+  # servers as service containers): each driver's unit tests with its server, and TCK Execute with the TypeScript adapter
+  # against each server (the adapter resets the server between cases with tcklib/servers.py). Qdrant runs as the compose
+  # file of the generated programs runs it (one-peer cluster for shard keys, an API key), with 8 segments per new
+  # collection so that segment counts do not follow the runner's CPU count.
+  typescript-server-drivers:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.20.0
+        ports:
+          - 6333:6333
+        env:
+          QDRANT__SERVICE__API_KEY: vecdsl-local-key
+          QDRANT__CLUSTER__ENABLED: "true"
+          QDRANT__STORAGE__OPTIMIZERS__DEFAULT_SEGMENT_NUMBER: "8"
+          QDRANT_URI: http://qdrant:6335
+        options: >-
+          --health-cmd "bash -c '</dev/tcp/127.0.0.1/6333'"
+          --health-interval 10s --health-timeout 5s --health-retries 12 --health-start-period 10s
+      pgvector:
+        image: pgvector/pgvector:0.8.7-pg18-trixie
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: vecdsl
+          POSTGRES_PASSWORD: vecdsl-ci-password
+        options: >-
+          --health-cmd "pg_isready -U postgres -d vecdsl" --health-interval 5s --health-timeout 5s --health-retries 24
+          --health-start-period 10s
+      # Chroma 1.5.9 and Weaviate 1.40.4, the images and settings of the generated compose files
+      chroma:
+        image: chromadb/chroma:1.5.9
+        ports:
+          - 8000:8000
+        options: >-
+          --health-cmd "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8000'"
+          --health-interval 10s --health-timeout 5s --health-retries 12 --health-start-period 10s
+      weaviate:
+        image: cr.weaviate.io/semitechnologies/weaviate:1.40.4
+        ports:
+          - 8080:8080
+          - 50051:50051
+        env:
+          QUERY_DEFAULTS_LIMIT: "25"
+          AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+          PERSISTENCE_DATA_PATH: /var/lib/weaviate
+          CLUSTER_HOSTNAME: node1
+          ENABLE_MODULES: backup-filesystem,generative-dummy,reranker-dummy
+          BACKUP_FILESYSTEM_PATH: /var/lib/weaviate/backups
+          OBJECTS_TTL_DELETE_SCHEDULE: "0 */6 * * *"
+          RUNTIME_REINDEX_ENABLED: "true"
+        options: >-
+          --health-cmd "wget -q --spider http://localhost:8080/v1/.well-known/ready || exit 1"
+          --health-interval 10s --health-timeout 5s --health-retries 12 --health-start-period 20s
+    env:
+      CI_REQUIRE_SERVERS: "1"
+      VECDSL_QDRANT_API_KEY: vecdsl-local-key
+      VECDSL_PGVECTOR_PASSWORD: vecdsl-ci-password
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/typescript-server-drivers.sh
+
+  # The TypeScript OpenSearch and Redis drivers, Tier 1 (light single
+  # servers as service containers, with the settings of the generated compose files): each driver's unit tests with its
+  # server and TCK Execute with the TypeScript adapter (the server reset between cases by tcklib/servers.py). A job of its
+  # own, so that typescript-server-drivers keeps its time limit for its four servers. The official redis image takes no
+  # command line from a service definition and ignores REDIS_ARGS, so the step before the script turns on the compose
+  # file's append-only file and password with CONFIG SET. No step reads org.ftn.vecDSL.tests/generated.
+  typescript-opensearch-redis:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      opensearch:
+        image: opensearchproject/opensearch:3.9.0
+        ports:
+          - 9201:9200
+        env:
+          discovery.type: single-node
+          node.processors: "2"  # thread pools and merges follow the processor count
+          OPENSEARCH_INITIAL_ADMIN_PASSWORD: Vecdsl-CI-2026-Search
+          plugins.security.ssl.http.enabled: "false"
+          plugins.security.audit.type: noop
+          search.insights.top_queries.latency.enabled: "false"
+          search.insights.top_queries.cpu.enabled: "false"
+          search.insights.top_queries.memory.enabled: "false"
+          path.repo: /usr/share/opensearch/snapshots
+          cluster.search.enabled_system_generated_factories: mmr_over_sample_factory,mmr_rerank_factory
+          cluster.routing.allocation.disk.threshold_enabled: "false"
+          OPENSEARCH_JAVA_OPTS: -Xms1g -Xmx1g
+        options: >-
+          --memory 2g --ulimit memlock=-1:-1 --ulimit nofile=65536:65536
+          --health-cmd "curl -sf -m 8 -u admin:Vecdsl-CI-2026-Search http://127.0.0.1:9200/_cluster/health?wait_for_status=yellow"
+          --health-interval 5s --health-timeout 10s --health-retries 36 --health-start-period 30s
+      redis:
+        image: redis:8.10.3-trixie
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli -h 127.0.0.1 PING" --health-interval 5s --health-timeout 5s --health-retries 24
+          --health-start-period 5s
+    env:
+      CI_REQUIRE_SERVERS: "1"
+      VECDSL_OPENSEARCH_PASSWORD: Vecdsl-CI-2026-Search
+      VECDSL_REDIS_PASSWORD: vecdsl-ci-redis-password
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - name: Redis as the generated compose file runs it (append-only file, everysec, password)
+        run: |
+          redis="${{ job.services.redis.id }}"
+          docker exec "$redis" redis-cli CONFIG SET appendonly yes
+          docker exec "$redis" redis-cli CONFIG SET appendfsync everysec
+          for i in $(seq 1 30); do
+            docker exec "$redis" redis-cli INFO persistence | grep -q '^aof_rewrite_in_progress:0' && break
+            sleep 1
+          done
+          docker exec "$redis" redis-cli CONFIG SET requirepass "$VECDSL_REDIS_PASSWORD"
+          docker exec -e REDISCLI_AUTH="$VECDSL_REDIS_PASSWORD" "$redis" redis-cli MODULE LIST
+      - run: bash ci/typescript-opensearch-redis.sh
+
+  # The npm toolchain packages (vdbc-typescript/toolchain): the platform package of the runner built with
+  # the wheel's runtime recipe, @vecdsl/toolchain packed, their tests (resolver, protocol rule, the core over the
+  # package without java), then the clean-machine test in node:22-slim (no Java) with the DuckDB driver and the
+  # tutorial. The other platforms are built by .github/workflows/release.yml on their own runners.
+  typescript-toolchain:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/typescript-toolchain.sh
+      - run: bash vdbc-typescript/toolchain/tools/container_test.sh node:22-slim
+
+  # The generated builders (vdbc/BUILDERS.md): generator --check, the builder TCK on Python 3.11 and 3.12 (round trip of
+  # the samples, typing, prepare equality, DuckDB execute) and the TypeScript and Java spikes.
+  builders:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/builders.sh
+
+  # The Java core of VDBC (vdbc-java): check.sh (API proof, javac -Werror, jar, unit tests), the TCK at
+  # level Core with the Java adapter, and the Python-Java prepare equality. No vendor server.
+  java-core:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/java-core.sh
+
+  # The Java DuckDB and LanceDB drivers (vdbc-java/drivers), Tier 1: SDK jars from Maven Central by
+  # SHA-256, the shipped runtime against the generator, check.sh (javac -Werror, jars, unit tests), and the TCK at
+  # level Execute for both vendors with the Java adapter. Embedded engines: no server.
+  java-drivers:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/gen-java-projects.sh duckdb lancedb
+      - run: bash ci/java-drivers.sh
+
+  # The Java Qdrant and pgvector drivers, Tier 1 (SPEC 4): the unit tests' server cases and the TCK at level
+  # Execute against service containers of the generated docker-compose files' images (Qdrant 1.20.0 with an API key,
+  # PostgreSQL 18 with pgvector 0.8.7). The key and the password are CI-only placeholders, not secrets.
+  java-drivers-servers:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.20.0
+        ports:
+          - 6333:6333
+          - 6334:6334
+        env:
+          QDRANT__SERVICE__API_KEY: vecdsl-ci-key
+          QDRANT__CLUSTER__ENABLED: "true"
+          QDRANT__STORAGE__OPTIMIZERS__DEFAULT_SEGMENT_NUMBER: "8"
+          QDRANT_URI: http://qdrant:6335
+        options: >-
+          --health-cmd "bash -c '</dev/tcp/127.0.0.1/6333'"
+          --health-interval 10s --health-timeout 5s --health-retries 12 --health-start-period 10s
+      pgvector:
+        image: pgvector/pgvector:0.8.7-pg18-trixie
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: vecdsl
+          POSTGRES_PASSWORD: vecdsl-ci-password
+        options: >-
+          --health-cmd "pg_isready -U postgres -d vecdsl"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 24
+    env:
+      VECDSL_CI_SERVERS: "1"
+      VECDSL_QDRANT_API_KEY: vecdsl-ci-key
+      VECDSL_PGVECTOR_PASSWORD: vecdsl-ci-password
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/gen-java-projects.sh qdrant pgvector
+      - run: bash ci/java-drivers-servers.sh
+
+  # The Java OpenSearch and Redis drivers, Tier 2 (SPEC 4), as the Python drivers of both vendors (job
+  # drivers, no vendor server): the generated Java projects first (org.ftn.vecDSL.tests/generated is not in
+  # git), SDK jars from Maven Central by SHA-256, the shipped runtimes against the generator, check.sh opensearch
+  # redis (javac -Werror, jars, the unit tests against fake servers in the test JVM). The TCK against OpenSearch 3.9.0
+  # and Redis 8.10.3 runs at release time (the same script with VECDSL_TCK_OPENSEARCH_URL and VECDSL_TCK_REDIS_URL),
+  # not here. JAVA_DRIVER_OPENSEARCH_REDIS_JOB
+  java-drivers-opensearch-redis:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/gen-java-projects.sh opensearch redis
+      - run: bash ci/java-drivers-opensearch-redis.sh
+
+  # The Java Chroma and Weaviate drivers, Tier 1 as their Python and TypeScript drivers: service
+  # containers of the generated docker-compose files (Chroma 1.5.9, no authentication; Weaviate 1.40.4, REST 8080 and
+  # gRPC 50051), the generated Java projects (ignored by .gitignore, so ci/gen-java-projects.sh writes them first,
+  # not in a checkout), SDK jars from Maven Central by SHA-256, check.sh chroma weaviate with the unit tests'
+  # server cases, and the TCK at level Execute for both vendors. JAVA_DRIVER_CHROMA_WEAVIATE_JOB
+  java-drivers-chroma-weaviate:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      chroma:
+        image: chromadb/chroma:1.5.9
+        ports:
+          - 8000:8000
+        options: >-
+          --health-cmd "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8000'"
+          --health-interval 10s --health-timeout 5s --health-retries 12 --health-start-period 10s
+      weaviate:
+        image: cr.weaviate.io/semitechnologies/weaviate:1.40.4
+        ports:
+          - 8080:8080
+          - 50051:50051
+        env:
+          QUERY_DEFAULTS_LIMIT: "25"
+          AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+          PERSISTENCE_DATA_PATH: /var/lib/weaviate
+          CLUSTER_HOSTNAME: node1
+          ENABLE_MODULES: backup-filesystem,generative-dummy,reranker-dummy
+          BACKUP_FILESYSTEM_PATH: /var/lib/weaviate/backups
+          OBJECTS_TTL_DELETE_SCHEDULE: "0 */6 * * *"
+          RUNTIME_REINDEX_ENABLED: "true"
+        options: >-
+          --health-cmd "wget -q --spider http://localhost:8080/v1/.well-known/ready || exit 1"
+          --health-interval 10s --health-timeout 5s --health-retries 12 --health-start-period 20s
+    env:
+      VECDSL_CI_SERVERS: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/gen-java-projects.sh chroma weaviate
+      - run: bash ci/java-drivers-chroma-weaviate.sh
+
+  # The Java Milvus and Elasticsearch drivers, Tier 2 (SPEC 4), as the Python drivers of both vendors
+  # (job drivers, no vendor server): SDK jars from Maven Central by SHA-256, the shipped runtimes against the
+  # generator, check.sh milvus elasticsearch (javac -Werror, jars, the unit tests; Elasticsearch against a fake
+  # server in the test JVM). The TCK against Milvus 3.0.4 and Elasticsearch 9.5.6 runs at release time (the same
+  # script with VECDSL_TCK_MILVUS_URL and VECDSL_TCK_ELASTICSEARCH_URL), not here. JAVA_DRIVER_MILVUS_ELASTICSEARCH_JOB
+  java-drivers-milvus-elasticsearch:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/gen-java-projects.sh milvus elasticsearch
+      - run: bash ci/java-drivers-milvus-elasticsearch.sh
+
+  # The Java MongoDB and Vespa drivers, Tier 2 (SPEC 4), as the Python drivers of both vendors (job
+  # drivers, no vendor server): SDK jars from Maven Central by SHA-256 (Vespa has no vendor SDK), the shipped
+  # runtimes against the generator, check.sh mongodb vespa (javac -Werror, jars, the unit tests against stand-ins in
+  # the test JVM). The generated projects come first (generated/ is not committed). The TCK against
+  # MongoDB Atlas Local 9.0.4 and Vespa 8.781.11 runs at release time (the same script with VECDSL_TCK_MONGODB_URL
+  # and VECDSL_TCK_VESPA_URL), not here. JAVA_DRIVER_MONGODB_VESPA_JOB
+  java-drivers-mongodb-vespa:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/gen-java-projects.sh mongodb vespa
+      - run: bash ci/java-drivers-mongodb-vespa.sh
+
+  # The Java Pinecone and Oracle drivers, Tier 2 (SPEC 4), as the Python drivers of both vendors (job
+  # drivers, no vendor server): SDK jars from Maven Central by SHA-256 (Pinecone has no vendor SDK), the shipped
+  # runtimes against the generator, check.sh pinecone oracledb (javac -Werror, jars, the unit tests against fakes in
+  # the test JVM and Pinecone's stateful stub). The TCK against Oracle AI Database 26ai Free runs at release time
+  # (the same script with VECDSL_TCK_ORACLEDB_URL); Pinecone's needs a project and a secret (by hand).
+  java-drivers-pinecone-oracledb:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/gen-java-projects.sh pinecone oracledb
+      - run: bash ci/java-drivers-pinecone-oracledb.sh
+
+  # vecDSL embedded in host code: the TypeScript tag @vecdsl/tag (vdbc-typescript/tag: tsc --strict, the
+  # unit tests with the position rules against the parser's golden file, the core at level Core and the tagged tutorial
+  # on DuckDB through @vecdsl/driver-duckdb, npm pack) and the Java helper (vdbc-java/embedded: check.sh with the
+  # embedded tutorial on DuckDB through vecdsl-driver-duckdb, SDK jars from Maven Central by SHA-256). No server.
+  embedded:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/embedded.sh
+
+  # PyPI packaging (VDBC D19): sdists and wheels of the core and the drivers, twine check, the
+  # vecdsl-toolchain wheel on Temurin 21 (jlink, jmods) and the install test without a JDK. Builds and checks only:
+  # nothing is published from CI.
+  packaging:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/packaging.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: python-distributions
+          path: |
+            ci/.work/dist
+            ci/.work/dist-toolchain
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
+  # Optional: a failure here does not fail the workflow. VS Code is downloaded by @vscode/test-electron and runs under
+  # xvfb-run.
+  extension-integration:
+    needs: build-lsp
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: vscode-vecdsl/package-lock.json
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-lsp-jar
+          path: vecdsl-lsp/target
+      - run: bash ci/build-extension.sh
+      - run: bash ci/extension-integration.sh
+
+  samples:
+    needs: [build-cli, tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - uses: actions/download-artifact@v8
+        with:
+          name: generated-by-tests
+          path: org.ftn.vecDSL.tests/generated
+      - run: bash ci/samples.sh
+
+  site:
+    needs: [coverage-index, build-cli, build-lsp, tests, build-extension, samples]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: vecdsl-cli-jar
+          path: vecdsl-cli/target
+      - run: CI_RUN="passing, run ${GITHUB_RUN_NUMBER}, $(date -u +%Y-%m-%d)" bash ci/site.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: capability-matrix
+          path: coverage-site/site
+          if-no-files-found: error
+      # The public pages are published with each release (pages.yml)

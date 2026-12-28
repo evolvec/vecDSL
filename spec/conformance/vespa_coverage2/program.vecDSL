@@ -1,0 +1,86 @@
+script vespaCoverage2
+targets [ vespa ]
+version "1.0"
+description "The Vespa coverage sample: the 'within' clause and the 'any' predicate over an array of structs (sameElement), binary and scalar quantization with exact scores, and the null rule on a field some records lack; runs on a fresh node and leaves it without the schemas"
+param queryVector : vector = [1.0, 0.0]
+param probe : vector = [0.9, 0.1, 0.3, -0.2, 0.5, -0.4, 0.1, 0.7]
+
+connectLocal: create connection local uri "http://127.0.0.1:8090"
+
+dropShelf: drop shelf if-exists
+
+createShelf: create collection shelf {
+    primary id
+    field id type int
+    field title type varchar
+    field rating type int
+    field passages type array element-type struct nested {
+        field tag type varchar
+        field lang type varchar
+        field pages type int
+    }
+    vector-field shelfVector type float_vector dim 2 metric cosine
+}
+
+importShelf: bulk-import into shelf from "file://../shelf.jsonl" format json
+
+introInEnglish: vector-search in shelf top 5 query vector $queryVector within passages ( tag eq "intro" and lang eq "en" ) output [title]
+
+longPassage: vector-search in shelf top 5 query vector $queryVector within passages ( pages gt 10 ) output [title] where title neq "Atlas of vectors"
+
+englishNotIntro: vector-search in shelf top 5 query vector $queryVector within passages ( lang eq "en" and not tag eq "intro" ) output [title]
+
+bodyOrShortIntro: vector-search in shelf top 5 query vector $queryVector within passages ( tag eq "body" or ( tag eq "intro" and pages between 1 to 4 ) ) output [title, passages]
+
+anyIntroInEnglish: count in shelf where any passages ( tag eq "intro" and lang eq "en" )
+
+noIntroInEnglish: count in shelf where not any passages ( tag eq "intro" and lang eq "en" )
+
+absentNeq: vector-search in shelf top 5 query vector $queryVector output [title] where rating neq 4
+
+absentNotIn: vector-search in shelf top 5 query vector $queryVector output [title] where rating not_in [4, 5]
+
+absentNot: vector-search in shelf top 5 query vector $queryVector output [title] where not rating eq 4
+
+absentLess: vector-search in shelf top 5 query vector $queryVector output [title] where rating lt 5
+
+dropQuantized: drop gauges if-exists
+
+createQuantized: create collection gauges {
+    primary id
+    field id type int
+    field label type varchar
+    vector-field signs type float_vector dim 8 metric cosine {
+        vector-index signsIndex family hnsw { quantization type binary rescore oversampling 2 }
+    }
+    vector-field halves type float_vector dim 8 metric euclidean {
+        vector-index halvesIndex family hnsw { quantization type scalar bits 16 }
+    }
+    vector-field octets type float_vector dim 8 metric cosine {
+        vector-index octetsIndex family hnsw { quantization type scalar bits 8 }
+    }
+}
+
+seedQuantized: insert into gauges values [
+    { id: 1, label: "north", signs: [0.9, 0.1, 0.3, -0.2, 0.5, -0.4, 0.1, 0.7], halves: [0.9, 0.1, 0.3, -0.2, 0.5, -0.4, 0.1, 0.7], octets: [0.9, 0.1, 0.3, -0.2, 0.5, -0.4, 0.1, 0.7] },
+    { id: 2, label: "east", signs: [0.8, 0.2, 0.1, -0.1, 0.4, -0.5, 0.2, 0.6], halves: [0.8, 0.2, 0.1, -0.1, 0.4, -0.5, 0.2, 0.6], octets: [0.8, 0.2, 0.1, -0.1, 0.4, -0.5, 0.2, 0.6] },
+    { id: 3, label: "south", signs: [-0.7, 0.3, -0.2, 0.6, -0.1, 0.8, -0.3, 0.2], halves: [-0.7, 0.3, -0.2, 0.6, -0.1, 0.8, -0.3, 0.2], octets: [-0.7, 0.3, -0.2, 0.6, -0.1, 0.8, -0.3, 0.2] },
+    { id: 4, label: "west", signs: [0.1, -0.9, 0.4, 0.3, -0.6, 0.2, 0.5, -0.1], halves: [0.1, -0.9, 0.4, 0.3, -0.6, 0.2, 0.5, -0.1], octets: [0.1, -0.9, 0.4, 0.3, -0.6, 0.2, 0.5, -0.1] },
+    { id: 5, label: "centre", signs: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3], halves: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3], octets: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3] }
+]
+
+binaryExact: vector-search in gauges top 3 query vector $probe using signs output [label]
+
+halfExact: vector-search in gauges top 3 query vector $probe using halves output [label]
+
+bytesExact: vector-search in gauges top 3 query vector $probe using octets output [label]
+
+bytesById: vector-search in gauges top 2 query id 3 using octets output [label]
+
+changeQuantized: update gauges set { signs: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, -0.3], halves: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, -0.3], octets: [0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3, -0.3] } ids [5]
+
+bytesAfterUpdate: vector-search in gauges top 5 query vector $probe using octets output [label]
+
+cleanQuantized: drop gauges if-exists
+
+cleanShelf: drop shelf if-exists

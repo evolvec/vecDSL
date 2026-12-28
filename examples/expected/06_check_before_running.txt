@@ -1,0 +1,4 @@
+duckdb: can run it
+pgvector: can run it
+chroma: cannot run it
+  unsupported on chroma: Chroma searches its HNSW graph and has no exhaustive search option

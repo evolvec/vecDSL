@@ -1,0 +1,28 @@
+{
+  "sample": "duckdb_full",
+  "target": "milvus",
+  "targetsClause": "targets [ milvus ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus adds and drops fields but cannot rename them", "line": 73, "column": 27},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no transaction API (every write commits on its own).", "line": 99, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus snapshots whole collections", "line": 115, "column": 53},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no transaction API (every write commits on its own).", "line": 160, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no per-query exact search (a FLAT index is always exhaustive)", "line": 187, "column": 83},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus pages searches by offset and scrolls by primary key, not by an opaque cursor", "line": 210, "column": 90},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 212, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus runs multi-stage retrieval only as hybrid search legs", "line": 230, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus pages searches by offset and scrolls by primary key, not by an opaque cursor", "line": 235, "column": 107},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 237, "column": 100},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus pages searches by offset and scrolls by primary key, not by an opaque cursor", "line": 254, "column": 61},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 259, "column": 56},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus pages searches by offset and scrolls by primary key, not by an opaque cursor", "line": 291, "column": 89},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 293, "column": 84},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus pages searches by offset and scrolls by primary key, not by an opaque cursor", "line": 327, "column": 45},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no parallel scroll slices", "line": 329, "column": 35},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: with slice", "line": 329, "column": 40},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no parallel scroll slices", "line": 331, "column": 36},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: with slice", "line": 331, "column": 41}
+  ]
+}

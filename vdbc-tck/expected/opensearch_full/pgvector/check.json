@@ -1,0 +1,23 @@
+{
+  "sample": "opensearch_full",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL has fixed limits (1600 columns per table, 2000 indexed and 16000 stored dimensions per vector) and no per-table limit settings", "line": 63, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL rows carry no version number (xmin is the id of the inserting transaction), and the generator adds no version column", "line": 119, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL keeps tables in its data directory or in tablespaces that a superuser creates for server directories", "line": 182, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: one PostgreSQL server holds the data; streaming replication is configured on the servers, and core PostgreSQL has no sharding", "line": 211, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: one PostgreSQL server holds the data; streaming replication is configured on the servers, and core PostgreSQL has no sharding", "line": 212, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: a tsquery phrase fixes the distance between terms (<N>) and has no slop", "line": 259, "column": 103},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: a tsquery combines terms with and, or and phrase operators and has no minimum number of matching terms", "line": 263, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: full-text search matches normalized lexemes exactly (pg_trgm similarity is a separate operator without ts_rank scores)", "line": 265, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL explains query plans (EXPLAIN), not scores", "line": 292, "column": 55},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL explains query plans (EXPLAIN), not scores", "line": 297, "column": 73},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 410, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 414, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL has no scheduler in the pgvector image (pg_cron) and no SQL backup", "line": 418, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL backs up with pg_dump and pg_basebackup, client programs outside SQL (pg_export_snapshot names a snapshot only for the transaction that exports it)", "line": 422, "column": 13}
+  ]
+}

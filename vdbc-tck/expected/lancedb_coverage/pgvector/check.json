@@ -1,0 +1,1 @@
+{"sample": "lancedb_coverage", "target": "pgvector", "targetsClause": "targets [ pgvector ]", "status": 0, "errors": [], "warnings": []}

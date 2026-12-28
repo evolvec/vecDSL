@@ -1,0 +1,1 @@
+{"sample": "opensearch_coverage", "target": "vespa", "targetsClause": "targets [ vespa ]", "status": 0, "errors": [], "warnings": []}

@@ -1,0 +1,12 @@
+{
+  "implemented": {
+    "python": ["G3-1", "G3-2", "G3-3", "T-LVL-1", "T-LVL-2", "T-VER-1", "T-VER-2", "T-VER-3", "T-REG-1", "T-REG-2", "T-REG-3", "T-CONN-1", "T-CONN-2", "T-CONN-3", "T-CONN-4", "T-CONN-5", "T-CONN-6", "T-PREP-1", "T-PREP-2", "T-PREP-3", "T-PREP-4", "T-PREP-5", "T-PREP-6", "T-TC-1", "T-TC-2", "T-TC-3", "T-BIND-1", "T-BIND-2", "T-BIND-3", "T-BIND-4", "T-BIND-5", "T-BIND-6", "T-EXEC-1", "T-EXEC-2", "T-EXEC-3", "T-EXEC-4", "T-EXEC-5", "T-EXEC-6", "T-EXEC-8", "T-RS-1", "T-RS-2", "T-RS-4", "T-RS-5", "T-PROV-1", "T-PROV-2", "T-CAP-1", "T-CAP-2", "T-CAP-3", "T-CAP-4", "T-ERR-1", "T-ERR-2", "T-ERR-3", "T-SEC-1", "T-SEC-2", "T-SEC-3", "T-SEC-4", "T-SPI-1", "T-SPI-2", "T-SPI-3", "T-INS-1", "T-INS-2", "T-INS-3", "T-HOST-1", "T-API-2", "T-EXEC-7", "T-INS-4", "T-INS-5", "T-SEM-1"],
+    "typescript": ["G3-1", "G3-2", "G3-3", "T-LVL-2", "T-VER-1", "T-REG-1", "T-PREP-1", "T-PREP-2", "T-PREP-3", "T-PREP-4", "T-PREP-5", "T-PREP-6", "T-GEN-2", "T-TC-1", "T-TC-2", "T-TC-3", "T-BIND-1", "T-BIND-2", "T-BIND-3", "T-BIND-4", "T-BIND-5", "T-RS-2", "T-PROV-1", "T-PROV-2", "T-CAP-1", "T-CAP-2", "T-CAP-3", "T-ERR-2", "T-ERR-3", "T-SEC-1", "T-SEC-4", "T-INS-1", "T-INS-2", "T-INS-3", "T-INS-4", "T-HOST-1", "T-LVL-1", "T-VER-2", "T-VER-3", "T-REG-2", "T-REG-3", "T-CONN-1", "T-CONN-2", "T-CONN-3", "T-CONN-4", "T-CONN-5", "T-CONN-6", "T-BIND-6", "T-EXEC-1", "T-EXEC-2", "T-EXEC-3", "T-EXEC-4", "T-EXEC-5", "T-EXEC-6", "T-EXEC-8", "T-RS-1", "T-RS-3", "T-RS-4", "T-RS-5", "T-CAP-4", "T-ERR-1", "T-SEC-2", "T-SEC-3", "T-SPI-1", "T-SPI-2", "T-SPI-3", "T-EXEC-7", "T-INS-5", "T-SEM-1"],
+    "java": ["G3-1", "G3-2", "G3-3", "T-LVL-1", "T-LVL-2", "T-VER-1", "T-VER-2", "T-VER-3", "T-REG-1", "T-REG-2", "T-REG-3", "T-CONN-1", "T-CONN-2", "T-CONN-3", "T-CONN-4", "T-CONN-5", "T-CONN-6", "T-PREP-1", "T-PREP-2", "T-PREP-3", "T-PREP-4", "T-PREP-5", "T-PREP-6", "T-BIND-1", "T-BIND-2", "T-BIND-3", "T-BIND-4", "T-BIND-5", "T-EXEC-1", "T-EXEC-2", "T-EXEC-3", "T-EXEC-4", "T-EXEC-5", "T-EXEC-6", "T-EXEC-8", "T-RS-1", "T-RS-2", "T-RS-4", "T-RS-5", "T-PROV-1", "T-PROV-2", "T-CAP-1", "T-CAP-2", "T-CAP-3", "T-CAP-4", "T-ERR-1", "T-ERR-2", "T-ERR-3", "T-SEC-1", "T-SEC-2", "T-SEC-3", "T-SEC-4", "T-SPI-1", "T-SPI-2", "T-SPI-3", "T-INS-1", "T-INS-2", "T-INS-3", "T-HOST-1", "T-INS-4", "T-EXEC-7", "T-INS-5", "T-SEM-1"]
+  },
+  "notApplicable": {
+    "python": [],
+    "typescript": ["T-API-2"],
+    "java": ["T-TC-1", "T-TC-2", "T-TC-3", "T-API-2"]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "sample": "weaviate_coverage",
+  "target": "redis",
+  "targetsClause": "targets [ redis ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no generative models", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no reranking models", "line": 12, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no reranking models", "line": 49, "column": 84},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no reranking models", "line": 67, "column": 64},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no generative models", "line": 109, "column": 18},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no generative models", "line": 112, "column": 18}
+  ]
+}

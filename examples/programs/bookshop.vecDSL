@@ -1,0 +1,29 @@
+// A small bookshop: one collection, three books and one search.
+script bookshop
+targets [duckdb, qdrant]
+param q: vector = [1.0, 0.0, 0.0]
+
+drop books if-exists
+
+create collection books {
+    primary id
+    field id type int
+    field title type varchar
+    field price type float
+    vector-field embedding type float_vector dim 3 metric cosine
+}
+
+insert into books
+    values [
+        { id: 1, title: "Vector search in practice", price: 39.5, embedding: [0.9, 0.1, 0.0] },
+        { id: 2, title: "Graph databases", price: 28.0, embedding: [0.6, 0.7, 0.1] },
+        { id: 3, title: "Search engines", price: 95.0, embedding: [0.8, 0.2, 0.1] }
+    ]
+    wait
+
+nearest: vector-search in books
+    top 2
+    query vector $q
+    using embedding
+    output [title, price]
+    where price lt 50

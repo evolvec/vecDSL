@@ -1,0 +1,90 @@
+{
+  "format": "vdbc-tck results 1",
+  "sample": "limits_coverage",
+  "target": "chroma",
+  "recorded": {
+    "host": "python",
+    "toolchain": "0.1.0",
+    "irHash": "9f3fe1c71415a43b4d4eae0f4ff7ec1c43c84659bb8845a074dd9b5c65088003",
+    "sdk": {"package": "chromadb-client", "version": "1.5.9"},
+    "server": "Chroma API 1.0.0",
+    "date": "2026-12-18",
+    "reviewed": false,
+    "engine": "server"
+  },
+  "connection": "vecdsl:chroma:http://localhost:8000",
+  "steps": [
+    {"op": "connect", "url": "{connection}"},
+    {"op": "prepare", "targets": "chroma"},
+    {"op": "execute"}
+  ],
+  "statements": [
+    {"index": 0, "label": "dropOld", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 1, "label": "createNotes", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "concealed"], ["Concept FieldLimit", "concealed"], ["Concept VectorField", "native"]]},
+    {
+      "index": 2,
+      "label": "atLimit",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 2,
+      "counts": {"insert_count": 2, "skipped": 0},
+      "provenance": [["Method Insert", "concealed"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.waitForPersistence", "concealed"]]
+    },
+    {
+      "index": 3,
+      "label": "upsertAtLimit",
+      "construct": "Method Upsert",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"upsert_count": 1},
+      "provenance": [["Method Upsert", "concealed"], ["Upsert.name", "not-applicable"], ["Upsert.collection", "native"], ["Upsert.source", "native"], ["Upsert.waitForPersistence", "concealed"]]
+    },
+    {
+      "index": 4,
+      "label": "setAtLimit",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "concealed"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.ids", "native"], ["Update.waitForPersistence", "concealed"]]
+    },
+    {
+      "index": 5,
+      "label": "recordsAtLimit",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "concealed"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.source", "native"], ["Update.ids", "native"], ["Update.waitForPersistence", "concealed"]]
+    },
+    {"index": 6, "label": "countAll", "construct": "Method Count", "kind": "VALUE", "value": 3, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {"index": 7, "label": "byTitle", "construct": "Method Count", "kind": "VALUE", "value": 1, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"index": 8, "label": "byTitles", "construct": "Method Count", "kind": "VALUE", "value": 1, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {
+      "index": 9,
+      "label": "readBack",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"body": "日本ab", "title": "abcdef", "tags": ["a", "b"]}
+        },
+        {
+          "key": 2,
+          "score": null,
+          "fields": {"body": "éééé", "title": "éééééé", "tags": ["x", "y"]}
+        },
+        {
+          "key": 3,
+          "score": null,
+          "fields": {"body": "ab€def", "title": "日本語のメモ", "tags": ["d", "e"]}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]
+    },
+    {"index": 10, "label": "dropAgain", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

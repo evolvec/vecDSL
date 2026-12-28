@@ -1,0 +1,32 @@
+{
+  "sample": "redis_full",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: an API key reaches one Pinecone project, and projects are created through the Admin API with service-account credentials", "line": 20, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone authenticates every request with a project API key; keys, roles and SSO are managed in the console or the Admin API", "line": 57, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone authenticates every request with a project API key; keys, roles and SSO are managed in the console or the Admin API", "line": 61, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 87, "column": 24},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 87, "column": 34},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 90, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone applies each write request on its own", "line": 113, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 134, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 135, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 141, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 143, "column": 103},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone documents do not expire", "line": 143, "column": 87},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 148, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 163, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 165, "column": 38},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 169, "column": 32},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone maintains its indexes with every write and has no rebuild call", "line": 216, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone serverless search has no exhaustive mode", "line": 231, "column": 83},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no total hit count", "line": 235, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no total hit count", "line": 257, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 318, "column": 47},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 336, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone indexes cannot be renamed", "line": 352, "column": 36}
+  ]
+}

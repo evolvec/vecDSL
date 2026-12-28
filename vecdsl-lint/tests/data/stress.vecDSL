@@ -1,0 +1,4 @@
+script stress // a comment with café, 😀 and a backslash \ and `ticks` and ${x} and """
+	description "tab\t and quote" 
+   
+n: count in items  

@@ -1,0 +1,34 @@
+{
+ "host": "java",
+ "fragments": [
+  {
+   "form": "call",
+   "start": [
+    3,
+    29
+   ],
+   "end": [
+    6,
+    11
+   ],
+   "text": "script crlf\n  n: count in c\n",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     4,
+     9,
+     12
+    ],
+    [
+     12,
+     5,
+     9,
+     16
+    ]
+   ]
+  }
+ ],
+ "findings": []
+}

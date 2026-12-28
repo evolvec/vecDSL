@@ -1,0 +1,17 @@
+{
+  "sample": "mongodb_full",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL has fixed limits (1600 columns per table, 2000 indexed and 16000 stored dimensions per vector) and no per-table limit settings", "line": 69, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL rows carry no version number (xmin is the id of the inserting transaction), and the generator adds no version column", "line": 125, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL rows do not expire, and the pgvector image has no scheduler (pg_cron) to delete them", "line": 145, "column": 118},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL rows do not expire, and the pgvector image has no scheduler (pg_cron) to delete them", "line": 147, "column": 119},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL keeps tables in its data directory or in tablespaces that a superuser creates for server directories", "line": 225, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: one PostgreSQL server holds the data; streaming replication is configured on the servers, and core PostgreSQL has no sharding", "line": 248, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: a tsquery phrase fixes the distance between terms (<N>) and has no slop", "line": 290, "column": 103},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: full-text search matches normalized lexemes exactly (pg_trgm similarity is a separate operator without ts_rank scores)", "line": 294, "column": 76}
+  ]
+}

@@ -1,0 +1,1 @@
+{"name": "pinecone_demo", "kind": "sample", "program": "spec/conformance/pinecone_demo/program.vecDSL", "ir": "spec/conformance/pinecone_demo/ir.json", "diagnostics": "spec/conformance/pinecone_demo/diagnostics.json", "targets": ["pinecone"], "irHash": "69e8afd97b26b40f172e2d097cf09d32fcf1af8c842478fbc12f87a2b49694f4"}

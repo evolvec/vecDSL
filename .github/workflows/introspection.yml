@@ -1,0 +1,59 @@
+# The result contract of introspection statements and the rounding of result values (decision D32): the
+# Milvus runtimes' canonical keys and rounding in Python (with Milvus Lite, a real engine) and TypeScript (the shipped
+# runtime compiled as the driver compiles it), the TCK check that fails the text of an object in an introspection value,
+# and the re-derived milvus_full recording. The Java checks run with the Java Milvus driver's unit tests
+# (vdbc-java/drivers/check.sh, D32Checks); a Milvus server is not needed by any step here.
+name: Introspection
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: introspection-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the core and the Milvus driver (with Milvus Lite where it has a wheel, not on Windows)
+        run: python -m pip install ./vdbc-python/core "./vdbc-python/drivers/milvus${{ runner.os == 'Linux' && '[lite]' || '' }}" pytest
+      - name: D32 tests of the Milvus runtime (canonical keys, vendor JSON, rounding; one on Milvus Lite, skipped without it)
+        run: python -m pytest -q vdbc-python/drivers/milvus/tests -k d32
+      - name: The D32 tools (the check of introspection values, the re-derivation is current)
+        run: python -m pytest -q vdbc-tck/tools/tests/test_d32_tools.py
+      - name: The milvus_full recording is the re-derived one
+        run: python vdbc-tck/tools/rederive_d32.py --check
+
+  typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Install the Milvus driver's dependencies and compile its shipped runtime
+        working-directory: vdbc-typescript/drivers/milvus
+        run: npm ci --no-audit --no-fund && node ../tools/build_runtime.mjs
+      - name: D32 tests of the shipped runtime (canonical keys, vendor JSON, rounding)
+        working-directory: vdbc-typescript/drivers/milvus
+        run: |
+          npx tsc --target ES2022 --lib ES2022 --module NodeNext --moduleResolution NodeNext --strict --noUnusedLocals \
+            --types node --rootDir . --outDir build test/d32.test.ts
+          node --test build/test/d32.test.js

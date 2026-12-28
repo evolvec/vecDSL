@@ -1,0 +1,15 @@
+{
+  "sample": "milvus_full",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: Lance tables have no constraints. limits inside a field declaration are listed as ignored", "line": 25, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB computes no columns with server-side functions (full-text search is an index; embedding functions run in the client SDK)", "line": 32, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 33, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 66, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 66, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB has no table aliases", "line": 180, "column": 12}
+  ]
+}

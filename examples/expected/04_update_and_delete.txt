@@ -1,0 +1,3 @@
+records: 2
+  Lamp: 3
+  Chair: 10

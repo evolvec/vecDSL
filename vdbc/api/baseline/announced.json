@@ -1,0 +1,14 @@
+{
+ "about": "Announced breaking changes (D36). An entry covers the breaking differences of its contract whose element keys match one of its patterns (fnmatch), for the contract version it names; that version must be the contract's marker when the change is checked. Keys are those of the baselines in this folder. Every entry has a ref: a DECISIONS.md number, an RFC, or a SPEC Changes row.",
+ "announcements": [
+  {
+   "contract": "coverage-index",
+   "version": "none",
+   "ref": "D9, D36",
+   "elements": [
+    "row.pending"
+   ],
+   "note": "Every variant is generated since 2.0.0, so no row is marked construct or part any more."
+  }
+ ]
+}

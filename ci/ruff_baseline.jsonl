@@ -1,0 +1,95 @@
+{"rule": "B007", "path": "builders/python/src/vecdsl_builder/_runtime.py", "line_text": "for attribute, key, code in self._FIELDS:"}
+{"rule": "B009", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "if items and all(type(i).KIND == \"NumberLit\" and getattr(i, \"value\") is not None for i in items):"}
+{"rule": "B009", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "if kind == \"EnvRef\" and getattr(node, \"variable\") is not None:"}
+{"rule": "B009", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "if kind == \"ParamRef\" and getattr(node, \"param\") is not None:"}
+{"rule": "B009", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "if kind in (\"NumberLit\", \"StringLit\", \"BoolLit\") and getattr(node, \"value\") is not None:"}
+{"rule": "B009", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "items = getattr(node, \"items\")"}
+{"rule": "B009", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "return f\"env({json.dumps(getattr(node, 'variable'), ensure_ascii=False)})\""}
+{"rule": "B009", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "return f\"lit({self.expr(getattr(node, 'value'), code, indent)})\""}
+{"rule": "B009", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "return f\"param({json.dumps(getattr(node, 'param'))})\""}
+{"rule": "B009", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "return self._call(\"vector(\", \")\", [self.expr(getattr(i, \"value\"), \"n\", indent) for i in items],"}
+{"rule": "T201", "path": "builders/python/src/vecdsl_builder/ir2builder.py", "line_text": "print(f\"ir2builder: {error}\", file=sys.stderr)"}
+{"rule": "F541", "path": "builders/tests/test_roundtrip.py", "line_text": "assert path.read_text(encoding=\"utf-8\") == expected, f\"regenerate: python builders/tests/regen_examples.py\""}
+{"rule": "ARG001", "path": "ci/lint_scripts.py", "line_text": "def lint_text(rel: str, data: bytes, root: Path, sources: dict, lf_patterns: list[str], file_path: Path | None,"}
+{"rule": "B007", "path": "ci/lint_scripts.py", "line_text": "for cmd, depth in self.commands:"}
+{"rule": "B007", "path": "coverage-site/tools/build_site.py", "line_text": "for number, heading, names in areas:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/chroma/python/vecdsl_chroma_runtime.py", "line_text": "def check_limits(client: Any, limits: dict[str, Any], record: dict[str, Any]) -> None:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/chroma/python/vecdsl_chroma_runtime.py", "line_text": "def read_records(client: Client, location: str) -> list[dict[str, Any]]:"}
+{"rule": "B007", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/chroma/python/vecdsl_chroma_runtime.py", "line_text": "for index, rid in enumerate(page[\"ids\"]):"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/duckdb/python/vecdsl_duckdb_runtime.py", "line_text": "def read_records(client: Client, location: str) -> list[dict[str, Any]]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/elasticsearch/python/vecdsl_elasticsearch_runtime.py", "line_text": "def check_limits(client: Client, limits: dict[str, Any], record: dict[str, Any]) -> None:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/elasticsearch/python/vecdsl_elasticsearch_runtime.py", "line_text": "def ids(client: Client, values: Sequence[Any]) -> list[str]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/elasticsearch/python/vecdsl_elasticsearch_runtime.py", "line_text": "def read_records(client: Client, location: str, columns: dict[str, str] | None = None) -> list[dict[str, Any]]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/elasticsearch/python/vecdsl_elasticsearch_runtime.py", "line_text": "def shape(client: Client, candidates: Sequence[dict[str, Any]], spec: dict[str, Any], vectors: Sequence[str]) -> Any:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/lancedb/python/vecdsl_lancedb_runtime.py", "line_text": "def await_index(client: Client, table: dict[str, Any], name: str, timeout: float = 300.0) -> dict[str, Any]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/lancedb/python/vecdsl_lancedb_runtime.py", "line_text": "def shape(client: Client, candidates: Sequence[dict[str, Any]], spec: dict[str, Any]) -> Any:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/milvus/python/vecdsl_milvus_runtime.py", "line_text": "consistency_level: str | None = None) -> list[dict[str, Any]]:"}
+{"rule": "BLE001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/milvus/python/vecdsl_milvus_runtime.py", "line_text": "except Exception as error:", "count": 2}
+{"rule": "BLE001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/milvus/python/vecdsl_milvus_runtime.py", "line_text": "except Exception:"}
+{"rule": "ERA001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/milvus/python/vecdsl_milvus_runtime.py", "line_text": "# ---------------------------------------------------------------- introspection (D32)"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/mongodb/python/vecdsl_mongodb_runtime.py", "line_text": "def check_limits(client: Client, limits: dict[str, Any], record: dict[str, Any]) -> None:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/mongodb/python/vecdsl_mongodb_runtime.py", "line_text": "def read_records(client: Client, location: str, columns: dict[str, str] | None = None) -> list[dict[str, Any]]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/mongodb/python/vecdsl_mongodb_runtime.py", "line_text": "def shape(client: Client, candidates: Sequence[dict[str, Any]], spec: dict[str, Any], vectors: Sequence[str]) -> Any:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/opensearch/python/vecdsl_opensearch_runtime.py", "line_text": "def check_limits(client: Client, limits: dict[str, Any], record: dict[str, Any]) -> None:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/opensearch/python/vecdsl_opensearch_runtime.py", "line_text": "def ids(client: Client, values: Sequence[Any]) -> list[str]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/opensearch/python/vecdsl_opensearch_runtime.py", "line_text": "def read_records(client: Client, location: str, columns: dict[str, str] | None = None) -> list[dict[str, Any]]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/opensearch/python/vecdsl_opensearch_runtime.py", "line_text": "def shape(client: Client, candidates: Sequence[dict[str, Any]], spec: dict[str, Any], vectors: Sequence[str]) -> Any:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/oracledb/python/vecdsl_oracledb_runtime.py", "line_text": "def read_records(client: Client, location: str, columns: dict[str, str] | None = None) -> list[dict[str, Any]]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/oracledb/python/vecdsl_oracledb_runtime.py", "line_text": "def text_query(client: Client | None, text: str, mode: str, stem: bool = False, fuzzy: bool = False, span: int | None = None,"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/oracledb/python/vecdsl_oracledb_runtime.py", "line_text": "def wildcard_pattern(client: Client | None, pattern: str) -> str:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/pgvector/python/vecdsl_pgvector_runtime.py", "line_text": "def read_records(client: Client, location: str, columns: dict[str, str] | None = None) -> list[dict[str, Any]]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/pinecone/python/vecdsl_pinecone_runtime.py", "line_text": "def _paged(fetch: Any, items: str, token_name: str = \"paginationToken\") -> list[Any]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/pinecone/python/vecdsl_pinecone_runtime.py", "line_text": "def check_limits(client: Any, limits: dict[str, Any], record: dict[str, Any]) -> None:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/pinecone/python/vecdsl_pinecone_runtime.py", "line_text": "def read_records(client: Client, location: str) -> list[dict[str, Any]]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/qdrant/python/vecdsl_qdrant_runtime.py", "line_text": "def connect(uri: str, api_key: str | None = None, grpc_port: int | None = None, timeout: float | None = None) -> Client:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/qdrant/python/vecdsl_qdrant_runtime.py", "line_text": "def read_records(client: Client, location: str) -> list[dict[str, Any]]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/qdrant/python/vecdsl_qdrant_runtime.py", "line_text": "def shape(client: Client, candidates: Sequence[dict[str, Any]], spec: dict[str, Any], vectors: Sequence[str]) -> Any:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/redis/python/vecdsl_redis_runtime.py", "line_text": "def read_records(client: Client, location: str, columns: dict[str, str] | None = None) -> list[dict[str, Any]]:"}
+{"rule": "B007", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/redis/python/vecdsl_redis_runtime.py", "line_text": "for (name, score), document in zip(scored, _documents(client, [name for name, _ in scored])):"}
+{"rule": "B007", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/redis/python/vecdsl_redis_runtime.py", "line_text": "for name, item in (search.get(\"blobs\") or {}).items():"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/vespa/python/vecdsl_vespa_runtime.py", "line_text": "def copy(client: Client, what: str, source: str, target: str, key: str, files: dict[str, str], created: bool = False,"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/vespa/python/vecdsl_vespa_runtime.py", "line_text": "def read_records(client: Client, location: str, columns: dict[str, str] | None = None) -> list[dict[str, Any]]:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/vespa/python/vecdsl_vespa_runtime.py", "line_text": "def shape(client: Client, candidates: Sequence[dict[str, Any]], spec: dict[str, Any]) -> Any:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/weaviate/python/vecdsl_weaviate_runtime.py", "line_text": "def _replace_without(handle: Any, collection: dict[str, Any], uuid: str, properties: dict[str, Any],"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/weaviate/python/vecdsl_weaviate_runtime.py", "line_text": "def check_limits(client: Any, limits: dict[str, Any], record: dict[str, Any]) -> None:"}
+{"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/weaviate/python/vecdsl_weaviate_runtime.py", "line_text": "def shape(client: WeaviateClient, candidates: Sequence[dict[str, Any]], spec: dict[str, Any],"}
+{"rule": "SIM115", "path": "org.ftn.vecDSL/tools/coverage/ecore_inventory.py", "line_text": "json.dump({'rows': rows, 'features': {k: [f[0] for f in v] for k, v in features.items()}}, open(sys.argv[2], 'w', newline='\\n'), indent=1)"}
+{"rule": "B023", "path": "org.ftn.vecDSL/tools/coverage/test_vendor_scripts.py", "line_text": "self.edit(vendor, lambda t, old=line: t.replace(old, \"| \" + \" | \".join(parts) + \" |\", 1))"}
+{"rule": "B023", "path": "org.ftn.vecDSL/tools/coverage/test_vendor_scripts.py", "line_text": "self.edit(vendor, lambda t: t.replace(line + \"\\n\", \"\", 1))"}
+{"rule": "B007", "path": "org.ftn.vecDSL/tools/redis_coverage.py", "line_text": "for key, rule, entry in lines:"}
+{"rule": "B007", "path": "tools/architecture/archcheck/core_identity.py", "line_text": "for hit in BRANCH.finditer(line):"}
+{"rule": "ARG001", "path": "tools/architecture/archcheck/rules.py", "line_text": "def _function_bodies(code: str, lang: str, name: str) -> list[tuple[int, int]]:"}
+{"rule": "ARG001", "path": "tools/architecture/archcheck/rules.py", "line_text": "def _py_compiled(add, tree: ast.Module, driver: Driver) -> None:"}
+{"rule": "ARG001", "path": "tools/architecture/archcheck/rules.py", "line_text": "def _py_surface(add, tree: ast.Module, methods: set[str], rel: str) -> None:"}
+{"rule": "B023", "path": "tools/architecture/archcheck/rules.py", "line_text": "Finding(rule, driver.key, rel, getattr(node, \"lineno\", 0), symbol, message))"}
+{"rule": "B023", "path": "tools/architecture/archcheck/rules.py", "line_text": "found.append(Finding(rule, driver.key, rel, key[1], symbol, message))"}
+{"rule": "B023", "path": "tools/architecture/archcheck/rules.py", "line_text": "if key not in seen:"}
+{"rule": "B023", "path": "tools/architecture/archcheck/rules.py", "line_text": "key = (rule, _line(masked, offset), symbol)"}
+{"rule": "B023", "path": "tools/architecture/archcheck/rules.py", "line_text": "seen.add(key)"}
+{"rule": "ERA001", "path": "tools/architecture/archcheck/rules.py", "line_text": "# imports and references"}
+{"rule": "B023", "path": "vdbc-java/tools/equality.py", "line_text": "differ[field].append({\"case\": case_id, **detail})"}
+{"rule": "B023", "path": "vdbc-java/tools/equality.py", "line_text": "vdbc.prepare(re.sub(r\"script (\\w+)\", lambda m: f\"script {m.group(1)}Warm{i}\", case[\"text\"], count=1), case[\"target\"])"}
+{"rule": "S110", "path": "vdbc-python/core/src/vecdsl/_driver.py", "line_text": "except Exception:  # noqa: BLE001 - an interrupt that fails leaves the call running to its end"}
+{"rule": "SIM115", "path": "vdbc-python/core/src/vecdsl/_toolchain.py", "line_text": "log = open(path, \"a\", encoding=\"utf-8\") if path else None"}
+{"rule": "S110", "path": "vdbc-python/core/src/vecdsl/vdbc.py", "line_text": "except Exception:  # noqa: BLE001 - a failing listener never changes the outcome of an operation"}
+{"rule": "S112", "path": "vdbc-python/core/src/vecdsl/vdbc.py", "line_text": "except Exception:  # noqa: BLE001 - a broken driver package is not the driver of this vendor"}
+{"rule": "S110", "path": "vdbc-python/drivers/oracledb/src/vecdsl_driver_oracledb/__init__.py", "line_text": "except Exception:  # noqa: BLE001 - a connection that fails here reports it on its next call"}
+{"rule": "B023", "path": "vdbc-python/drivers/pinecone/tests/pinecone_stub.py", "line_text": "compare = {\"$gt\": lambda a: a > operand, \"$gte\": lambda a: a >= operand, \"$lt\": lambda a: a < operand, \"$lte\": lambda a: a <= operand}[op]", "count": 4}
+{"rule": "B023", "path": "vdbc-tck/tcklib/servers.py", "line_text": "_weaviate_retry(lambda: client.alias.delete(alias_name=alias),"}
+{"rule": "B023", "path": "vdbc-tck/tcklib/servers.py", "line_text": "_weaviate_retry(lambda: client.collections.delete(collection),"}
+{"rule": "B023", "path": "vdbc-tck/tcklib/servers.py", "line_text": "lambda: client.alias.get(alias_name=alias) is not None)"}
+{"rule": "B023", "path": "vdbc-tck/tcklib/servers.py", "line_text": "lambda: client.collections.exists(collection))"}
+{"rule": "S110", "path": "vdbc-tck/tcklib/servers.py", "line_text": "except Exception:  # noqa: BLE001 - a deployment without mongot has no search indexes to reset"}
+{"rule": "S110", "path": "vdbc-tck/tcklib/servers.py", "line_text": "except Exception:  # noqa: BLE001 - a server without snapshots has none to reset"}
+{"rule": "ERA001", "path": "vdbc-tck/tcklib/tests/test_compare.py", "line_text": "# --------------------------------------------------------------------------------------------- score-volatile (D28)"}
+{"rule": "ARG001", "path": "vdbc-tck/tools/python_adapter.py", "line_text": "def refuse(*args: Any, **kwargs: Any) -> Any:", "count": 2}
+{"rule": "B007", "path": "vdbc-tck/tools/python_adapter.py", "line_text": "for code, cls, transient, category in seen:"}
+{"rule": "PLW0603", "path": "vdbc-tck/tools/python_adapter.py", "line_text": "global JAR"}
+{"rule": "ARG001", "path": "vdbc-typescript/toolchain/tools/build_package.py", "line_text": "def readme(key: str, spec: dict[str, str], name: str, spdx: str, modules: list[str], removed: list[str]) -> str:"}
+{"rule": "B904", "path": "vdbc-typescript/toolchain/tools/build_package.py", "line_text": "raise SystemExit(f\"the serve command wrote a line that is not JSON: {line[:160]!r} (stderr: {err[-500:]})\")"}
+{"rule": "B007", "path": "vdbc/api/check/api_check.py", "line_text": "for heading, header, rows in markdown_tables(text):"}
+{"rule": "ARG001", "path": "vecdsl-cli/tools/serve_client.py", "line_text": "def quick(args: argparse.Namespace, workspace: Path, command: list[str], out: Path) -> int:"}
+{"rule": "SIM115", "path": "vecdsl-cli/tools/serve_client.py", "line_text": "self._log = open(log, \"ab\")"}
+{"rule": "SIM115", "path": "vecdsl-lint/src/vecdsl_lint/toolchain.py", "line_text": "self._log = tempfile.TemporaryFile(\"w+\", encoding=\"utf-8\")"}
+{"rule": "SIM115", "path": "vecdsl-lsp/src/test/scripts/preview_sweep.py", "line_text": "record = open(args.record, \"w\", encoding=\"utf-8\") if args.record else None"}
+{"rule": "S110", "path": "vecdsl-mcp/src/vecdsl_mcp/engine.py", "line_text": "except Exception:  # noqa: BLE001 - closing at shutdown"}

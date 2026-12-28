@@ -1,0 +1,83 @@
+{
+ "contract": "editor",
+ "elements": {
+  "command:vecdsl.previewGeneratedCode": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl.previewGeneratedCode"
+  },
+  "command:vecdsl.restartServer": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl.restartServer"
+  },
+  "command:vecdsl.showServerLog": {
+   "kind": "command",
+   "role": "out",
+   "sig": "vecdsl.showServerLog"
+  },
+  "language:vecdsl": {
+   "kind": "language",
+   "role": "out",
+   "sig": "vecdsl ['.vecDSL']"
+  },
+  "setting:vecdsl.embedded.delay": {
+   "kind": "setting",
+   "role": "out",
+   "sig": "vecdsl.embedded.delay: number"
+  },
+  "setting:vecdsl.embedded.enabled": {
+   "kind": "setting",
+   "role": "out",
+   "sig": "vecdsl.embedded.enabled: boolean"
+  },
+  "setting:vecdsl.java.home": {
+   "kind": "setting",
+   "role": "out",
+   "sig": "vecdsl.java.home: string"
+  },
+  "setting:vecdsl.lsp.jar": {
+   "kind": "setting",
+   "role": "out",
+   "sig": "vecdsl.lsp.jar: string"
+  },
+  "setting:vecdsl.lsp.log": {
+   "kind": "setting",
+   "role": "out",
+   "sig": "vecdsl.lsp.log: string"
+  },
+  "setting:vecdsl.preview.codeLens": {
+   "kind": "setting",
+   "role": "out",
+   "sig": "vecdsl.preview.codeLens: boolean"
+  },
+  "setting:vecdsl.preview.language": {
+   "kind": "setting",
+   "literals": [
+    "\"java\"",
+    "\"python\"",
+    "\"typescript\""
+   ],
+   "role": "out",
+   "sig": "vecdsl.preview.language: string"
+  },
+  "setting:vecdsl.preview.target": {
+   "kind": "setting",
+   "role": "out",
+   "sig": "vecdsl.preview.target: string"
+  },
+  "setting:vecdsl.trace.server": {
+   "kind": "setting",
+   "literals": [
+    "\"messages\"",
+    "\"off\"",
+    "\"verbose\""
+   ],
+   "role": "out",
+   "sig": "vecdsl.trace.server: string"
+  }
+ },
+ "format": 1,
+ "marker": "0.2.0",
+ "title": "VS Code extension settings, commands, languages"
+}

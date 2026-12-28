@@ -1,0 +1,380 @@
+{
+  "vecdsl-ir": "0.9",
+  "program": {
+    "$type": "Script",
+    "name": "irVersion",
+    "targets": [],
+    "version": "1.0",
+    "hostLanguage": null,
+    "description": "The source of the IR documents of this folder",
+    "createdAt": null,
+    "lastModifiedAt": null,
+    "hints": [],
+    "provenance": null,
+    "parameters": [
+      {
+        "$type": "Parameter",
+        "name": "queryVector",
+        "type": "vector",
+        "defaultValue": {
+          "$type": "ListLit",
+          "items": [
+            {
+              "$type": "NumberLit",
+              "value": 0.9
+            },
+            {
+              "$type": "NumberLit",
+              "value": 0.1
+            },
+            {
+              "$type": "NumberLit",
+              "value": 0
+            },
+            {
+              "$type": "NumberLit",
+              "value": 0.1
+            }
+          ]
+        }
+      }
+    ],
+    "methods": [
+      {
+        "$type": "Create",
+        "name": "createProducts",
+        "target": null,
+        "definition": {
+          "$type": "VectorCollection",
+          "name": "products",
+          "description": null,
+          "cluster": null,
+          "dynamic": false,
+          "autoId": false,
+          "idType": null,
+          "ttlSeconds": null,
+          "ttlField": null,
+          "consistency": null,
+          "embeddingModel": null,
+          "generativeModel": null,
+          "tags": [],
+          "deletionProtection": false,
+          "external": null,
+          "primaryKey": "products.id",
+          "defaultPartition": null,
+          "extensions": {},
+          "analyzers": [],
+          "fields": [
+            {
+              "$type": "PayloadField",
+              "name": "id",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "int",
+              "maxLength": null,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "PayloadField",
+              "name": "title",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "varchar",
+              "maxLength": 256,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": true,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "PayloadField",
+              "name": "category",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "varchar",
+              "maxLength": 64,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "PayloadField",
+              "name": "price",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "float",
+              "maxLength": null,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "VectorField",
+              "name": "embedding",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "float_vector",
+              "dimension": 4,
+              "metric": "cosine",
+              "normalized": false,
+              "multiVector": false,
+              "comparator": null,
+              "modifier": null,
+              "model": null,
+              "sourceFields": [],
+              "onDisk": false,
+              "index": null,
+              "$norm": {
+                "name": "embedding",
+                "index": null
+              }
+            }
+          ],
+          "indexes": [],
+          "partitions": [],
+          "functions": [],
+          "namespaces": [],
+          "tenants": [],
+          "aliases": [],
+          "limits": [],
+          "generativeModels": [],
+          "storage": null,
+          "storedSourceFields": [],
+          "crossReferences": []
+        },
+        "ifNotExists": true,
+        "nested": []
+      },
+      {
+        "$type": "VectorSearch",
+        "name": "similar",
+        "collection": "products",
+        "topK": 3,
+        "input": {
+          "$type": "QueryInput",
+          "kind": "vector",
+          "value": {
+            "$type": "ParamRef",
+            "param": "queryVector",
+            "$norm": {
+              "slot": {
+                "kind": "param",
+                "name": "queryVector",
+                "type": "vector",
+                "hasDefault": true
+              }
+            }
+          },
+          "lookupCollection": null
+        },
+        "vectorField": "products.embedding",
+        "metric": null,
+        "queryModel": null,
+        "exact": false,
+        "explain": false,
+        "elementScope": null,
+        "offset": null,
+        "cursor": null,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "scoreForm": null,
+        "bounds": null,
+        "mmr": null,
+        "boost": null,
+        "reranker": null,
+        "groupBy": null,
+        "groupSize": null,
+        "withVectors": false,
+        "withTotal": false,
+        "excluded": [],
+        "highlighted": [],
+        "sortClauses": [],
+        "aggregations": [],
+        "params": null,
+        "prefetches": [],
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["products.title"]
+        },
+        "filter": null,
+        "extensions": {},
+        "$norm": {
+          "score": {
+            "form": "similarity",
+            "higherIsBetter": true,
+            "range": [-1, 1]
+          },
+          "field": "products.embedding",
+          "metric": "cosine"
+        }
+      }
+    ],
+    "$norm": {
+      "restricted": false
+    }
+  },
+  "spans": {
+    "/": {
+      "offset": 0,
+      "length": 530,
+      "line": 1,
+      "column": 1,
+      "endLine": 15
+    },
+    "/parameters/0": {
+      "offset": 91,
+      "length": 49,
+      "line": 4,
+      "column": 1,
+      "endLine": 4
+    },
+    "/parameters/0/defaultValue": {
+      "offset": 120,
+      "length": 20,
+      "line": 4,
+      "column": 30,
+      "endLine": 4
+    },
+    "/parameters/0/defaultValue/items/0": {
+      "offset": 121,
+      "length": 3,
+      "line": 4,
+      "column": 31,
+      "endLine": 4
+    },
+    "/parameters/0/defaultValue/items/1": {
+      "offset": 126,
+      "length": 3,
+      "line": 4,
+      "column": 36,
+      "endLine": 4
+    },
+    "/parameters/0/defaultValue/items/2": {
+      "offset": 131,
+      "length": 3,
+      "line": 4,
+      "column": 41,
+      "endLine": 4
+    },
+    "/parameters/0/defaultValue/items/3": {
+      "offset": 136,
+      "length": 3,
+      "line": 4,
+      "column": 46,
+      "endLine": 4
+    },
+    "/methods/0": {
+      "offset": 142,
+      "length": 289,
+      "line": 6,
+      "column": 1,
+      "endLine": 13
+    },
+    "/methods/0/definition": {
+      "offset": 165,
+      "length": 252,
+      "line": 6,
+      "column": 24,
+      "endLine": 13
+    },
+    "/methods/0/definition/fields/0": {
+      "offset": 206,
+      "length": 17,
+      "line": 8,
+      "column": 5,
+      "endLine": 8
+    },
+    "/methods/0/definition/fields/1": {
+      "offset": 228,
+      "length": 49,
+      "line": 9,
+      "column": 5,
+      "endLine": 9
+    },
+    "/methods/0/definition/fields/2": {
+      "offset": 282,
+      "length": 41,
+      "line": 10,
+      "column": 5,
+      "endLine": 10
+    },
+    "/methods/0/definition/fields/3": {
+      "offset": 328,
+      "length": 22,
+      "line": 11,
+      "column": 5,
+      "endLine": 11
+    },
+    "/methods/0/definition/fields/4": {
+      "offset": 355,
+      "length": 60,
+      "line": 12,
+      "column": 5,
+      "endLine": 12
+    },
+    "/methods/1": {
+      "offset": 433,
+      "length": 97,
+      "line": 15,
+      "column": 1,
+      "endLine": 15
+    },
+    "/methods/1/input": {
+      "offset": 474,
+      "length": 25,
+      "line": 15,
+      "column": 42,
+      "endLine": 15
+    },
+    "/methods/1/input/value": {
+      "offset": 487,
+      "length": 12,
+      "line": 15,
+      "column": 55,
+      "endLine": 15
+    },
+    "/methods/1/output": {
+      "offset": 516,
+      "length": 14,
+      "line": 15,
+      "column": 84,
+      "endLine": 15
+    }
+  },
+  "literals": {}
+}

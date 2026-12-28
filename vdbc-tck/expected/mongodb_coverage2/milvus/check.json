@@ -1,0 +1,17 @@
+{
+  "sample": "mongodb_coverage2",
+  "target": "milvus",
+  "targetsClause": "targets [ milvus ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus runs multi-stage retrieval only as hybrid search legs", "line": 31, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus runs multi-stage retrieval only as hybrid search legs", "line": 34, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus runs multi-stage retrieval only as hybrid search legs", "line": 38, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus runs multi-stage retrieval only as hybrid search legs", "line": 43, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus runs multi-stage retrieval only as hybrid search legs", "line": 46, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no score explanation", "line": 53, "column": 58},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no score explanation", "line": 58, "column": 65},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 58, "column": 73}
+  ]
+}

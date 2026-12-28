@@ -1,0 +1,20 @@
+{
+  "sample": "pinecone_full",
+  "target": "vespa",
+  "targetsClause": "targets [ vespa ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa validates the value types of a document, not their sizes", "line": 32, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: an embedder is a component in services.xml whose model files must be in the application package", "line": 51, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: a cross-encoder reranks as an ONNX model in a global-phase rank expression, which needs the model file in the application package", "line": 53, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: an embedder is a component in services.xml whose model files must be in the application package", "line": 55, "column": 26},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: the fuzzy operator matches string attributes (single, array or weighted set), not the terms of an index field, so full-text fields have no fuzzy match", "line": 165, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: the fuzzy operator matches string attributes (single, array or weighted set), not the terms of an index field, so full-text fields have no fuzzy match", "line": 167, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: the fuzzy operator matches string attributes (single, array or weighted set), not the terms of an index field, so full-text fields have no fuzzy match", "line": 169, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: a cross-encoder reranks as an ONNX model in a global-phase rank expression, which needs the model file in the application package", "line": 190, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: a cross-encoder reranks as an ONNX model in a global-phase rank expression, which needs the model file in the application package", "line": 192, "column": 64},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: an embedder is a component in services.xml whose model files must be in the application package", "line": 232, "column": 132},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: generated programs deploy no models: a cross-encoder reranks as an ONNX model in a global-phase rank expression, which needs the model file in the application package", "line": 234, "column": 108}
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "check": "T-LVL-2",
+  "level": "Core",
+  "code": "VC005",
+  "about": "At level Core, execute raises VC005 and capabilities() answers; a program with an unsupported construct (VC001, a field limit on LanceDB, vc001.vecDSL) gets the pre-flight refusal, not VC005.",
+  "program": "spec/conformance/duckdb_demo/program.vecDSL",
+  "target": "duckdb",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "execute",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "execute", "statement": "similar"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VC005", "statement": null}
+      ]
+    },
+    {
+      "case": "capabilities",
+      "steps": [
+        {"op": "capabilities"}
+      ],
+      "expect": [
+        {
+          "step": 0,
+          "ok": true,
+          "capabilities": {"vendor": "duckdb"}
+        }
+      ]
+    },
+    {
+      "case": "vc001-warning",
+      "program": "vdbc-tck/programs/T-LVL-2/vc001.vecDSL",
+      "target": "lancedb",
+      "steps": [
+        {"op": "prepare"}
+      ],
+      "expect": [
+        {
+          "step": 0,
+          "ok": true,
+          "diagnosticsInclude": [
+            {"code": "VC001", "severity": "warning", "statement": "createProducts"}
+          ],
+          "diagnosticsExclude": [
+            {"code": "VC001", "statement": "similar"}
+          ]
+        }
+      ]
+    },
+    {
+      "case": "vc001-refused",
+      "program": "vdbc-tck/programs/T-LVL-2/vc001.vecDSL",
+      "target": "lancedb",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "execute", "statement": "createProducts"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VC001", "statement": "createProducts"}
+      ]
+    },
+    {
+      "case": "vc001-whole-program",
+      "program": "vdbc-tck/programs/T-LVL-2/vc001.vecDSL",
+      "target": "lancedb",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "execute"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VC001", "statement": "createProducts"}
+      ]
+    }
+  ]
+}

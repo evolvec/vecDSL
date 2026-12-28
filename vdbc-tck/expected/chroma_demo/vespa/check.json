@@ -1,0 +1,10 @@
+{
+  "sample": "chroma_demo",
+  "target": "vespa",
+  "targetsClause": "targets [ vespa ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa validates the value types of a document, not their sizes", "line": 18, "column": 48}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "sample": "milvus_coverage2",
+  "target": "qdrant",
+  "targetsClause": "targets [ qdrant ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant returns no highlighted fragments", "line": 36, "column": 87},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant returns no highlighted fragments", "line": 38, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant orders query results by score (order_by replaces the query)", "line": 38, "column": 107},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant returns no highlighted fragments", "line": 40, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant scores whole points, not array elements", "line": 45, "column": 96},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant scores whole points, not array elements", "line": 47, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant scores whole points, not array elements", "line": 49, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant scores whole points, not array elements", "line": 51, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant writes snapshots to its snapshots path or to the S3, GCS or Azure storage configured on the server (storage.snapshots_config)", "line": 61, "column": 54}
+  ]
+}

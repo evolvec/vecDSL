@@ -1,0 +1,74 @@
+{
+ "host": "python",
+ "fragments": [
+  {
+   "form": "marker",
+   "start": [
+    4,
+    5
+   ],
+   "end": [
+    7,
+    3
+   ],
+   "text": "script crlf\ncreate collection c { primary id field id type int }\n  n: count in c\n",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     4,
+     8,
+     12
+    ],
+    [
+     12,
+     5,
+     1,
+     53
+    ],
+    [
+     65,
+     6,
+     1,
+     16
+    ]
+   ]
+  },
+  {
+   "form": "call",
+   "start": [
+    8,
+    38
+   ],
+   "end": [
+    8,
+    66
+   ],
+   "text": "script two\r\nn: count in c",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     8,
+     39,
+     11
+    ],
+    [
+     11,
+     8,
+     51,
+     1
+    ],
+    [
+     12,
+     8,
+     53,
+     13
+    ]
+   ]
+  }
+ ],
+ "findings": []
+}

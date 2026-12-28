@@ -1,0 +1,10 @@
+{
+  "sample": "milvus_full",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch scores text fields with BM25 directly ...", "line": 32, "column": 5}
+  ]
+}

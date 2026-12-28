@@ -1,0 +1,123 @@
+{
+ "contract": "coverage-index",
+ "elements": {
+  "index": {
+   "kind": "format",
+   "literals": [
+    "chroma",
+    "duckdb",
+    "elasticsearch",
+    "lancedb",
+    "milvus",
+    "mongodb",
+    "opensearch",
+    "oracledb",
+    "pgvector",
+    "pinecone",
+    "qdrant",
+    "redis",
+    "vespa",
+    "weaviate"
+   ],
+   "role": "out",
+   "sig": "index file"
+  },
+  "index.constructs": {
+   "kind": "member",
+   "role": "out",
+   "sig": "constructs: list"
+  },
+  "index.rows": {
+   "kind": "member",
+   "role": "out",
+   "sig": "rows: int"
+  },
+  "index.source": {
+   "kind": "member",
+   "role": "out",
+   "sig": "source: str"
+  },
+  "index.sourceSha256": {
+   "kind": "member",
+   "role": "out",
+   "sig": "sourceSha256: str"
+  },
+  "index.vendor": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vendor: str"
+  },
+  "row": {
+   "kind": "format",
+   "role": "out",
+   "sig": "constructs[]"
+  },
+  "row.calls": {
+   "kind": "member",
+   "role": "out",
+   "sig": "calls: dict"
+  },
+  "row.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "construct: str"
+  },
+  "row.eClass": {
+   "kind": "member",
+   "role": "out",
+   "sig": "eClass: str"
+  },
+  "row.feature": {
+   "kind": "member",
+   "role": "out",
+   "sig": "feature: NoneType|str"
+  },
+  "row.notes": {
+   "kind": "member",
+   "role": "out",
+   "sig": "notes: str"
+  },
+  "row.pending": {
+   "kind": "member",
+   "literals": [
+    "none"
+   ],
+   "role": "out",
+   "sig": "pending: str"
+  },
+  "row.reason": {
+   "kind": "member",
+   "role": "out",
+   "sig": "reason: str"
+  },
+  "row.reference": {
+   "kind": "member",
+   "role": "out",
+   "sig": "reference: str"
+  },
+  "row.rule": {
+   "kind": "member",
+   "role": "out",
+   "sig": "rule: str"
+  },
+  "row.status": {
+   "kind": "member",
+   "literals": [
+    "concealed",
+    "native",
+    "not-applicable",
+    "unsupported"
+   ],
+   "role": "out",
+   "sig": "status: str"
+  },
+  "row.test": {
+   "kind": "member",
+   "role": "out",
+   "sig": "test: str"
+  }
+ },
+ "format": 1,
+ "marker": "none",
+ "title": "Coverage index file format (index/<vendor>.json)"
+}

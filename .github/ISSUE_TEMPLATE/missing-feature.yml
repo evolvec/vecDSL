@@ -1,0 +1,49 @@
+name: Missing feature
+description: The language, an engine's mapping or a tool lacks something you need.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do?
+      description: The task, not only the syntax.
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: For which engines?
+      multiple: true
+      options:
+        - Milvus
+        - Pinecone
+        - Weaviate
+        - Qdrant
+        - Chroma
+        - pgvector
+        - Redis
+        - MongoDB
+        - Oracle
+        - Elasticsearch
+        - OpenSearch
+        - Vespa
+        - LanceDB
+        - DuckDB
+        - the language itself
+        - a tool
+    validations:
+      required: true
+  - type: textarea
+    id: native
+    attributes:
+      label: How does the engine do it?
+      description: The call of its client, or the page of its documentation. Leave it empty for a tool.
+    validations:
+      required: false
+  - type: textarea
+    id: today
+    attributes:
+      label: What do you do today?
+      description: The way around, if there is one.
+    validations:
+      required: false

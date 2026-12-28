@@ -1,0 +1,34 @@
+# The source project of vecdsl-toolchain (D19). Only platform wheels are published, built by
+# tools/build_wheel.py, which copies this project, adds the bundled runtime (the jlink image and vecdsl-cli.jar) and
+# writes the license expression of what the wheel holds; this file alone builds no distribution of it (no sdist).
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecdsl-toolchain"
+version = "0.1.0"
+description = "The vecDSL toolchain (vecdsl-cli 0.1.0) with a bundled Java runtime, for the vecdsl core without a JDK"
+readme = "README.md"
+requires-python = ">=3.11"
+# The wheel's own expression is written by tools/build_wheel.py from the runtime image and the jar it bundles.
+license = "Apache-2.0"
+authors = [{ name = "Elena Akik" }]
+license-files = ["LICENSE", "NOTICE"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["vecdsl_toolchain"]
+
+[tool.setuptools.package-data]
+vecdsl_toolchain = ["py.typed"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

@@ -1,0 +1,41 @@
+{
+  "check": "T-SEC-1",
+  "level": "Core",
+  "code": "VN002",
+  "about": "A string literal in api-key, password or token of a connection is a VN002 warning at prepare (prepare succeeds); an env(...) reference there gives none.",
+  "program": "vdbc-tck/programs/T-SEC-1/literal.vecDSL",
+  "target": "duckdb",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "literals",
+      "steps": [
+        {"op": "prepare"}
+      ],
+      "expect": [
+        {
+          "step": 0,
+          "ok": true,
+          "count": {"VN002": 3},
+          "diagnosticsInclude": [
+            {"code": "VN002", "severity": "warning", "statement": "connectRemote"}
+          ]
+        }
+      ]
+    },
+    {
+      "case": "environment",
+      "program": "vdbc-tck/programs/T-SEC-1/env.vecDSL",
+      "steps": [
+        {"op": "prepare"}
+      ],
+      "expect": [
+        {
+          "step": 0,
+          "ok": true,
+          "count": {"VN002": 0}
+        }
+      ]
+    }
+  ]
+}

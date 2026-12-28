@@ -1,0 +1,68 @@
+# Governance checks (vdbc/DECISIONS.md D37, docs/internals/process.md). Three jobs:
+# - governance: repository hygiene (.github/governance/repo_check.py hygiene) and the tests of the governance tools;
+# - review-gate: a pull request that changes a gated path carries the ticked review-gate checklist and a reviewer;
+# - main-guard: a push to main is not forced, holds no merge commit and came from a merged pull request (the
+#   detective control where branch protection is not available on the plan, D37 path B).
+# governance and review-gate are required checks of main (required_checks.py lists every pull_request job);
+# main-guard runs on pushes only and is not.
+name: Governance
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: governance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  governance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check -q pytest pyyaml jsonschema
+      - run: python .github/governance/repo_check.py hygiene
+      - run: python -m pytest -q .github/governance/tests
+
+  review-gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # The body is handed over in the environment, never interpolated into the script.
+      - env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/body.md"
+          python .github/governance/repo_check.py review-gate --base "$BASE_SHA" --head "$HEAD_SHA" --body-file "$RUNNER_TEMP/body.md"
+
+  main-guard:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python .github/governance/repo_check.py main-guard --event "$GITHUB_EVENT_PATH"

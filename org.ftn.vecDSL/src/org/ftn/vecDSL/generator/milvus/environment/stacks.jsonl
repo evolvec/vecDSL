@@ -1,0 +1,6 @@
+{"id": 1, "title": "Vector database design", "blurb": "How a database stores vectors", "stock": 5, "passages": [{"tag": "intro", "lang": "en", "pages": 3}, {"tag": "body", "lang": "en", "pages": 40}], "embedding": [0.9, 0.1, 0.0, 0.1]}
+{"id": 2, "title": "Approximate nearest neighbour search", "blurb": "Graphs and quantization", "stock": 3, "passages": [{"tag": "intro", "lang": "de", "pages": 2}], "embedding": [0.8, 0.2, 0.1, 0.0]}
+{"id": 3, "title": "Espresso at home", "blurb": "Beans, grinders and a database of recipes", "stock": 2, "passages": [{"tag": "body", "lang": "en", "pages": 12}], "embedding": [0.0, 0.1, 0.9, 0.3]}
+{"id": 4, "title": "Graph databases explained", "blurb": "Nodes, edges and queries", "stock": 7, "passages": [{"tag": "intro", "lang": "en", "pages": 1}, {"tag": "appendix", "lang": "fr", "pages": 6}], "embedding": [0.5, 0.5, 0.2, 0.1]}
+{"id": 5, "title": "Database internals for the curious", "blurb": "Pages, logs and the database buffer pool", "stock": 1, "passages": [{"tag": "body", "lang": "de", "pages": 30}], "embedding": [0.7, 0.3, 0.0, 0.2]}
+{"id": 6, "title": "Coffee grinders and the database of beans", "blurb": "Burrs and blades", "stock": 4, "passages": [{"tag": "appendix", "lang": "en", "pages": 2}], "embedding": [0.1, 0.0, 0.8, 0.5]}

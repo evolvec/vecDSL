@@ -1,0 +1,1 @@
+{"name": "wf_delete_two_selectors", "kind": "rejected", "program": "spec/conformance/wf_delete_two_selectors/program.vecDSL", "ir": null, "diagnostics": "spec/conformance/wf_delete_two_selectors/diagnostics.json", "targets": [], "irHash": null}

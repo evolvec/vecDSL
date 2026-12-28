@@ -1,0 +1,32 @@
+{
+  "sample": "lancedb_coverage",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no total hit count", "line": 33, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no aggregations", "line": 36, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no maximal marginal relevance", "line": 38, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 41, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no pagination token, and list pagination tokens follow the order of document ids, not the primary-key order of a vecDSL scroll", "line": 43, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no total hit count", "line": 47, "column": 74},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no aggregations", "line": 49, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no maximal marginal relevance", "line": 51, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 54, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no pagination token, and list pagination tokens follow the order of document ids, not the primary-key order of a vecDSL scroll", "line": 56, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no total hit count", "line": 63, "column": 54},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no aggregations", "line": 68, "column": 71},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no maximal marginal relevance", "line": 73, "column": 60},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 78, "column": 62},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no pagination token, and list pagination tokens follow the order of document ids, not the primary-key order of a vecDSL scroll", "line": 83, "column": 61},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no total hit count", "line": 90, "column": 82},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no aggregations", "line": 92, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no maximal marginal relevance", "line": 94, "column": 88},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no score functions (field values, decay); query_string boosts weight query terms only", "line": 97, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no pagination token, and list pagination tokens follow the order of document ids, not the primary-key order of a vecDSL scroll", "line": 99, "column": 89},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no pagination token, and list pagination tokens follow the order of document ids, not the primary-key order of a vecDSL scroll", "line": 101, "column": 42},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 104, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 107, "column": 16}
+  ]
+}

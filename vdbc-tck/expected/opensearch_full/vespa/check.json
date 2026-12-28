@@ -1,0 +1,24 @@
+{
+  "sample": "opensearch_full",
+  "target": "vespa",
+  "targetsClause": "targets [ vespa ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: a Vespa schema has no limit settings (tensor sizes are part of the field type)", "line": 63, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa authorizes clients by mTLS certificates (and Vespa Cloud data-plane tokens) per endpoint and has no users or roles", "line": 67, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 93, "column": 24},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 93, "column": 34},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: a self-hosted Vespa node keeps its data under its var directory, set on the node, not per schema", "line": 182, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: the program deploys a single-node application; replication and distribution need a multi-node application with hosts.xml", "line": 211, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: the program deploys a single-node application; replication and distribution need a multi-node application with hosts.xml", "line": 212, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa keeps a deployed schema's attributes in memory and has no request that evicts one document type", "line": 217, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: userInput combines the terms with and, or, weakAnd or phrase and has no minimum number of matching terms", "line": 263, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: the fuzzy operator matches string attributes (single, array or weighted set), not the terms of an index field, so full-text fields have no fuzzy match", "line": 265, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: open-source Vespa has no snapshot or restore request (backups and restores are a Vespa Cloud service), and a copy made by visiting the documents is a feed, not a point-in-time snapshot of a schema tha ...", "line": 410, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: open-source Vespa has no snapshot or restore request (backups and restores are a Vespa Cloud service), and a copy made by visiting the documents is a feed, not a point-in-time snapshot of a schema tha ...", "line": 414, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: open-source Vespa has no backup or snapshot scheduler", "line": 418, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: open-source Vespa has no snapshot or restore request (backups and restores are a Vespa Cloud service), and a copy made by visiting the documents is a feed, not a point-in-time snapshot of a schema tha ...", "line": 422, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on vespa: Vespa addresses a document type by its schema name and has no alias for a schema or document type", "line": 426, "column": 11}
+  ]
+}

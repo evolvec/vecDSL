@@ -1,0 +1,12 @@
+{
+  "sample": "milvus_coverage",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: Atlas Search scores string fields with BM25 directly and has no sparse vector field for BM25 weights. text_embedding, sparse_encoding: automated embedding (not configured in the Atlas Local image) ...", "line": 24, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger reads documents and indexes into its cache when they are accessed, and MongoDB has no command that loads or evicts a collection", "line": 39, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: maximal marginal relevance compares the hits' vectors with a query vector, which a text query has not", "line": 55, "column": 80}
+  ]
+}

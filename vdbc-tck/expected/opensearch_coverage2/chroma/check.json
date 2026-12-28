@@ -1,0 +1,17 @@
+{
+  "sample": "opensearch_coverage2",
+  "target": "chroma",
+  "targetsClause": "targets [ chroma ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma runs one nearest-neighbour query per request, without stages", "line": 31, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma runs one nearest-neighbour query per request, without stages", "line": 34, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma runs one nearest-neighbour query per request, without stages", "line": 38, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma runs one nearest-neighbour query per request, without stages", "line": 43, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no maximal marginal relevance", "line": 45, "column": 97},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma runs one nearest-neighbour query per request, without stages", "line": 46, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma returns no total hit count with query results", "line": 48, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma runs one nearest-neighbour query per request, without stages", "line": 49, "column": 16}
+  ]
+}

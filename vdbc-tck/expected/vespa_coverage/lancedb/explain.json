@@ -1,0 +1,42 @@
+{
+  "sample": "vespa_coverage",
+  "target": "lancedb",
+  "statements": [
+    {"label": "connectLocal", "statement": "Method Create", "line": 8, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"label": "dropShelf", "statement": "Method Drop", "line": 10, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"label": "createShelf", "statement": "Method Create", "line": 12, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"]]},
+    {"label": "seed", "statement": "Method Insert", "line": 22, "constructs": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"]]},
+    {"label": "vectorPlain", "statement": "Method VectorSearch", "line": 31, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]},
+    {"label": "vectorAggregates", "statement": "Method VectorSearch", "line": 33, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.aggregations", "concealed"], ["VectorSearch.output", "native"]]},
+    {"label": "vectorDiverse", "statement": "Method VectorSearch", "line": 36, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.mmr", "concealed"], ["VectorSearch.output", "native"]]},
+    {"label": "vectorBoosted", "statement": "Method VectorSearch", "line": 38, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.boost", "concealed"], ["VectorSearch.output", "native"]]},
+    {"label": "keywordPlain", "statement": "Method KeywordSearch", "line": 41, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]},
+    {"label": "keywordAggregates", "statement": "Method KeywordSearch", "line": 43, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.aggregations", "concealed"], ["KeywordSearch.output", "native"]]},
+    {"label": "keywordDiverse", "statement": "Method KeywordSearch", "line": 45, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.mmr", "concealed"], ["KeywordSearch.output", "native"]]},
+    {"label": "keywordBoosted", "statement": "Method KeywordSearch", "line": 47, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.boost", "concealed"], ["KeywordSearch.output", "native"]]},
+    {"label": "hybridPlain", "statement": "Method HybridSearch", "line": 50, "constructs": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]},
+    {"label": "hybridAggregates", "statement": "Method HybridSearch", "line": 55, "constructs": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.aggregations", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]},
+    {"label": "hybridDiverse", "statement": "Method HybridSearch", "line": 60, "constructs": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.mmr", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]},
+    {"label": "hybridBoosted", "statement": "Method HybridSearch", "line": 65, "constructs": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.boost", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]},
+    {"label": "suggestPlain", "statement": "Method RecommendSearch", "line": 70, "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.output", "native"]]},
+    {
+      "label": "suggestAggregates",
+      "statement": "Method RecommendSearch",
+      "line": 72,
+      "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.aggregations", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "label": "suggestDiverse",
+      "statement": "Method RecommendSearch",
+      "line": 74,
+      "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.mmr", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "label": "suggestBoosted",
+      "statement": "Method RecommendSearch",
+      "line": 76,
+      "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.boost", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {"label": "dropShelfAfter", "statement": "Method Drop", "line": 79, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

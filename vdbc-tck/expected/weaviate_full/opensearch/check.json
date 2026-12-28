@@ -1,0 +1,12 @@
+{
+  "sample": "weaviate_full",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: generative models run through ML Commons connectors to remote services (the retrieval_augmented_generation response processor), which need a registered model and the credentials of that service", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: generative models run through ML Commons connectors to remote services (the retrieval_augmented_generation response processor), which need a registered model and the credentials of that service", "line": 93, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: generative models run through ML Commons connectors to remote services (the retrieval_augmented_generation response processor), which need a registered model and the credentials of that service", "line": 95, "column": 11}
+  ]
+}

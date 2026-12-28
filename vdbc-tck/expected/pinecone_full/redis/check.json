@@ -1,0 +1,17 @@
+{
+  "sample": "pinecone_full",
+  "target": "redis",
+  "targetsClause": "targets [ redis ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis does not validate document values (JSON documents have no constraints)", "line": 32, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no embedding models (the Query Engine indexes the vectors a client writes), so generated programs supply their own vectors", "line": 51, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no reranking models", "line": 53, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no embedding models (the Query Engine indexes the vectors a client writes), so generated programs supply their own vectors", "line": 55, "column": 26},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no reranking models", "line": 190, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no reranking models", "line": 192, "column": 64},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: generated Redis programs embed no query text; Redis Open Source runs no embedding models (the Query Engine indexes the vectors a client writes), so generated programs supply their own vectors", "line": 232, "column": 132},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source runs no reranking models", "line": 234, "column": 108}
+  ]
+}

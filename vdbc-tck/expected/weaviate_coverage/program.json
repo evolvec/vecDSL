@@ -1,0 +1,1 @@
+{"name": "weaviate_coverage", "kind": "sample", "program": "spec/conformance/weaviate_coverage/program.vecDSL", "ir": "spec/conformance/weaviate_coverage/ir.json", "diagnostics": "spec/conformance/weaviate_coverage/diagnostics.json", "targets": ["weaviate"], "irHash": "a78fa74494cc70b6040416618978a4a1c7269442c006326061440bb878d0f3a4"}

@@ -1,0 +1,10 @@
+{
+  "sample": "chroma_demo",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: Lance tables have no constraints. limits inside a field declaration are listed as ignored", "line": 18, "column": 48}
+  ]
+}

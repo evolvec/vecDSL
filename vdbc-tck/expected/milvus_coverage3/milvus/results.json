@@ -1,0 +1,228 @@
+{
+  "format": "vdbc-tck results 1",
+  "sample": "milvus_coverage3",
+  "target": "milvus",
+  "recorded": {
+    "host": "python",
+    "toolchain": "0.1.0",
+    "irHash": "ae69afe33b6bd0675faf7cddf1491d86a68c7159448144bc42e71976c70b253c",
+    "sdk": {"package": "pymilvus", "version": "3.0.3"},
+    "server": "Milvus 3.0.4",
+    "date": "2026-12-14",
+    "reviewed": false,
+    "engine": "server"
+  },
+  "connection": "vecdsl:milvus:http://localhost:19530",
+  "steps": [
+    {"op": "connect", "url": "{connection}"},
+    {"op": "prepare", "targets": "milvus"},
+    {"op": "execute"}
+  ],
+  "statements": [
+    {"index": 0, "label": "connectRoot", "construct": "Method Create", "kind": "SKIPPED", "reason": "connection statements are not executed under VDBC", "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"index": 1, "label": "dropShelf", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "concealed"]]},
+    {"index": 2, "label": "createShelf", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept VectorIndex", "native"]]},
+    {"index": 3, "label": "loadShelf", "construct": "Method Load", "kind": "DONE", "applied": null, "provenance": [["Method Load", "native"], ["Load.name", "not-applicable"], ["Load.collection", "native"]]},
+    {"index": 4, "label": "shelfCount", "construct": "Method Count", "kind": "VALUE", "value": 6, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {"index": 5, "label": "inStock", "construct": "Method Count", "kind": "VALUE", "value": 4, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {
+      "index": 6,
+      "label": "nearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "sku",
+      "rows": [
+        {
+          "key": "a-1",
+          "score": "1.000000",
+          "fields": {"title": "Vector databases in practice", "stock": 5}
+        },
+        {
+          "key": "b-2",
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search", "stock": 1}
+        },
+        {
+          "key": "d-4",
+          "score": "0.920045",
+          "fields": {"title": "Indexing high-dimensional data", "stock": 3}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 7,
+      "label": "nearestInStock",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "sku",
+      "rows": [
+        {
+          "key": "a-1",
+          "score": "1.000000",
+          "fields": {"title": "Vector databases in practice"}
+        },
+        {
+          "key": "d-4",
+          "score": "0.920045",
+          "fields": {"title": "Indexing high-dimensional data"}
+        },
+        {
+          "key": "f-6",
+          "score": "0.857286",
+          "fields": {"title": "Retrieval for language models"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 8,
+      "label": "bySku",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "sku",
+      "rows": [
+        {
+          "key": "b-2",
+          "score": null,
+          "fields": {"title": "Approximate nearest neighbour search", "stock": 1}
+        },
+        {
+          "key": "a-1",
+          "score": null,
+          "fields": {"title": "Vector databases in practice", "stock": 5}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]
+    },
+    {
+      "index": 9,
+      "label": "shelfScroll",
+      "construct": "Method Scroll",
+      "kind": "ROWS",
+      "keyField": "sku",
+      "rows": [
+        {
+          "key": "a-1",
+          "score": null,
+          "fields": {"title": "Vector databases in practice"}
+        },
+        {
+          "key": "b-2",
+          "score": null,
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": "c-3",
+          "score": null,
+          "fields": {"title": "Espresso at home"}
+        },
+        {
+          "key": "d-4",
+          "score": null,
+          "fields": {"title": "Indexing high-dimensional data"}
+        }
+      ],
+      "provenance": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.output", "native"]]
+    },
+    {"index": 10, "label": "refreshLater", "construct": "Method RefreshExternal", "kind": "DONE", "applied": null, "provenance": [["Method RefreshExternal", "native"], ["RefreshExternal.name", "not-applicable"], ["RefreshExternal.collection", "native"], ["RefreshExternal.async", "native"]]},
+    {"index": 11, "label": "refreshNow", "construct": "Method RefreshExternal", "kind": "DONE", "applied": null, "provenance": [["Method RefreshExternal", "native"], ["RefreshExternal.name", "not-applicable"], ["RefreshExternal.collection", "native"]]},
+    {"index": 12, "label": "countAfterRefresh", "construct": "Method Count", "kind": "VALUE", "value": 6, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {
+      "index": 13,
+      "label": "describeShelf",
+      "construct": "Method Describe",
+      "kind": "VALUE",
+      "value": {
+        "collection": {
+          "name": "shelf",
+          "description": "",
+          "aliases": [],
+          "ttlSeconds": null,
+          "fields": [
+            {"name": "__virtual_pk__", "type": "Int64", "element": null, "primary": true, "nullable": false, "dim": null, "maxLength": null, "maxCapacity": null, "analyzer": false, "match": false},
+            {"name": "embedding", "type": "FloatVector", "element": null, "primary": false, "nullable": true, "dim": 4, "maxLength": null, "maxCapacity": null, "analyzer": false, "match": false},
+            {"name": "sku", "type": "VarChar", "element": null, "primary": false, "nullable": true, "dim": null, "maxLength": 64, "maxCapacity": null, "analyzer": false, "match": false},
+            {"name": "stock", "type": "Int64", "element": null, "primary": false, "nullable": true, "dim": null, "maxLength": null, "maxCapacity": null, "analyzer": false, "match": false},
+            {"name": "title", "type": "VarChar", "element": null, "primary": false, "nullable": true, "dim": null, "maxLength": 512, "maxCapacity": null, "analyzer": false, "match": false}
+          ],
+          "functions": []
+        },
+        "vendor": {
+          "collection": {
+            "collection_name": "shelf",
+            "auto_id": true,
+            "num_shards": 1,
+            "description": "",
+            "fields": [
+              {
+                "field_id": 100,
+                "name": "__virtual_pk__",
+                "description": "auto-generated primary key for external collection",
+                "type": 5,
+                "params": {},
+                "auto_id": true,
+                "is_primary": true
+              },
+              {
+                "field_id": 101,
+                "name": "sku",
+                "description": "",
+                "type": 21,
+                "params": {"max_length": 64},
+                "nullable": true,
+                "external_field": "sku"
+              },
+              {
+                "field_id": 102,
+                "name": "title",
+                "description": "",
+                "type": 21,
+                "params": {"max_length": 512},
+                "nullable": true,
+                "external_field": "title"
+              },
+              {
+                "field_id": 103,
+                "name": "stock",
+                "description": "",
+                "type": 5,
+                "params": {},
+                "nullable": true,
+                "external_field": "stock"
+              },
+              {
+                "field_id": 104,
+                "name": "embedding",
+                "description": "",
+                "type": 101,
+                "params": {"dim": 4},
+                "nullable": true,
+                "external_field": "embedding"
+              }
+            ],
+            "functions": [],
+            "aliases": [],
+            "consistency_level": 0,
+            "consistency_level_name": "Strong",
+            "properties": {"timezone": "UTC", "namespace.sharding.enabled": "false", "max_field_id": "104"},
+            "num_partitions": 1,
+            "enable_dynamic_field": false,
+            "enable_namespace": false,
+            "schema_version": 0,
+            "external_source": "minio://minio:9000/a-bucket/vecdsl/external/shelf",
+            "external_spec": "{\"extfs\": {\"access_key_id\": \"***\", \"access_key_value\": \"***\", \"cloud_provider\": \"minio\"}, \"format\": \"parquet\"}"
+          }
+        }
+      },
+      "provenance": [["Method Describe", "native"], ["Describe.name", "not-applicable"], ["Describe.collection", "native"]]
+    },
+    {"index": 14, "label": "dropAccessBefore", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "concealed"]]},
+    {"index": 15, "label": "createAccess", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept AuthConfig", "native"], ["Concept RoleBinding", "native"]]},
+    {"index": 16, "label": "dropWriter", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 17, "label": "createShop", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorDatabase", "concealed"], ["Concept Connection", "native"], ["Concept AuthConfig", "native"], ["Concept RoleBinding", "native"]]},
+    {"index": 18, "label": "dropReaderAuth", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 19, "label": "dropAccess", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "concealed"]]},
+    {"index": 20, "label": "dropShelfAgain", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "concealed"]]}
+  ]
+}

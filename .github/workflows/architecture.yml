@@ -1,0 +1,42 @@
+# Architecture conformance and driver thinness of VDBC (decision D38): the rules of SPEC 3 and SPEC 9.4 that can be
+# checked on the source of every driver, the vendor ids and vendor branches of the three cores, and each driver's
+# budget of hand-written lines and complexity (tools/architecture/budget.json). Python only, no packages, no build:
+# it runs on every push and pull request, on Linux and on Windows (a CRLF checkout must give the same result).
+name: Architecture
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: architecture-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  architecture:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Unit tests of the check (every rule against a real or synthetic violation)
+        run: python -m unittest discover -s tools/architecture/tests -v
+      - name: Rules, core identity and budgets on the repository
+        run: python tools/architecture/check.py --metrics --json architecture.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: architecture-${{ matrix.os }}
+          path: architecture.json
+          if-no-files-found: ignore

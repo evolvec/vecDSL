@@ -1,0 +1,73 @@
+name: Error
+description: Something stops with an error, does not install or does not start.
+labels: [bug]
+body:
+  - type: dropdown
+    id: host
+    attributes:
+      label: How do you run it?
+      options:
+        - Python driver
+        - TypeScript driver
+        - Java driver
+        - generated code
+        - command line
+        - MCP server
+        - VS Code or another editor
+        - Eclipse
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine
+      options:
+        - Milvus
+        - Pinecone
+        - Weaviate
+        - Qdrant
+        - Chroma
+        - pgvector
+        - Redis
+        - MongoDB
+        - Oracle
+        - Elasticsearch
+        - OpenSearch
+        - Vespa
+        - LanceDB
+        - DuckDB
+        - none or all
+    validations:
+      required: true
+  - type: textarea
+    id: program
+    attributes:
+      label: The program
+      description: The smallest vecDSL program that shows it, with the values of its parameters. Please no passwords or keys.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: seen
+    attributes:
+      label: What happened
+      description: The whole message, with its code (for example VC003 or VE000).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: One sentence is enough.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: Of vecDSL (pip list or npm ls, or the tag), of the engine and its client, of Python, Node.js or Java, and the system.
+      placeholder: |
+        vecdsl 0.2.0, vecdsl-driver-qdrant 0.1.0, Qdrant 1.20.0, Python 3.12, Windows 11
+    validations:
+      required: true

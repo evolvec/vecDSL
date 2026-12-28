@@ -1,0 +1,13 @@
+{
+  "sample": "opensearch_coverage",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: a LanceDB query ranks rows, not list elements", "line": 25, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: a LanceDB query ranks rows, not list elements", "line": 27, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: a LanceDB query ranks rows, not list elements", "line": 29, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: a LanceDB query ranks rows, not list elements", "line": 31, "column": 74}
+  ]
+}

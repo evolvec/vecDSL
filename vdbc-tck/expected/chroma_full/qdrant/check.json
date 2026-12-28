@@ -1,0 +1,10 @@
+{
+  "sample": "chroma_full",
+  "target": "qdrant",
+  "targetsClause": "targets [ qdrant ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant keeps all collections of a server in one namespace (it has no database API).", "line": 11, "column": 5}
+  ]
+}

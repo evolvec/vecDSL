@@ -1,0 +1,13 @@
+{
+  "sample": "vespa_coverage2",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no element-level search", "line": 27, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no element-level search", "line": 29, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no element-level search", "line": 31, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no element-level search", "line": 33, "column": 81}
+  ]
+}

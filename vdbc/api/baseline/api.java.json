@@ -1,0 +1,1979 @@
+{
+ "contract": "api.java",
+ "elements": {
+  "Capabilities": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface Capabilities"
+  },
+  "Capabilities#check(PreparedProgram)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Capabilities$ProgramReport check(PreparedProgram)"
+  },
+  "Capabilities#check(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Capabilities$ProgramReport check(java.lang.String)"
+  },
+  "Capabilities#coverage()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Capabilities$CoverageSummary coverage()"
+  },
+  "Capabilities#features()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Optional<Capabilities$DriverFeatures> features()"
+  },
+  "Capabilities#rows(java.lang.String, java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<CoverageRow> rows(java.lang.String, java.lang.String)"
+  },
+  "Capabilities#status(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Optional<CoverageRow> status(java.lang.String)"
+  },
+  "Capabilities#target()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String target()"
+  },
+  "Capabilities#versions()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Capabilities$Versions versions()"
+  },
+  "Capabilities$AsyncStyle": {
+   "kind": "enum",
+   "literals": [
+    "EXECUTOR",
+    "NATIVE",
+    "NONE"
+   ],
+   "role": "out",
+   "sig": "public final class Capabilities$AsyncStyle extends java.lang.Enum<Capabilities$AsyncStyle>"
+  },
+  "Capabilities$CoverageSummary": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Capabilities$CoverageSummary extends java.lang.Record"
+  },
+  "Capabilities$CoverageSummary#<init>(java.lang.String, java.lang.String, java.lang.String, int, java.util.Map<CoverageRow$Status, java.lang.Integer>, int)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Capabilities$CoverageSummary(java.lang.String, java.lang.String, java.lang.String, int, java.util.Map<CoverageRow$Status, java.lang.Integer>, int)"
+  },
+  "Capabilities$CoverageSummary#byStatus()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<CoverageRow$Status, java.lang.Integer> byStatus()"
+  },
+  "Capabilities$CoverageSummary#pending()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int pending()"
+  },
+  "Capabilities$CoverageSummary#rows()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int rows()"
+  },
+  "Capabilities$CoverageSummary#sha256()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String sha256()"
+  },
+  "Capabilities$CoverageSummary#source()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String source()"
+  },
+  "Capabilities$CoverageSummary#vendor()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String vendor()"
+  },
+  "Capabilities$DriverFeatures": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Capabilities$DriverFeatures extends java.lang.Record"
+  },
+  "Capabilities$DriverFeatures#<init>(Capabilities$Transactions, boolean, boolean, boolean, Capabilities$TimeoutEnforcement, Capabilities$AsyncStyle, boolean, java.util.List<java.lang.String>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Capabilities$DriverFeatures(Capabilities$Transactions, boolean, boolean, boolean, Capabilities$TimeoutEnforcement, Capabilities$AsyncStyle, boolean, java.util.List<java.lang.String>)"
+  },
+  "Capabilities$DriverFeatures#async()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Capabilities$AsyncStyle async()"
+  },
+  "Capabilities$DriverFeatures#cancel()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean cancel()"
+  },
+  "Capabilities$DriverFeatures#nativeScore()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean nativeScore()"
+  },
+  "Capabilities$DriverFeatures#sessionSettings()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<java.lang.String> sessionSettings()"
+  },
+  "Capabilities$DriverFeatures#streaming()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean streaming()"
+  },
+  "Capabilities$DriverFeatures#timeout()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Capabilities$TimeoutEnforcement timeout()"
+  },
+  "Capabilities$DriverFeatures#transactions()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Capabilities$Transactions transactions()"
+  },
+  "Capabilities$DriverFeatures#windowedTotals()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean windowedTotals()"
+  },
+  "Capabilities$ProgramReport": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Capabilities$ProgramReport extends java.lang.Record"
+  },
+  "Capabilities$ProgramReport#<init>(java.lang.String, boolean, java.util.List<Diagnostic>, java.util.List<Capabilities$StatementReport>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Capabilities$ProgramReport(java.lang.String, boolean, java.util.List<Diagnostic>, java.util.List<Capabilities$StatementReport>)"
+  },
+  "Capabilities$ProgramReport#diagnostics()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<Diagnostic> diagnostics()"
+  },
+  "Capabilities$ProgramReport#runnable()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean runnable()"
+  },
+  "Capabilities$ProgramReport#statements()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<Capabilities$StatementReport> statements()"
+  },
+  "Capabilities$ProgramReport#target()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String target()"
+  },
+  "Capabilities$StatementReport": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Capabilities$StatementReport extends java.lang.Record"
+  },
+  "Capabilities$StatementReport#<init>(int, java.lang.String, java.lang.String, boolean, java.util.List<CoverageRow>, java.util.List<CoverageRow>, java.util.List<CoverageRow>, java.util.List<CoverageRow>, java.util.List<CoverageRow>, java.util.List<Diagnostic>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Capabilities$StatementReport(int, java.lang.String, java.lang.String, boolean, java.util.List<CoverageRow>, java.util.List<CoverageRow>, java.util.List<CoverageRow>, java.util.List<CoverageRow>, java.util.List<CoverageRow>, java.util.List<Diagnostic>)"
+  },
+  "Capabilities$StatementReport#concealed()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<CoverageRow> concealed()"
+  },
+  "Capabilities$StatementReport#construct()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String construct()"
+  },
+  "Capabilities$StatementReport#diagnostics()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<Diagnostic> diagnostics()"
+  },
+  "Capabilities$StatementReport#index()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int index()"
+  },
+  "Capabilities$StatementReport#label()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String label()"
+  },
+  "Capabilities$StatementReport#nativeRows()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<CoverageRow> nativeRows()"
+  },
+  "Capabilities$StatementReport#notApplicable()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<CoverageRow> notApplicable()"
+  },
+  "Capabilities$StatementReport#pending()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<CoverageRow> pending()"
+  },
+  "Capabilities$StatementReport#runnable()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean runnable()"
+  },
+  "Capabilities$StatementReport#unsupported()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<CoverageRow> unsupported()"
+  },
+  "Capabilities$TimeoutEnforcement": {
+   "kind": "enum",
+   "literals": [
+    "CORE",
+    "VENDOR"
+   ],
+   "role": "out",
+   "sig": "public final class Capabilities$TimeoutEnforcement extends java.lang.Enum<Capabilities$TimeoutEnforcement>"
+  },
+  "Capabilities$Transactions": {
+   "kind": "enum",
+   "literals": [
+    "CONNECTION",
+    "NONE"
+   ],
+   "role": "out",
+   "sig": "public final class Capabilities$Transactions extends java.lang.Enum<Capabilities$Transactions>"
+  },
+  "Capabilities$Versions": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Capabilities$Versions extends java.lang.Record"
+  },
+  "Capabilities$Versions#<init>(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, Driver$SdkInfo, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Capabilities$Versions(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, Driver$SdkInfo, java.lang.String)"
+  },
+  "Capabilities$Versions#core()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String core()"
+  },
+  "Capabilities$Versions#driver()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String driver()"
+  },
+  "Capabilities$Versions#host()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String host()"
+  },
+  "Capabilities$Versions#ir()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String ir()"
+  },
+  "Capabilities$Versions#sdk()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Driver$SdkInfo sdk()"
+  },
+  "Capabilities$Versions#server()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String server()"
+  },
+  "Capabilities$Versions#toolchain()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String toolchain()"
+  },
+  "Capabilities$Versions#vdbc()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String vdbc()"
+  },
+  "Capabilities$Versions#vecdslRange()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String vecdslRange()"
+  },
+  "Connection": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface Connection extends java.lang.AutoCloseable"
+  },
+  "Connection#addListener(Listener)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void addListener(Listener)"
+  },
+  "Connection#capabilities()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Capabilities capabilities()"
+  },
+  "Connection#close()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void close()"
+  },
+  "Connection#commit()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void commit()"
+  },
+  "Connection#execute(java.lang.String, java.util.Map<java.lang.String, java.lang.Object>)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract ExecutionResult execute(java.lang.String, java.util.Map<java.lang.String, java.lang.Object>)"
+  },
+  "Connection#isClosed()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract boolean isClosed()"
+  },
+  "Connection#isValid(int)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract boolean isValid(int)"
+  },
+  "Connection#prepare(java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public default PreparedStatement prepare(java.lang.String)"
+  },
+  "Connection#prepare(java.lang.String, Connection$PrepareOptions)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract PreparedStatement prepare(java.lang.String, Connection$PrepareOptions)"
+  },
+  "Connection#prepareIr(java.util.Map<java.lang.String, java.lang.Object>, Connection$PrepareOptions)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract PreparedStatement prepareIr(java.util.Map<java.lang.String, java.lang.Object>, Connection$PrepareOptions)"
+  },
+  "Connection#rollback()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void rollback()"
+  },
+  "Connection#target()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String target()"
+  },
+  "Connection#unwrap(java.lang.Class<T>)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract <T> T unwrap(java.lang.Class<T>)"
+  },
+  "Connection$ConcealedPolicy": {
+   "kind": "enum",
+   "literals": [
+    "ALLOW",
+    "DENY",
+    "WARN"
+   ],
+   "role": "out",
+   "sig": "public final class Connection$ConcealedPolicy extends java.lang.Enum<Connection$ConcealedPolicy>"
+  },
+  "Connection$PrepareOptions": {
+   "kind": "class",
+   "role": "in",
+   "sig": "public final class Connection$PrepareOptions extends java.lang.Record"
+  },
+  "Connection$PrepareOptions#<init>(Connection$ConcealedPolicy, boolean)": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public Connection$PrepareOptions(Connection$ConcealedPolicy, boolean)"
+  },
+  "Connection$PrepareOptions#DEFAULT": {
+   "kind": "field",
+   "required": false,
+   "role": "in",
+   "sig": "public static final Connection$PrepareOptions DEFAULT"
+  },
+  "Connection$PrepareOptions#concealed()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public Connection$ConcealedPolicy concealed()"
+  },
+  "Connection$PrepareOptions#nativeScore()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public boolean nativeScore()"
+  },
+  "CoverageRow": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class CoverageRow extends java.lang.Record"
+  },
+  "CoverageRow#<init>(java.lang.String, java.lang.String, CoverageRow$Status, CoverageRow$Pending, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.lang.String, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public CoverageRow(java.lang.String, java.lang.String, CoverageRow$Status, CoverageRow$Pending, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, java.lang.String, java.lang.String)"
+  },
+  "CoverageRow#calls()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<java.lang.String, java.lang.String> calls()"
+  },
+  "CoverageRow#construct()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String construct()"
+  },
+  "CoverageRow#indexSha256()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String indexSha256()"
+  },
+  "CoverageRow#indexSource()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String indexSource()"
+  },
+  "CoverageRow#pending()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public CoverageRow$Pending pending()"
+  },
+  "CoverageRow#reason()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String reason()"
+  },
+  "CoverageRow#reference()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String reference()"
+  },
+  "CoverageRow#status()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public CoverageRow$Status status()"
+  },
+  "CoverageRow#vendor()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String vendor()"
+  },
+  "CoverageRow$Pending": {
+   "kind": "enum",
+   "literals": [
+    "CONSTRUCT",
+    "NONE",
+    "PART"
+   ],
+   "role": "out",
+   "sig": "public final class CoverageRow$Pending extends java.lang.Enum<CoverageRow$Pending>"
+  },
+  "CoverageRow$Status": {
+   "kind": "enum",
+   "literals": [
+    "CONCEALED",
+    "NATIVE",
+    "NOT_APPLICABLE",
+    "UNSUPPORTED"
+   ],
+   "role": "out",
+   "sig": "public final class CoverageRow$Status extends java.lang.Enum<CoverageRow$Status>"
+  },
+  "Diagnostic": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Diagnostic extends java.lang.Record"
+  },
+  "Diagnostic#<init>(Diagnostic$Severity, java.lang.String, java.lang.String, Diagnostic$Source, java.lang.String, java.lang.Integer, java.lang.String, java.lang.String, java.lang.String, Diagnostic$SourceRange, CoverageRow, Diagnostic$VendorDetail)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Diagnostic(Diagnostic$Severity, java.lang.String, java.lang.String, Diagnostic$Source, java.lang.String, java.lang.Integer, java.lang.String, java.lang.String, java.lang.String, Diagnostic$SourceRange, CoverageRow, Diagnostic$VendorDetail)"
+  },
+  "Diagnostic#code()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String code()"
+  },
+  "Diagnostic#construct()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String construct()"
+  },
+  "Diagnostic#coverage()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public CoverageRow coverage()"
+  },
+  "Diagnostic#detail()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String detail()"
+  },
+  "Diagnostic#irPath()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String irPath()"
+  },
+  "Diagnostic#message()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String message()"
+  },
+  "Diagnostic#range()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Diagnostic$SourceRange range()"
+  },
+  "Diagnostic#severity()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Diagnostic$Severity severity()"
+  },
+  "Diagnostic#source()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Diagnostic$Source source()"
+  },
+  "Diagnostic#statementIndex()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Integer statementIndex()"
+  },
+  "Diagnostic#statementLabel()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String statementLabel()"
+  },
+  "Diagnostic#vendor()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Diagnostic$VendorDetail vendor()"
+  },
+  "Diagnostic$Severity": {
+   "kind": "enum",
+   "literals": [
+    "ERROR",
+    "INFORMATION",
+    "WARNING"
+   ],
+   "role": "out",
+   "sig": "public final class Diagnostic$Severity extends java.lang.Enum<Diagnostic$Severity>"
+  },
+  "Diagnostic$Source": {
+   "kind": "enum",
+   "literals": [
+    "BINDER",
+    "COVERAGE",
+    "DRIVER",
+    "LINKER",
+    "PARSER",
+    "PLANNER",
+    "VALIDATOR",
+    "VENDOR"
+   ],
+   "role": "out",
+   "sig": "public final class Diagnostic$Source extends java.lang.Enum<Diagnostic$Source>"
+  },
+  "Diagnostic$SourceRange": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Diagnostic$SourceRange extends java.lang.Record"
+  },
+  "Diagnostic$SourceRange#<init>(int, int, int, int, int, int)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Diagnostic$SourceRange(int, int, int, int, int, int)"
+  },
+  "Diagnostic$SourceRange#column()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int column()"
+  },
+  "Diagnostic$SourceRange#endColumn()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int endColumn()"
+  },
+  "Diagnostic$SourceRange#endLine()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int endLine()"
+  },
+  "Diagnostic$SourceRange#length()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int length()"
+  },
+  "Diagnostic$SourceRange#line()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int line()"
+  },
+  "Diagnostic$SourceRange#offset()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int offset()"
+  },
+  "Diagnostic$VendorDetail": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Diagnostic$VendorDetail extends java.lang.Record"
+  },
+  "Diagnostic$VendorDetail#<init>(java.lang.String, java.lang.String, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Diagnostic$VendorDetail(java.lang.String, java.lang.String, java.lang.String)"
+  },
+  "Diagnostic$VendorDetail#code()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String code()"
+  },
+  "Diagnostic$VendorDetail#exceptionType()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String exceptionType()"
+  },
+  "Diagnostic$VendorDetail#message()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String message()"
+  },
+  "Driver": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface Driver"
+  },
+  "Driver#accepts(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract boolean accepts(java.lang.String)"
+  },
+  "Driver#conformance()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Driver$Conformance conformance()"
+  },
+  "Driver#features()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Capabilities$DriverFeatures features()"
+  },
+  "Driver#sdk()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Driver$SdkInfo sdk()"
+  },
+  "Driver#vdbcVersion()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String vdbcVersion()"
+  },
+  "Driver#vecdslRange()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String vecdslRange()"
+  },
+  "Driver#vendor()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String vendor()"
+  },
+  "Driver#version()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String version()"
+  },
+  "Driver$Conformance": {
+   "kind": "enum",
+   "literals": [
+    "CONFORMANT",
+    "CORE",
+    "EXECUTE"
+   ],
+   "role": "out",
+   "sig": "public final class Driver$Conformance extends java.lang.Enum<Driver$Conformance>"
+  },
+  "Driver$SdkInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Driver$SdkInfo extends java.lang.Record"
+  },
+  "Driver$SdkInfo#<init>(java.lang.String, java.lang.String, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Driver$SdkInfo(java.lang.String, java.lang.String, java.lang.String)"
+  },
+  "Driver$SdkInfo#installed()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String installed()"
+  },
+  "Driver$SdkInfo#packageName()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String packageName()"
+  },
+  "Driver$SdkInfo#supported()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String supported()"
+  },
+  "ExecutionResult": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface ExecutionResult extends java.lang.Iterable<StatementResult>"
+  },
+  "ExecutionResult#entries()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<ExecutionResult$Entry> entries()"
+  },
+  "ExecutionResult#get(int)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract StatementResult get(int)"
+  },
+  "ExecutionResult#get(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract StatementResult get(java.lang.String)"
+  },
+  "ExecutionResult#nextResult()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Optional<StatementResult> nextResult()"
+  },
+  "ExecutionResult#results()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<StatementResult> results()"
+  },
+  "ExecutionResult$Entry": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class ExecutionResult$Entry extends java.lang.Record"
+  },
+  "ExecutionResult$Entry#<init>(int, java.lang.String, StatementResult, VdbcException)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public ExecutionResult$Entry(int, java.lang.String, StatementResult, VdbcException)"
+  },
+  "ExecutionResult$Entry#error()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException error()"
+  },
+  "ExecutionResult$Entry#failed()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean failed()"
+  },
+  "ExecutionResult$Entry#index()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int index()"
+  },
+  "ExecutionResult$Entry#label()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String label()"
+  },
+  "ExecutionResult$Entry#result()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public StatementResult result()"
+  },
+  "Hit": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Hit extends java.lang.Record"
+  },
+  "Hit#<init>(java.lang.Object, java.lang.String, java.lang.Double, java.lang.Double, java.util.Map<java.lang.String, java.lang.Object>, java.util.Map<java.lang.String, float[]>, java.lang.Object, java.lang.Object)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Hit(java.lang.Object, java.lang.String, java.lang.Double, java.lang.Double, java.util.Map<java.lang.String, java.lang.Object>, java.util.Map<java.lang.String, float[]>, java.lang.Object, java.lang.Object)"
+  },
+  "Hit#explanation()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Object explanation()"
+  },
+  "Hit#fields()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<java.lang.String, java.lang.Object> fields()"
+  },
+  "Hit#highlight()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Object highlight()"
+  },
+  "Hit#key()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Object key()"
+  },
+  "Hit#keyField()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String keyField()"
+  },
+  "Hit#nativeScore()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Double nativeScore()"
+  },
+  "Hit#score()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Double score()"
+  },
+  "Hit#vectors()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<java.lang.String, float[]> vectors()"
+  },
+  "Listener": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "public interface Listener"
+  },
+  "Listener#includeProgramText()": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract boolean includeProgramText()"
+  },
+  "Listener#onEvent(Listener$Event)": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract void onEvent(Listener$Event)"
+  },
+  "Listener$Event": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Listener$Event extends java.lang.Record"
+  },
+  "Listener$Event#<init>(java.lang.String, long, java.lang.String, java.lang.String, java.lang.String, java.lang.Integer, java.lang.String, StatementResult$Kind, java.lang.Long, java.lang.Double, java.util.List<java.lang.String>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Listener$Event(java.lang.String, long, java.lang.String, java.lang.String, java.lang.String, java.lang.Integer, java.lang.String, StatementResult$Kind, java.lang.Long, java.lang.Double, java.util.List<java.lang.String>)"
+  },
+  "Listener$Event#codes()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<java.lang.String> codes()"
+  },
+  "Listener$Event#construct()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String construct()"
+  },
+  "Listener$Event#durationMillis()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Double durationMillis()"
+  },
+  "Listener$Event#kind()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public StatementResult$Kind kind()"
+  },
+  "Listener$Event#name()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String name()"
+  },
+  "Listener$Event#programSha256()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String programSha256()"
+  },
+  "Listener$Event#programText()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String programText()"
+  },
+  "Listener$Event#size()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Long size()"
+  },
+  "Listener$Event#statementIndex()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Integer statementIndex()"
+  },
+  "Listener$Event#target()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String target()"
+  },
+  "Listener$Event#timestampNanos()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public long timestampNanos()"
+  },
+  "ParameterInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class ParameterInfo extends java.lang.Record"
+  },
+  "ParameterInfo#<init>(java.lang.String, ParameterInfo$ParamType, boolean, java.lang.Object)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public ParameterInfo(java.lang.String, ParameterInfo$ParamType, boolean, java.lang.Object)"
+  },
+  "ParameterInfo#defaultValue()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Object defaultValue()"
+  },
+  "ParameterInfo#hasDefault()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean hasDefault()"
+  },
+  "ParameterInfo#name()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String name()"
+  },
+  "ParameterInfo#type()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public ParameterInfo$ParamType type()"
+  },
+  "ParameterInfo$ParamType": {
+   "kind": "enum",
+   "literals": [
+    "BOOL",
+    "FLOAT",
+    "INT",
+    "JSON",
+    "MULTI_VECTOR",
+    "RECORDS",
+    "SPARSE_VECTOR",
+    "STRING_LIST",
+    "TEXT",
+    "VECTOR"
+   ],
+   "role": "out",
+   "sig": "public final class ParameterInfo$ParamType extends java.lang.Enum<ParameterInfo$ParamType>"
+  },
+  "PreparedProgram": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface PreparedProgram"
+  },
+  "PreparedProgram#columns(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<ResultSet$ColumnInfo> columns(java.lang.String)"
+  },
+  "PreparedProgram#diagnostics()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<Diagnostic> diagnostics()"
+  },
+  "PreparedProgram#ir()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Map<java.lang.String, java.lang.Object> ir()"
+  },
+  "PreparedProgram#parameters()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<ParameterInfo> parameters()"
+  },
+  "PreparedProgram#report()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Capabilities$ProgramReport report()"
+  },
+  "PreparedProgram#statement(int)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract StatementInfo statement(int)"
+  },
+  "PreparedProgram#statement(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract StatementInfo statement(java.lang.String)"
+  },
+  "PreparedProgram#statements()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<StatementInfo> statements()"
+  },
+  "PreparedProgram#target()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String target()"
+  },
+  "PreparedProgram#text()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String text()"
+  },
+  "PreparedStatement": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface PreparedStatement extends PreparedProgram,java.lang.AutoCloseable"
+  },
+  "PreparedStatement#bind(java.lang.String, java.lang.Object)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract PreparedStatement bind(java.lang.String, java.lang.Object)"
+  },
+  "PreparedStatement#bindAll(java.util.Map<java.lang.String, java.lang.Object>)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract PreparedStatement bindAll(java.util.Map<java.lang.String, java.lang.Object>)"
+  },
+  "PreparedStatement#cancel()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void cancel()"
+  },
+  "PreparedStatement#clearBindings()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void clearBindings()"
+  },
+  "PreparedStatement#close()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void close()"
+  },
+  "PreparedStatement#execute()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public default ExecutionResult execute()"
+  },
+  "PreparedStatement#execute(PreparedStatement$ExecuteOptions)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract ExecutionResult execute(PreparedStatement$ExecuteOptions)"
+  },
+  "PreparedStatement#execute(int)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract StatementResult execute(int)"
+  },
+  "PreparedStatement#execute(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract StatementResult execute(java.lang.String)"
+  },
+  "PreparedStatement#setMaxRows(long)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void setMaxRows(long)"
+  },
+  "PreparedStatement#setTimeout(long)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void setTimeout(long)"
+  },
+  "PreparedStatement$ExecuteOptions": {
+   "kind": "class",
+   "role": "in",
+   "sig": "public final class PreparedStatement$ExecuteOptions extends java.lang.Record"
+  },
+  "PreparedStatement$ExecuteOptions#<init>(PreparedStatement$OnError)": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public PreparedStatement$ExecuteOptions(PreparedStatement$OnError)"
+  },
+  "PreparedStatement$ExecuteOptions#DEFAULT": {
+   "kind": "field",
+   "required": false,
+   "role": "in",
+   "sig": "public static final PreparedStatement$ExecuteOptions DEFAULT"
+  },
+  "PreparedStatement$ExecuteOptions#onError()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public PreparedStatement$OnError onError()"
+  },
+  "PreparedStatement$OnError": {
+   "kind": "enum",
+   "literals": [
+    "CONTINUE",
+    "STOP"
+   ],
+   "role": "out",
+   "sig": "public final class PreparedStatement$OnError extends java.lang.Enum<PreparedStatement$OnError>"
+  },
+  "ProvenanceEntry": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class ProvenanceEntry extends java.lang.Record"
+  },
+  "ProvenanceEntry#<init>(java.lang.String, java.lang.String, Diagnostic$SourceRange, CoverageRow$Status, CoverageRow$Pending, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, CoverageRow)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public ProvenanceEntry(java.lang.String, java.lang.String, Diagnostic$SourceRange, CoverageRow$Status, CoverageRow$Pending, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.lang.String>, CoverageRow)"
+  },
+  "ProvenanceEntry#calls()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<java.lang.String, java.lang.String> calls()"
+  },
+  "ProvenanceEntry#construct()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String construct()"
+  },
+  "ProvenanceEntry#coverage()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public CoverageRow coverage()"
+  },
+  "ProvenanceEntry#irPath()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String irPath()"
+  },
+  "ProvenanceEntry#pending()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public CoverageRow$Pending pending()"
+  },
+  "ProvenanceEntry#range()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public Diagnostic$SourceRange range()"
+  },
+  "ProvenanceEntry#reason()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String reason()"
+  },
+  "ProvenanceEntry#reference()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String reference()"
+  },
+  "ProvenanceEntry#status()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public CoverageRow$Status status()"
+  },
+  "Registry": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface Registry"
+  },
+  "Registry#addListener(Listener)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void addListener(Listener)"
+  },
+  "Registry#capabilities(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Capabilities capabilities(java.lang.String)"
+  },
+  "Registry#configure(Registry$CoreOptions)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void configure(Registry$CoreOptions)"
+  },
+  "Registry#connect(java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public default Connection connect(java.lang.String)"
+  },
+  "Registry#connect(java.lang.String, java.util.Map<java.lang.String, java.lang.Object>, java.util.function.Function<java.lang.String, java.lang.String>)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Connection connect(java.lang.String, java.util.Map<java.lang.String, java.lang.Object>, java.util.function.Function<java.lang.String, java.lang.String>)"
+  },
+  "Registry#driver(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Driver driver(java.lang.String)"
+  },
+  "Registry#drivers()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<Driver> drivers()"
+  },
+  "Registry#get()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public static Registry get()"
+  },
+  "Registry#prepare(java.lang.String, java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract PreparedProgram prepare(java.lang.String, java.lang.String)"
+  },
+  "Registry#wrap(java.lang.Object, java.lang.String, java.util.Map<java.lang.String, java.lang.Object>, java.util.function.Function<java.lang.String, java.lang.String>)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract Connection wrap(java.lang.Object, java.lang.String, java.util.Map<java.lang.String, java.lang.Object>, java.util.function.Function<java.lang.String, java.lang.String>)"
+  },
+  "Registry$CoreOptions": {
+   "kind": "class",
+   "role": "in",
+   "sig": "public final class Registry$CoreOptions extends java.lang.Record"
+  },
+  "Registry$CoreOptions#<init>(java.nio.file.Path, java.nio.file.Path)": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public Registry$CoreOptions(java.nio.file.Path, java.nio.file.Path)"
+  },
+  "Registry$CoreOptions#DEFAULT": {
+   "kind": "field",
+   "required": false,
+   "role": "in",
+   "sig": "public static final Registry$CoreOptions DEFAULT"
+  },
+  "Registry$CoreOptions#aotDir()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.nio.file.Path aotDir()"
+  },
+  "Registry$CoreOptions#cacheDir()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.nio.file.Path cacheDir()"
+  },
+  "ResultSet": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface ResultSet extends java.lang.Iterable<Hit>, java.lang.AutoCloseable"
+  },
+  "ResultSet#aggregations()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Optional<java.util.Map<java.lang.String, java.lang.Object>> aggregations()"
+  },
+  "ResultSet#close()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void close()"
+  },
+  "ResultSet#columns()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<ResultSet$ColumnInfo> columns()"
+  },
+  "ResultSet#fetchAll()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<Hit> fetchAll()"
+  },
+  "ResultSet#fetchMany(int)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<Hit> fetchMany(int)"
+  },
+  "ResultSet#groups()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Optional<java.util.List<ResultSet$Group>> groups()"
+  },
+  "ResultSet#next()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Optional<Hit> next()"
+  },
+  "ResultSet#rowCount()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract long rowCount()"
+  },
+  "ResultSet#scoreInfo()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract ResultSet$ScoreInfo scoreInfo()"
+  },
+  "ResultSet#setFetchSize(int)": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract void setFetchSize(int)"
+  },
+  "ResultSet#total()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.OptionalLong total()"
+  },
+  "ResultSet$ColumnInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class ResultSet$ColumnInfo extends java.lang.Record"
+  },
+  "ResultSet$ColumnInfo#<init>(java.lang.String, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public ResultSet$ColumnInfo(java.lang.String, java.lang.String)"
+  },
+  "ResultSet$ColumnInfo#name()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String name()"
+  },
+  "ResultSet$ColumnInfo#type()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String type()"
+  },
+  "ResultSet$Group": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class ResultSet$Group extends java.lang.Record"
+  },
+  "ResultSet$Group#<init>(java.lang.Object, java.util.List<Hit>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public ResultSet$Group(java.lang.Object, java.util.List<Hit>)"
+  },
+  "ResultSet$Group#hits()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<Hit> hits()"
+  },
+  "ResultSet$Group#value()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Object value()"
+  },
+  "ResultSet$ScoreInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class ResultSet$ScoreInfo extends java.lang.Record"
+  },
+  "ResultSet$ScoreInfo#<init>(java.lang.String, java.lang.Boolean, java.lang.Double, java.lang.Double, boolean, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public ResultSet$ScoreInfo(java.lang.String, java.lang.Boolean, java.lang.Double, java.lang.Double, boolean, java.lang.String)"
+  },
+  "ResultSet$ScoreInfo#bounded()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean bounded()"
+  },
+  "ResultSet$ScoreInfo#form()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String form()"
+  },
+  "ResultSet$ScoreInfo#higherIsBetter()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Boolean higherIsBetter()"
+  },
+  "ResultSet$ScoreInfo#metric()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String metric()"
+  },
+  "ResultSet$ScoreInfo#rangeMax()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Double rangeMax()"
+  },
+  "ResultSet$ScoreInfo#rangeMin()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Double rangeMin()"
+  },
+  "SparseVector": {
+   "kind": "class",
+   "role": "in",
+   "sig": "public final class SparseVector extends java.lang.Record"
+  },
+  "SparseVector#<init>(int[], float[])": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public SparseVector(int[], float[])"
+  },
+  "SparseVector#indices()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public int[] indices()"
+  },
+  "SparseVector#values()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public float[] values()"
+  },
+  "StatementInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class StatementInfo extends java.lang.Record"
+  },
+  "StatementInfo#<init>(int, java.lang.String, java.lang.String, StatementResult$Kind, java.util.List<java.lang.String>, java.util.List<Diagnostic>, java.util.List<ProvenanceEntry>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public StatementInfo(int, java.lang.String, java.lang.String, StatementResult$Kind, java.util.List<java.lang.String>, java.util.List<Diagnostic>, java.util.List<ProvenanceEntry>)"
+  },
+  "StatementInfo#construct()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String construct()"
+  },
+  "StatementInfo#findings()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<Diagnostic> findings()"
+  },
+  "StatementInfo#index()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int index()"
+  },
+  "StatementInfo#kind()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public StatementResult$Kind kind()"
+  },
+  "StatementInfo#label()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String label()"
+  },
+  "StatementInfo#parameters()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<java.lang.String> parameters()"
+  },
+  "StatementInfo#provenance()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<ProvenanceEntry> provenance()"
+  },
+  "StatementResult": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface StatementResult"
+  },
+  "StatementResult#applied()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Optional<java.lang.Boolean> applied()"
+  },
+  "StatementResult#construct()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String construct()"
+  },
+  "StatementResult#count()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract long count()"
+  },
+  "StatementResult#counts()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Map<java.lang.String, java.lang.Long> counts()"
+  },
+  "StatementResult#details()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Map<java.lang.String, java.lang.Object> details()"
+  },
+  "StatementResult#elapsedMillis()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract double elapsedMillis()"
+  },
+  "StatementResult#generatedKeys()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<java.lang.Object> generatedKeys()"
+  },
+  "StatementResult#index()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract int index()"
+  },
+  "StatementResult#items()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<StatementResult> items()"
+  },
+  "StatementResult#kind()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract StatementResult$Kind kind()"
+  },
+  "StatementResult#label()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String label()"
+  },
+  "StatementResult#provenance()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<ProvenanceEntry> provenance()"
+  },
+  "StatementResult#rows()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract ResultSet rows()"
+  },
+  "StatementResult#skippedReason()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String skippedReason()"
+  },
+  "StatementResult#value()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.Object value()"
+  },
+  "StatementResult$Kind": {
+   "kind": "enum",
+   "literals": [
+    "BATCH",
+    "COUNT",
+    "DONE",
+    "ROWS",
+    "SKIPPED",
+    "VALUE"
+   ],
+   "role": "out",
+   "sig": "public final class StatementResult$Kind extends java.lang.Enum<StatementResult$Kind>"
+  },
+  "Vdbc": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class Vdbc"
+  },
+  "VdbcException": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException extends java.lang.RuntimeException"
+  },
+  "VdbcException#<init>(java.lang.String, VdbcException$Category, boolean, java.lang.String, java.util.List<Diagnostic>, java.lang.Throwable)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException(java.lang.String, VdbcException$Category, boolean, java.lang.String, java.util.List<Diagnostic>, java.lang.Throwable)"
+  },
+  "VdbcException#getCategory()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$Category getCategory()"
+  },
+  "VdbcException#getCode()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String getCode()"
+  },
+  "VdbcException#getDiagnostics()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<Diagnostic> getDiagnostics()"
+  },
+  "VdbcException#isTransient()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public boolean isTransient()"
+  },
+  "VdbcException$Binding": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException$Binding extends VdbcException"
+  },
+  "VdbcException$Binding#<init>(java.lang.String, java.lang.String, java.util.List<Diagnostic>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$Binding(java.lang.String, java.lang.String, java.util.List<Diagnostic>)"
+  },
+  "VdbcException$Capability": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException$Capability extends VdbcException"
+  },
+  "VdbcException$Capability#<init>(java.lang.String, java.lang.String, java.util.List<Diagnostic>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$Capability(java.lang.String, java.lang.String, java.util.List<Diagnostic>)"
+  },
+  "VdbcException$Category": {
+   "kind": "enum",
+   "literals": [
+    "BINDING",
+    "CAPABILITY",
+    "CONNECTION",
+    "INTERNAL",
+    "PARSE",
+    "STATE",
+    "TIMEOUT",
+    "VALIDATION",
+    "VENDOR"
+   ],
+   "role": "out",
+   "sig": "public final class VdbcException$Category extends java.lang.Enum<VdbcException$Category>"
+  },
+  "VdbcException$Connection": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException$Connection extends VdbcException"
+  },
+  "VdbcException$Connection#<init>(java.lang.String, boolean, java.lang.String, java.util.List<Diagnostic>, java.lang.Throwable)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$Connection(java.lang.String, boolean, java.lang.String, java.util.List<Diagnostic>, java.lang.Throwable)"
+  },
+  "VdbcException$Execution": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException$Execution extends VdbcException"
+  },
+  "VdbcException$Execution#<init>(VdbcException, int, java.lang.String, java.util.List<StatementResult>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$Execution(VdbcException, int, java.lang.String, java.util.List<StatementResult>)"
+  },
+  "VdbcException$Execution#getCompleted()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<StatementResult> getCompleted()"
+  },
+  "VdbcException$Execution#getFailedIndex()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public int getFailedIndex()"
+  },
+  "VdbcException$Execution#getFailedLabel()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String getFailedLabel()"
+  },
+  "VdbcException$Internal": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException$Internal extends VdbcException"
+  },
+  "VdbcException$Internal#<init>(java.lang.String, java.lang.Throwable)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$Internal(java.lang.String, java.lang.Throwable)"
+  },
+  "VdbcException$Prepare": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException$Prepare extends VdbcException"
+  },
+  "VdbcException$Prepare#<init>(java.lang.String, VdbcException$Category, java.lang.String, java.util.List<Diagnostic>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$Prepare(java.lang.String, VdbcException$Category, java.lang.String, java.util.List<Diagnostic>)"
+  },
+  "VdbcException$State": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException$State extends VdbcException"
+  },
+  "VdbcException$State#<init>(java.lang.String, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$State(java.lang.String, java.lang.String)"
+  },
+  "VdbcException$Timeout": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException$Timeout extends VdbcException"
+  },
+  "VdbcException$Timeout#<init>(java.lang.String, java.lang.String, java.util.List<Diagnostic>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$Timeout(java.lang.String, java.lang.String, java.util.List<Diagnostic>)"
+  },
+  "VdbcException$Vendor": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class VdbcException$Vendor extends VdbcException"
+  },
+  "VdbcException$Vendor#<init>(java.lang.String, boolean, java.lang.String, java.util.List<Diagnostic>, java.lang.Throwable)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public VdbcException$Vendor(java.lang.String, boolean, java.lang.String, java.util.List<Diagnostic>, java.lang.Throwable)"
+  }
+ },
+ "format": 1,
+ "marker": "0.1",
+ "title": "VDBC API, Java (org.ftn.vecdsl.vdbc)"
+}

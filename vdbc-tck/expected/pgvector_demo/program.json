@@ -1,0 +1,1 @@
+{"name": "pgvector_demo", "kind": "sample", "program": "spec/conformance/pgvector_demo/program.vecDSL", "ir": "spec/conformance/pgvector_demo/ir.json", "diagnostics": "spec/conformance/pgvector_demo/diagnostics.json", "targets": ["pgvector"], "irHash": "1033767b852de5ba27559946451c430883ef481d6a85526b07d9ec02576c6057"}

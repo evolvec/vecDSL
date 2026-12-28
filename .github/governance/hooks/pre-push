@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# pre-push hook of the repository (vdbc/DECISIONS.md D37, docs/internals/process.md 3). Installed by
+# `bash .github/governance/install_hooks.sh` (git config core.hooksPath .github/governance/hooks).
+# For a push to main it refuses:
+#   1. deleting main;
+#   2. a push that rewrites main: the remote main is not an ancestor of the pushed commit (an amend, reset or rebase
+#      of a commit that is already on GitHub);
+#   3. a merge commit (main keeps a linear history);
+#   4. any direct push: main changes through a pull request. An emergency push names its reason:
+#        VECDSL_DIRECT_PUSH="why" git push origin main
+#      and is logged in .git/governance-bypass.log. Rules 1 to 3 have no bypass. Never use --no-verify.
+# Pushes to other branches (<branch>) pass unchanged.
+z=0000000000000000000000000000000000000000
+status=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+	[ "$remote_ref" = "refs/heads/main" ] || continue
+	if [ "$local_sha" = "$z" ]; then
+		echo "pre-push: refused: deleting main"
+		status=1
+		continue
+	fi
+	if [ "$remote_sha" != "$z" ]; then
+		if ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+			echo "pre-push: refused: origin/main ($remote_sha) is not in this clone: git fetch first"
+			status=1
+			continue
+		fi
+		if ! git merge-base --is-ancestor "$remote_sha" "$local_sha"; then
+			echo "pre-push: refused: this push rewrites main: ${remote_sha:0:7} on GitHub is not an ancestor of ${local_sha:0:7}"
+			echo "pre-push:   (an amend, reset or rebase of a pushed commit; make a new commit on top instead)"
+			status=1
+			continue
+		fi
+		range="$remote_sha..$local_sha"
+	else
+		range="$local_sha"
+	fi
+	merge=$(git rev-list --merges -n 1 "$range")
+	if [ -n "$merge" ]; then
+		echo "pre-push: refused: ${merge:0:7} is a merge commit; main keeps a linear history (rebase the branch)"
+		status=1
+		continue
+	fi
+	if [ -z "${VECDSL_DIRECT_PUSH:-}" ]; then
+		echo "pre-push: refused: main changes through a pull request (docs/PROCESS.md 3)."
+		echo "pre-push:   git push origin HEAD:refs/heads/<branch>, then: gh pr create --base main --fill"
+		echo "pre-push:   emergency only: VECDSL_DIRECT_PUSH=\"<reason>\" git push origin main (logged)"
+		status=1
+		continue
+	fi
+	gitdir=$(git rev-parse --git-dir)
+	printf '%s %s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${local_sha:0:12}" "$(git config user.email)" \
+		"$VECDSL_DIRECT_PUSH" >> "$gitdir/governance-bypass.log"
+	echo "pre-push: direct push to main allowed for: $VECDSL_DIRECT_PUSH (logged in $gitdir/governance-bypass.log)"
+done
+exit $status

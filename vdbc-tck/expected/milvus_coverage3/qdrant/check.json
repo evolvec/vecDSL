@@ -1,0 +1,14 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "qdrant",
+  "targetsClause": "targets [ qdrant ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant stores the points of every collection itself", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant stores the points of every collection itself", "line": 37, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant 1.20 has no server-side roles. Access is scoped by JWT tokens signed with the API key (jwt_rbac). Sign a token outside the program and pass it as the connection's api-key. Qdrant has no server- ...", "line": 46, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant 1.20 has no server-side roles. Access is scoped by JWT tokens signed with the API key (jwt_rbac). Sign a token outside the program and pass it as the connection's api-key. Qdrant has no server- ...", "line": 47, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant 1.20 has no server-side roles. Access is scoped by JWT tokens signed with the API key (jwt_rbac). Sign a token outside the program and pass it as the connection's api-key. Qdrant has no server- ...", "line": 55, "column": 9}
+  ]
+}

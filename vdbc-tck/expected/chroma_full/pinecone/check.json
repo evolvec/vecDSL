@@ -1,0 +1,11 @@
+{
+  "sample": "chroma_full",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: an API key reaches one Pinecone project, and projects are created through the Admin API with service-account credentials", "line": 11, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone indexes cannot be renamed", "line": 170, "column": 36}
+  ]
+}

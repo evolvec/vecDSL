@@ -1,0 +1,15 @@
+{
+  "sample": "oracledb_full",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger reads documents and indexes into its cache when they are accessed, and MongoDB has no command that loads or evicts a collection", "line": 151, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger evicts cached data by itself, and MongoDB has no command that loads or evicts a collection", "line": 153, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 270, "column": 90},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 272, "column": 82},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger reads documents and indexes into its cache when they are accessed, and MongoDB has no command that loads or evicts a collection", "line": 322, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger evicts cached data by itself, and MongoDB has no command that loads or evicts a collection", "line": 324, "column": 15}
+  ]
+}

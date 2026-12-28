@@ -1,0 +1,15 @@
+{
+  "sample": "qdrant_coverage3",
+  "target": "redis",
+  "targetsClause": "targets [ redis ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis does not validate document values (JSON documents have no constraints)", "line": 14, "column": 33},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis does not validate document values (JSON documents have no constraints)", "line": 15, "column": 52},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis does not validate document values (JSON documents have no constraints)", "line": 16, "column": 70},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: the program targets one Redis Open Source server; replication (REPLICAOF) and Redis Cluster are configured on the servers, not by a client", "line": 18, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: SAVE and BGSAVE write one RDB file of the whole server under a fixed name (dir and dbfilename are protected configuration), and a restore needs a server restart", "line": 29, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: SAVE and BGSAVE write one RDB file of the whole server under a fixed name (dir and dbfilename are protected configuration), and a restore needs a server restart", "line": 33, "column": 12}
+  ]
+}

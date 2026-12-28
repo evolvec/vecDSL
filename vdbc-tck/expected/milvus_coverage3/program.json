@@ -1,0 +1,1 @@
+{"name": "milvus_coverage3", "kind": "sample", "program": "spec/conformance/milvus_coverage3/program.vecDSL", "ir": "spec/conformance/milvus_coverage3/ir.json", "diagnostics": "spec/conformance/milvus_coverage3/diagnostics.json", "targets": ["milvus"], "irHash": "0461a375c43f6eafe4a7f9129132551d4b9b65eb2e54464ce9714f9c137d5242"}

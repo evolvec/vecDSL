@@ -1,0 +1,14 @@
+{
+  "sample": "vespa_coverage3",
+  "target": "milvus",
+  "targetsClause": "targets [ milvus ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus runs multi-stage retrieval only as hybrid search legs", "line": 32, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus runs multi-stage retrieval only as hybrid search legs", "line": 35, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus returns no total hit count with search results", "line": 37, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus runs multi-stage retrieval only as hybrid search legs", "line": 38, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus adds and drops fields but cannot rename them", "line": 57, "column": 28}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "sample": "mongodb_full",
+  "target": "oracledb",
+  "targetsClause": "targets [ oracledb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle has fixed limits (1000 columns per table, 65535 vector dimensions) and no per-table limit settings", "line": 69, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle rows do not expire (a DBMS_SCHEDULER job deleting old rows needs CREATE JOB and is not generated)", "line": 145, "column": 118},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle rows do not expire (a DBMS_SCHEDULER job deleting old rows needs CREATE JOB and is not generated)", "line": 147, "column": 119},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: generated programs create tables in the user's default tablespace (tablespaces are created by a DBA)", "line": 225, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: one Oracle AI Database Free instance holds the data; the Free edition has no Real Application Clusters and no Data Guard (Licensing Information, Free column)", "line": 248, "column": 5}
+  ]
+}

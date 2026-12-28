@@ -1,0 +1,14 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: a LanceDB table is a Lance dataset in its own directory", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: a LanceDB table is a Lance dataset in its own directory", "line": 37, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: an embedded library has no users or authentication (access is the file system's)", "line": 46, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: an embedded library has no users or authentication (access is the file system's)", "line": 47, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: an embedded library has no users or authentication (access is the file system's)", "line": 55, "column": 9}
+  ]
+}

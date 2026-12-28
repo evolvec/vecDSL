@@ -1,0 +1,30 @@
+{
+  "sample": "pgvector_demo",
+  "target": "mongodb",
+  "statements": [
+    {"label": "connectLocal", "statement": "Method Create", "line": 9, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"label": "dropOld", "statement": "Method Drop", "line": 11, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {
+      "label": "createProducts",
+      "statement": "Method Create",
+      "line": 13,
+      "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept VectorCollection", "native"], ["Concept Analyzer", "native"], ["Concept PayloadField", "native"], ["Concept FieldLimit", "native"], ["Concept VectorField", "native"], ["Concept VectorIndex", "native"], ["Concept PayloadIndex", "native"]]
+    },
+    {"label": "seed", "statement": "Method Insert", "line": 27, "constructs": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.waitForPersistence", "concealed"]]},
+    {
+      "label": "similar",
+      "statement": "Method VectorSearch",
+      "line": 34,
+      "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.scoreForm", "concealed"], ["VectorSearch.bounds", "concealed"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {"label": "keywords", "statement": "Method KeywordSearch", "line": 39, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]},
+    {"label": "hybrid", "statement": "Method HybridSearch", "line": 41, "constructs": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.fusionConstant", "concealed"], ["HybridSearch.legs", "native"], ["HybridSearch.output", "native"]]},
+    {"label": "byId", "statement": "Method GetById", "line": 46, "constructs": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]},
+    {"label": "cheapBooks", "statement": "Method Count", "line": 48, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"label": "reprice", "statement": "Method Update", "line": 50, "constructs": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.ids", "native"], ["Update.waitForPersistence", "concealed"]]},
+    {"label": "similarToFirst", "statement": "Method RecommendSearch", "line": 52, "constructs": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.output", "native"]]},
+    {"label": "browse", "statement": "Method Scroll", "line": 54, "constructs": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.output", "native"], ["Scroll.filter", "native"]]},
+    {"label": "removeOne", "statement": "Method Delete", "line": 56, "constructs": [["Method Delete", "native"], ["Delete.name", "not-applicable"], ["Delete.collection", "native"], ["Delete.ids", "native"], ["Delete.waitForPersistence", "concealed"]]},
+    {"label": "remaining", "statement": "Method Count", "line": 58, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]}
+  ]
+}

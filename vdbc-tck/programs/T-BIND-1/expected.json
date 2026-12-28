@@ -1,0 +1,32 @@
+{
+  "check": "T-BIND-1",
+  "level": "Core",
+  "code": "VB001",
+  "about": "Binding a name the program does not declare raises VB001 at bind.",
+  "program": "vdbc-tck/programs/T-BIND-1/program.vecDSL",
+  "target": "duckdb",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "unknown-name",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "queryVektor", "value": [0.9, 0.1, 0.0, 0.1]}
+      ],
+      "expect": [
+        {"step": 0, "ok": true},
+        {"step": 1, "raises": "VB001", "statement": null}
+      ]
+    },
+    {
+      "case": "declared-name",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "queryVector", "value": [0.9, 0.1, 0.0, 0.1]}
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    }
+  ]
+}

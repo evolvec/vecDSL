@@ -1,0 +1,12 @@
+{
+  "sample": "milvus_coverage",
+  "target": "redis",
+  "targetsClause": "targets [ redis ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis does not validate document values (JSON documents have no constraints)", "line": 19, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: the Query Engine indexes TEXT attributes for BM25 itself and has no function that produces sparse vectors. text_embedding, sparse_encoding and rerank functions: no models; custom: no derived fields", "line": 24, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis Open Source keeps data in memory and persists it with RDB and AOF files configured on the server", "line": 25, "column": 5}
+  ]
+}

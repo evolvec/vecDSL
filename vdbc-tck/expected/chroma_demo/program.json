@@ -1,0 +1,1 @@
+{"name": "chroma_demo", "kind": "sample", "program": "spec/conformance/chroma_demo/program.vecDSL", "ir": "spec/conformance/chroma_demo/ir.json", "diagnostics": "spec/conformance/chroma_demo/diagnostics.json", "targets": ["chroma"], "irHash": "e46241ccb683e225dc6522d4a31a0db49ed64c60e708541fa789b18128c8577f"}

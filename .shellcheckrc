@@ -1,0 +1,4 @@
+# The shell lint settings of the repository, read by shellcheck in CI (ci/shellcheck.sh) and in an editor.
+# SC1091: ci/lib.sh and the sibling scripts are sourced through a path that is computed at run time.
+# SC2012: ls lists names that the scripts wrote themselves.
+disable=SC1091,SC2012

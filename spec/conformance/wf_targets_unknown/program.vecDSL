@@ -1,0 +1,14 @@
+// Expect: wf.targets.unknown
+// faiss is not one of the fourteen vendor ids of vecDSL 1.1.
+script rejected
+targets [ faiss ]
+param queryVector : vector = [0.9, 0.1]
+
+createBooks: create collection books {
+    primary id
+    field id type int
+    field title type varchar max-length 128
+    vector-field embedding type float_vector dim 2 metric cosine
+} if-not-exists
+
+nearest: vector-search in books top 2 query vector $queryVector using embedding output [title]

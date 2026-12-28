@@ -1,0 +1,1975 @@
+{
+ "contract": "api.typescript",
+ "elements": {
+  "BatchResult": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface BatchResult extends StatementResultBase"
+  },
+  "BatchResult.items": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly items: readonly StatementResult[];"
+  },
+  "BatchResult.kind": {
+   "kind": "member",
+   "literals": [
+    "\"BATCH\""
+   ],
+   "role": "out",
+   "sig": "readonly kind: \"BATCH\";"
+  },
+  "BindingError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class BindingError extends VdbcError"
+  },
+  "Capabilities": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface Capabilities"
+  },
+  "Capabilities.check": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "program",
+     "optional": false,
+     "type": "string | PreparedProgram"
+    }
+   ],
+   "returns": "Promise<ProgramReport>",
+   "role": "out",
+   "sig": "check(program: string | PreparedProgram): Promise<ProgramReport>;"
+  },
+  "Capabilities.coverage": {
+   "kind": "member",
+   "params": [],
+   "returns": "CoverageSummary",
+   "role": "out",
+   "sig": "coverage(): CoverageSummary;"
+  },
+  "Capabilities.features": {
+   "kind": "member",
+   "params": [],
+   "returns": "DriverFeatures | null",
+   "role": "out",
+   "sig": "features(): DriverFeatures | null;"
+  },
+  "Capabilities.rows": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "filter",
+     "optional": true,
+     "type": "{ status?: CoverageStatus | \"pending\"; prefix?: string; }"
+    }
+   ],
+   "returns": "CoverageRow[]",
+   "role": "out",
+   "sig": "rows(filter?: { status?: CoverageStatus | \"pending\"; prefix?: string; }): CoverageRow[];"
+  },
+  "Capabilities.status": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "construct",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "CoverageRow | null",
+   "role": "out",
+   "sig": "status(construct: string): CoverageRow | null;"
+  },
+  "Capabilities.target": {
+   "kind": "member",
+   "params": [],
+   "returns": "string",
+   "role": "out",
+   "sig": "target(): string;"
+  },
+  "Capabilities.versions": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<Versions>",
+   "role": "out",
+   "sig": "versions(): Promise<Versions>;"
+  },
+  "CapabilityError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class CapabilityError extends VdbcError"
+  },
+  "ColumnInfo": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ColumnInfo"
+  },
+  "ColumnInfo.name": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly name: string;"
+  },
+  "ColumnInfo.type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly type: string;"
+  },
+  "ConcealedPolicy": {
+   "kind": "type",
+   "literals": [
+    "\"allow\"",
+    "\"deny\"",
+    "\"warn\""
+   ],
+   "role": "out",
+   "sig": "export type ConcealedPolicy = \"allow\" | \"warn\" | \"deny\";"
+  },
+  "Conformance": {
+   "kind": "type",
+   "literals": [
+    "\"VDBC Conformant\"",
+    "\"VDBC Core\"",
+    "\"VDBC Execute\""
+   ],
+   "role": "out",
+   "sig": "export type Conformance = \"VDBC Core\" | \"VDBC Execute\" | \"VDBC Conformant\";"
+  },
+  "ConnectOptions": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface ConnectOptions"
+  },
+  "ConnectOptions.driver": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly driver?: VendorDriver;"
+  },
+  "ConnectOptions.env": {
+   "kind": "member",
+   "optional": true,
+   "params": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "string | undefined",
+   "role": "in",
+   "sig": "readonly env?: (name: string) => string | undefined;"
+  },
+  "ConnectOptions.options": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly options?: Readonly<Record<string, unknown>>;"
+  },
+  "ConnectOptions.toolchain": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly toolchain?: ToolchainOptions;"
+  },
+  "Connection": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface Connection"
+  },
+  "Connection.addListener": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "listener",
+     "optional": false,
+     "type": "Listener"
+    }
+   ],
+   "returns": "void",
+   "role": "out",
+   "sig": "addListener(listener: Listener): void;"
+  },
+  "Connection.capabilities": {
+   "kind": "member",
+   "params": [],
+   "returns": "Capabilities",
+   "role": "out",
+   "sig": "capabilities(): Capabilities;"
+  },
+  "Connection.close": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<void>",
+   "role": "out",
+   "sig": "close(): Promise<void>;"
+  },
+  "Connection.closed": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly closed: boolean;"
+  },
+  "Connection.commit": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<void>",
+   "role": "out",
+   "sig": "commit(): Promise<void>;"
+  },
+  "Connection.execute": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "parameters",
+     "optional": true,
+     "type": "Readonly<Record<string, ParameterValue>>"
+    }
+   ],
+   "returns": "Promise<ExecutionResult>",
+   "role": "out",
+   "sig": "execute(text: string, parameters?: Readonly<Record<string, ParameterValue>>): Promise<ExecutionResult>;"
+  },
+  "Connection.isValid": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "timeoutMs",
+     "optional": true,
+     "type": "number"
+    }
+   ],
+   "returns": "Promise<boolean>",
+   "role": "out",
+   "sig": "isValid(timeoutMs?: number): Promise<boolean>;"
+  },
+  "Connection.prepare": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "options",
+     "optional": true,
+     "type": "PrepareOptions"
+    }
+   ],
+   "returns": "Promise<PreparedStatement>",
+   "role": "out",
+   "sig": "prepare(text: string, options?: PrepareOptions): Promise<PreparedStatement>;"
+  },
+  "Connection.prepareIr": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "document",
+     "optional": false,
+     "type": "JsonValue"
+    },
+    {
+     "name": "options",
+     "optional": true,
+     "type": "PrepareOptions"
+    }
+   ],
+   "returns": "Promise<PreparedStatement>",
+   "role": "out",
+   "sig": "prepareIr(document: JsonValue, options?: PrepareOptions): Promise<PreparedStatement>;"
+  },
+  "Connection.rollback": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<void>",
+   "role": "out",
+   "sig": "rollback(): Promise<void>;"
+  },
+  "Connection.target": {
+   "kind": "member",
+   "params": [],
+   "returns": "string",
+   "role": "out",
+   "sig": "target(): string;"
+  },
+  "Connection.unwrap": {
+   "kind": "member",
+   "params": [],
+   "returns": "T",
+   "role": "out",
+   "sig": "unwrap<T = unknown>(): T;"
+  },
+  "ConnectionError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ConnectionError extends VdbcError"
+  },
+  "CountResult": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface CountResult extends StatementResultBase"
+  },
+  "CountResult.count": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly count: number;"
+  },
+  "CountResult.counts": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly counts: Readonly<Record<string, number>>;"
+  },
+  "CountResult.generatedKeys": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly generatedKeys: readonly (string | number)[];"
+  },
+  "CountResult.kind": {
+   "kind": "member",
+   "literals": [
+    "\"COUNT\""
+   ],
+   "role": "out",
+   "sig": "readonly kind: \"COUNT\";"
+  },
+  "CoverageRow": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface CoverageRow"
+  },
+  "CoverageRow.calls": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly calls: Readonly<Record<Host, string>>;"
+  },
+  "CoverageRow.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly construct: string;"
+  },
+  "CoverageRow.indexSha256": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly indexSha256: string;"
+  },
+  "CoverageRow.indexSource": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly indexSource: string;"
+  },
+  "CoverageRow.pending": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly pending: Pending;"
+  },
+  "CoverageRow.reason": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly reason: string | null;"
+  },
+  "CoverageRow.reference": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly reference: string | null;"
+  },
+  "CoverageRow.status": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly status: CoverageStatus;"
+  },
+  "CoverageRow.vendor": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly vendor: string;"
+  },
+  "CoverageStatus": {
+   "kind": "type",
+   "literals": [
+    "\"concealed\"",
+    "\"native\"",
+    "\"not-applicable\"",
+    "\"unsupported\""
+   ],
+   "role": "out",
+   "sig": "export type CoverageStatus = \"native\" | \"concealed\" | \"unsupported\" | \"not-applicable\";"
+  },
+  "CoverageSummary": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface CoverageSummary"
+  },
+  "CoverageSummary.byStatus": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly byStatus: Readonly<Record<CoverageStatus, number>>;"
+  },
+  "CoverageSummary.pending": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly pending: number;"
+  },
+  "CoverageSummary.rows": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly rows: number;"
+  },
+  "CoverageSummary.sha256": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly sha256: string;"
+  },
+  "CoverageSummary.source": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly source: string;"
+  },
+  "CoverageSummary.vendor": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly vendor: string;"
+  },
+  "Diagnostic": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface Diagnostic"
+  },
+  "Diagnostic.code": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly code: string;"
+  },
+  "Diagnostic.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly construct: string | null;"
+  },
+  "Diagnostic.coverage": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly coverage: CoverageRow | null;"
+  },
+  "Diagnostic.detail": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly detail: string | null;"
+  },
+  "Diagnostic.irPath": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly irPath: string | null;"
+  },
+  "Diagnostic.message": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly message: string;"
+  },
+  "Diagnostic.range": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly range: SourceRange | null;"
+  },
+  "Diagnostic.severity": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly severity: Severity;"
+  },
+  "Diagnostic.source": {
+   "kind": "member",
+   "literals": [
+    "\"binder\"",
+    "\"coverage\"",
+    "\"driver\"",
+    "\"linker\"",
+    "\"parser\"",
+    "\"planner\"",
+    "\"validator\"",
+    "\"vendor\""
+   ],
+   "role": "out",
+   "sig": "readonly source: \"parser\" | \"linker\" | \"validator\" | \"coverage\" | \"planner\" | \"binder\" | \"driver\" | \"vendor\";"
+  },
+  "Diagnostic.statementIndex": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly statementIndex: number | null;"
+  },
+  "Diagnostic.statementLabel": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly statementLabel: string | null;"
+  },
+  "Diagnostic.toIrDiagnostic": {
+   "kind": "member",
+   "params": [],
+   "returns": "{ severity: \"error\"; code: string | null; message: string; line: number | null; column: number | null; }",
+   "role": "out",
+   "sig": "toIrDiagnostic(): { severity: \"error\"; code: string | null; message: string; line: number | null; column: number | null; };"
+  },
+  "Diagnostic.toLspDiagnostic": {
+   "kind": "member",
+   "params": [],
+   "returns": "JsonValue",
+   "role": "out",
+   "sig": "toLspDiagnostic(): JsonValue;"
+  },
+  "Diagnostic.vendor": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly vendor: VendorDetail | null;"
+  },
+  "DoneResult": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface DoneResult extends StatementResultBase"
+  },
+  "DoneResult.applied": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly applied: boolean | null;"
+  },
+  "DoneResult.details": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly details: Readonly<Record<string, JsonValue>>;"
+  },
+  "DoneResult.kind": {
+   "kind": "member",
+   "literals": [
+    "\"DONE\""
+   ],
+   "role": "out",
+   "sig": "readonly kind: \"DONE\";"
+  },
+  "Driver": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface Driver"
+  },
+  "Driver.accepts": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "role": "out",
+   "sig": "accepts(url: string): boolean;"
+  },
+  "Driver.conformance": {
+   "kind": "member",
+   "params": [],
+   "returns": "Conformance",
+   "role": "out",
+   "sig": "conformance(): Conformance;"
+  },
+  "Driver.features": {
+   "kind": "member",
+   "params": [],
+   "returns": "DriverFeatures",
+   "role": "out",
+   "sig": "features(): DriverFeatures;"
+  },
+  "Driver.sdk": {
+   "kind": "member",
+   "params": [],
+   "returns": "SdkInfo",
+   "role": "out",
+   "sig": "sdk(): SdkInfo;"
+  },
+  "Driver.vdbcVersion": {
+   "kind": "member",
+   "params": [],
+   "returns": "string",
+   "role": "out",
+   "sig": "vdbcVersion(): string;"
+  },
+  "Driver.vecdslRange": {
+   "kind": "member",
+   "params": [],
+   "returns": "string",
+   "role": "out",
+   "sig": "vecdslRange(): string;"
+  },
+  "Driver.vendor": {
+   "kind": "member",
+   "params": [],
+   "returns": "string",
+   "role": "out",
+   "sig": "vendor(): string;"
+  },
+  "Driver.version": {
+   "kind": "member",
+   "params": [],
+   "returns": "string",
+   "role": "out",
+   "sig": "version(): string;"
+  },
+  "DriverFeatures": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface DriverFeatures"
+  },
+  "DriverFeatures.async": {
+   "kind": "member",
+   "literals": [
+    "\"executor\"",
+    "\"native\"",
+    "\"none\""
+   ],
+   "role": "out",
+   "sig": "readonly async: \"native\" | \"executor\" | \"none\";"
+  },
+  "DriverFeatures.cancel": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly cancel: boolean;"
+  },
+  "DriverFeatures.nativeScore": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly nativeScore: boolean;"
+  },
+  "DriverFeatures.sessionSettings": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly sessionSettings: readonly string[];"
+  },
+  "DriverFeatures.streaming": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly streaming: boolean;"
+  },
+  "DriverFeatures.timeout": {
+   "kind": "member",
+   "literals": [
+    "\"core\"",
+    "\"vendor\""
+   ],
+   "role": "out",
+   "sig": "readonly timeout: \"vendor\" | \"core\";"
+  },
+  "DriverFeatures.transactions": {
+   "kind": "member",
+   "literals": [
+    "\"connection\"",
+    "\"none\""
+   ],
+   "role": "out",
+   "sig": "readonly transactions: \"none\" | \"connection\";"
+  },
+  "DriverFeatures.wideIntegers": {
+   "kind": "member",
+   "literals": [
+    "\"all\"",
+    "\"fields\"",
+    "\"none\""
+   ],
+   "optional": true,
+   "role": "out",
+   "sig": "readonly wideIntegers?: \"none\" | \"fields\" | \"all\";"
+  },
+  "DriverFeatures.windowedTotals": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly windowedTotals: boolean;"
+  },
+  "ErrorCategory": {
+   "kind": "type",
+   "literals": [
+    "\"binding\"",
+    "\"capability\"",
+    "\"connection\"",
+    "\"internal\"",
+    "\"parse\"",
+    "\"state\"",
+    "\"timeout\"",
+    "\"validation\"",
+    "\"vendor\""
+   ],
+   "role": "out",
+   "sig": "export type ErrorCategory = \"parse\" | \"validation\" | \"capability\" | \"binding\" | \"vendor\" | \"connection\" | \"timeout\" | \"state\" | \"internal\";"
+  },
+  "ExecuteOptions": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface ExecuteOptions"
+  },
+  "ExecuteOptions.onError": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly onError?: OnError;"
+  },
+  "ExecutionEntry": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ExecutionEntry"
+  },
+  "ExecutionEntry.error": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly error: VdbcError | null;"
+  },
+  "ExecutionEntry.failed": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly failed: boolean;"
+  },
+  "ExecutionEntry.index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly index: number;"
+  },
+  "ExecutionEntry.label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly label: string | null;"
+  },
+  "ExecutionEntry.result": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly result: StatementResult | null;"
+  },
+  "ExecutionError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ExecutionError extends VdbcError"
+  },
+  "ExecutionError.completed": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly completed: readonly StatementResult[];"
+  },
+  "ExecutionError.failedIndex": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly failedIndex: number;"
+  },
+  "ExecutionError.failedLabel": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly failedLabel: string | null;"
+  },
+  "ExecutionResult": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ExecutionResult extends AsyncIterable<StatementResult>"
+  },
+  "ExecutionResult.entries": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<ExecutionEntry[]>",
+   "role": "out",
+   "sig": "entries(): Promise<ExecutionEntry[]>;"
+  },
+  "ExecutionResult.get": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "selector",
+     "optional": false,
+     "type": "StatementSelector"
+    }
+   ],
+   "returns": "Promise<StatementResult>",
+   "role": "out",
+   "sig": "get(selector: StatementSelector): Promise<StatementResult>;"
+  },
+  "ExecutionResult.nextResult": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<StatementResult | null>",
+   "role": "out",
+   "sig": "nextResult(): Promise<StatementResult | null>;"
+  },
+  "ExecutionResult.results": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<StatementResult[]>",
+   "role": "out",
+   "sig": "results(): Promise<StatementResult[]>;"
+  },
+  "Group": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface Group"
+  },
+  "Group.hits": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly hits: readonly Hit[];"
+  },
+  "Group.value": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly value: JsonValue;"
+  },
+  "Hit": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface Hit"
+  },
+  "Hit.explanation": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly explanation: JsonValue;"
+  },
+  "Hit.fields": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly fields: Readonly<Record<string, JsonValue>>;"
+  },
+  "Hit.highlight": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly highlight: JsonValue;"
+  },
+  "Hit.key": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly key: string | number;"
+  },
+  "Hit.keyField": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly keyField: string;"
+  },
+  "Hit.nativeScore": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly nativeScore: number | null;"
+  },
+  "Hit.score": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly score: number | null;"
+  },
+  "Hit.vectors": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly vectors: Readonly<Record<string, readonly number[]>> | null;"
+  },
+  "Host": {
+   "kind": "type",
+   "literals": [
+    "\"java\"",
+    "\"python\"",
+    "\"typescript\""
+   ],
+   "role": "out",
+   "sig": "export type Host = \"python\" | \"typescript\" | \"java\";"
+  },
+  "InternalError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class InternalError extends VdbcError"
+  },
+  "JsonInput": {
+   "kind": "type",
+   "role": "out",
+   "sig": "export type JsonInput = JsonValue | bigint | readonly JsonInput[] | { readonly [key: string]: JsonInput; };"
+  },
+  "JsonValue": {
+   "kind": "type",
+   "role": "in",
+   "sig": "export type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue; };"
+  },
+  "Listener": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface Listener"
+  },
+  "Listener.includeProgramText": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly includeProgramText: boolean;"
+  },
+  "Listener.onEvent": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "VdbcEvent"
+    }
+   ],
+   "returns": "void",
+   "role": "in",
+   "sig": "onEvent(event: VdbcEvent): void;"
+  },
+  "OnError": {
+   "kind": "type",
+   "literals": [
+    "\"continue\"",
+    "\"stop\""
+   ],
+   "role": "out",
+   "sig": "export type OnError = \"stop\" | \"continue\";"
+  },
+  "ParamType": {
+   "kind": "type",
+   "literals": [
+    "\"bool\"",
+    "\"float\"",
+    "\"int\"",
+    "\"json\"",
+    "\"multi_vector\"",
+    "\"records\"",
+    "\"sparse_vector\"",
+    "\"string_list\"",
+    "\"text\"",
+    "\"vector\""
+   ],
+   "role": "out",
+   "sig": "export type ParamType = \"vector\" | \"sparse_vector\" | \"multi_vector\" | \"text\" | \"int\" | \"float\" | \"bool\" | \"string_list\" | \"records\" | \"json\";"
+  },
+  "ParameterInfo": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ParameterInfo"
+  },
+  "ParameterInfo.default": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly default: JsonValue;"
+  },
+  "ParameterInfo.hasDefault": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly hasDefault: boolean;"
+  },
+  "ParameterInfo.name": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly name: string;"
+  },
+  "ParameterInfo.type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly type: ParamType;"
+  },
+  "ParameterValue": {
+   "kind": "type",
+   "role": "in",
+   "sig": "export type ParameterValue = readonly number[] | Float32Array | SparseVector | readonly (readonly number[])[] | string | number | bigint | boolean | readonly string[] | readonly Readonly<Record<string, unknown>>[] | JsonInput;"
+  },
+  "Pending": {
+   "kind": "type",
+   "literals": [
+    "\"construct\"",
+    "\"none\"",
+    "\"part\""
+   ],
+   "role": "out",
+   "sig": "export type Pending = \"none\" | \"part\" | \"construct\";"
+  },
+  "PrepareError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class PrepareError extends VdbcError"
+  },
+  "PrepareOptions": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface PrepareOptions"
+  },
+  "PrepareOptions.concealed": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly concealed?: ConcealedPolicy;"
+  },
+  "PrepareOptions.nativeScore": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly nativeScore?: boolean;"
+  },
+  "PreparedProgram": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface PreparedProgram"
+  },
+  "PreparedProgram.columns": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "selector",
+     "optional": false,
+     "type": "StatementSelector"
+    }
+   ],
+   "returns": "readonly ColumnInfo[]",
+   "role": "out",
+   "sig": "columns(selector: StatementSelector): readonly ColumnInfo[];"
+  },
+  "PreparedProgram.diagnostics": {
+   "kind": "member",
+   "params": [],
+   "returns": "readonly Diagnostic[]",
+   "role": "out",
+   "sig": "diagnostics(): readonly Diagnostic[];"
+  },
+  "PreparedProgram.ir": {
+   "kind": "member",
+   "params": [],
+   "returns": "JsonValue",
+   "role": "out",
+   "sig": "ir(): JsonValue;"
+  },
+  "PreparedProgram.parameters": {
+   "kind": "member",
+   "params": [],
+   "returns": "readonly ParameterInfo[]",
+   "role": "out",
+   "sig": "parameters(): readonly ParameterInfo[];"
+  },
+  "PreparedProgram.report": {
+   "kind": "member",
+   "params": [],
+   "returns": "ProgramReport",
+   "role": "out",
+   "sig": "report(): ProgramReport;"
+  },
+  "PreparedProgram.statement": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "selector",
+     "optional": false,
+     "type": "StatementSelector"
+    }
+   ],
+   "returns": "StatementInfo",
+   "role": "out",
+   "sig": "statement(selector: StatementSelector): StatementInfo;"
+  },
+  "PreparedProgram.statements": {
+   "kind": "member",
+   "params": [],
+   "returns": "readonly StatementInfo[]",
+   "role": "out",
+   "sig": "statements(): readonly StatementInfo[];"
+  },
+  "PreparedProgram.target": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly target: string;"
+  },
+  "PreparedProgram.text": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly text: string | null;"
+  },
+  "PreparedStatement": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface PreparedStatement extends PreparedProgram"
+  },
+  "PreparedStatement.bind": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "value",
+     "optional": false,
+     "type": "ParameterValue"
+    }
+   ],
+   "returns": "this",
+   "role": "out",
+   "sig": "bind(name: string, value: ParameterValue): this;"
+  },
+  "PreparedStatement.bindAll": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "parameters",
+     "optional": false,
+     "type": "Readonly<Record<string, ParameterValue>>"
+    }
+   ],
+   "returns": "this",
+   "role": "out",
+   "sig": "bindAll(parameters: Readonly<Record<string, ParameterValue>>): this;"
+  },
+  "PreparedStatement.cancel": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<void>",
+   "role": "out",
+   "sig": "cancel(): Promise<void>;"
+  },
+  "PreparedStatement.clearBindings": {
+   "kind": "member",
+   "params": [],
+   "returns": "void",
+   "role": "out",
+   "sig": "clearBindings(): void;"
+  },
+  "PreparedStatement.close": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<void>",
+   "role": "out",
+   "sig": "close(): Promise<void>;"
+  },
+  "PreparedStatement.execute": {
+   "kind": "member",
+   "role": "out",
+   "sig": "execute(options?: ExecuteOptions): Promise<ExecutionResult>; | execute(statement: StatementSelector, parameters?: Readonly<Record<string, ParameterValue>>, options?: ExecuteOptions): Promise<StatementResult>;"
+  },
+  "PreparedStatement.setMaxRows": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "rows",
+     "optional": false,
+     "type": "number | null"
+    }
+   ],
+   "returns": "void",
+   "role": "out",
+   "sig": "setMaxRows(rows: number | null): void;"
+  },
+  "PreparedStatement.setTimeout": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "milliseconds",
+     "optional": false,
+     "type": "number | null"
+    }
+   ],
+   "returns": "void",
+   "role": "out",
+   "sig": "setTimeout(milliseconds: number | null): void;"
+  },
+  "ProgramReport": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ProgramReport"
+  },
+  "ProgramReport.diagnostics": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly diagnostics: readonly Diagnostic[];"
+  },
+  "ProgramReport.runnable": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly runnable: boolean;"
+  },
+  "ProgramReport.statements": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly statements: readonly StatementReport[];"
+  },
+  "ProgramReport.target": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly target: string;"
+  },
+  "ProvenanceEntry": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ProvenanceEntry"
+  },
+  "ProvenanceEntry.calls": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly calls: Readonly<Record<Host, string>>;"
+  },
+  "ProvenanceEntry.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly construct: string;"
+  },
+  "ProvenanceEntry.coverage": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly coverage: CoverageRow;"
+  },
+  "ProvenanceEntry.irPath": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly irPath: string;"
+  },
+  "ProvenanceEntry.pending": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly pending: Pending;"
+  },
+  "ProvenanceEntry.range": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly range: SourceRange | null;"
+  },
+  "ProvenanceEntry.reason": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly reason: string | null;"
+  },
+  "ProvenanceEntry.reference": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly reference: string | null;"
+  },
+  "ProvenanceEntry.status": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly status: CoverageStatus;"
+  },
+  "ResultKind": {
+   "kind": "type",
+   "literals": [
+    "\"BATCH\"",
+    "\"COUNT\"",
+    "\"DONE\"",
+    "\"ROWS\"",
+    "\"SKIPPED\"",
+    "\"VALUE\""
+   ],
+   "role": "out",
+   "sig": "export type ResultKind = \"ROWS\" | \"COUNT\" | \"VALUE\" | \"DONE\" | \"BATCH\" | \"SKIPPED\";"
+  },
+  "ResultSet": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ResultSet extends AsyncIterable<Hit>"
+  },
+  "ResultSet.aggregations": {
+   "kind": "member",
+   "params": [],
+   "returns": "Readonly<Record<string, JsonValue>> | null",
+   "role": "out",
+   "sig": "aggregations(): Readonly<Record<string, JsonValue>> | null;"
+  },
+  "ResultSet.close": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<void>",
+   "role": "out",
+   "sig": "close(): Promise<void>;"
+  },
+  "ResultSet.columns": {
+   "kind": "member",
+   "params": [],
+   "returns": "readonly ColumnInfo[]",
+   "role": "out",
+   "sig": "columns(): readonly ColumnInfo[];"
+  },
+  "ResultSet.fetchAll": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<Hit[]>",
+   "role": "out",
+   "sig": "fetchAll(): Promise<Hit[]>;"
+  },
+  "ResultSet.fetchMany": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "size",
+     "optional": true,
+     "type": "number"
+    }
+   ],
+   "returns": "Promise<Hit[]>",
+   "role": "out",
+   "sig": "fetchMany(size?: number): Promise<Hit[]>;"
+  },
+  "ResultSet.fetchSize": {
+   "kind": "member",
+   "role": "out",
+   "sig": "fetchSize: number;"
+  },
+  "ResultSet.groups": {
+   "kind": "member",
+   "params": [],
+   "returns": "readonly Group[] | null",
+   "role": "out",
+   "sig": "groups(): readonly Group[] | null;"
+  },
+  "ResultSet.next": {
+   "kind": "member",
+   "params": [],
+   "returns": "Promise<Hit | null>",
+   "role": "out",
+   "sig": "next(): Promise<Hit | null>;"
+  },
+  "ResultSet.rowCount": {
+   "kind": "member",
+   "params": [],
+   "returns": "number",
+   "role": "out",
+   "sig": "rowCount(): number;"
+  },
+  "ResultSet.scoreInfo": {
+   "kind": "member",
+   "params": [],
+   "returns": "ScoreInfo",
+   "role": "out",
+   "sig": "scoreInfo(): ScoreInfo;"
+  },
+  "ResultSet.total": {
+   "kind": "member",
+   "params": [],
+   "returns": "number | null",
+   "role": "out",
+   "sig": "total(): number | null;"
+  },
+  "RowsResult": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface RowsResult extends StatementResultBase"
+  },
+  "RowsResult.kind": {
+   "kind": "member",
+   "literals": [
+    "\"ROWS\""
+   ],
+   "role": "out",
+   "sig": "readonly kind: \"ROWS\";"
+  },
+  "RowsResult.rows": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly rows: ResultSet;"
+  },
+  "ScoreInfo": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ScoreInfo"
+  },
+  "ScoreInfo.form": {
+   "kind": "member",
+   "literals": [
+    "\"native\"",
+    "\"similarity\"",
+    "null"
+   ],
+   "role": "out",
+   "sig": "readonly form: \"similarity\" | \"native\" | null;"
+  },
+  "ScoreInfo.higherIsBetter": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly higherIsBetter: boolean | null;"
+  },
+  "ScoreInfo.metric": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly metric: string | null;"
+  },
+  "ScoreInfo.range": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly range: readonly [ number | null, number | null ] | null;"
+  },
+  "SdkInfo": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface SdkInfo"
+  },
+  "SdkInfo.installed": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly installed: string | null;"
+  },
+  "SdkInfo.package": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly package: string;"
+  },
+  "SdkInfo.supported": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly supported: string;"
+  },
+  "Severity": {
+   "kind": "type",
+   "literals": [
+    "\"error\"",
+    "\"information\"",
+    "\"warning\""
+   ],
+   "role": "out",
+   "sig": "export type Severity = \"error\" | \"warning\" | \"information\";"
+  },
+  "SkippedResult": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface SkippedResult extends StatementResultBase"
+  },
+  "SkippedResult.kind": {
+   "kind": "member",
+   "literals": [
+    "\"SKIPPED\""
+   ],
+   "role": "out",
+   "sig": "readonly kind: \"SKIPPED\";"
+  },
+  "SkippedResult.reason": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly reason: string;"
+  },
+  "SourceRange": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface SourceRange"
+  },
+  "SourceRange.column": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly column: number;"
+  },
+  "SourceRange.endColumn": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly endColumn: number;"
+  },
+  "SourceRange.endLine": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly endLine: number;"
+  },
+  "SourceRange.length": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly length: number;"
+  },
+  "SourceRange.line": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly line: number;"
+  },
+  "SourceRange.offset": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly offset: number;"
+  },
+  "SparseVector": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface SparseVector"
+  },
+  "SparseVector.indices": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly indices: readonly number[];"
+  },
+  "SparseVector.values": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly values: readonly number[];"
+  },
+  "StateError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class StateError extends VdbcError"
+  },
+  "StatementInfo": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface StatementInfo"
+  },
+  "StatementInfo.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly construct: string;"
+  },
+  "StatementInfo.findings": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly findings: readonly Diagnostic[];"
+  },
+  "StatementInfo.index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly index: number;"
+  },
+  "StatementInfo.kind": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly kind: ResultKind;"
+  },
+  "StatementInfo.label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly label: string | null;"
+  },
+  "StatementInfo.parameters": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly parameters: readonly string[];"
+  },
+  "StatementInfo.provenance": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly provenance: readonly ProvenanceEntry[];"
+  },
+  "StatementReport": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface StatementReport"
+  },
+  "StatementReport.concealed": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly concealed: readonly CoverageRow[];"
+  },
+  "StatementReport.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly construct: string;"
+  },
+  "StatementReport.diagnostics": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly diagnostics: readonly Diagnostic[];"
+  },
+  "StatementReport.index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly index: number;"
+  },
+  "StatementReport.label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly label: string | null;"
+  },
+  "StatementReport.native": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly native: readonly CoverageRow[];"
+  },
+  "StatementReport.notApplicable": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly notApplicable: readonly CoverageRow[];"
+  },
+  "StatementReport.pending": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly pending: readonly CoverageRow[];"
+  },
+  "StatementReport.runnable": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly runnable: boolean;"
+  },
+  "StatementReport.unsupported": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly unsupported: readonly CoverageRow[];"
+  },
+  "StatementResult": {
+   "kind": "type",
+   "role": "out",
+   "sig": "export type StatementResult = RowsResult | CountResult | ValueResult | DoneResult | BatchResult | SkippedResult;"
+  },
+  "StatementSelector": {
+   "kind": "type",
+   "role": "in",
+   "sig": "export type StatementSelector = string | number;"
+  },
+  "TimeoutError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class TimeoutError extends VdbcError"
+  },
+  "ToolchainOptions": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface ToolchainOptions"
+  },
+  "ToolchainOptions.aotDir": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly aotDir?: string;"
+  },
+  "ToolchainOptions.cacheDir": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly cacheDir?: string;"
+  },
+  "ToolchainOptions.command": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly command?: readonly string[];"
+  },
+  "ToolchainOptions.jar": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly jar?: string;"
+  },
+  "ToolchainOptions.startTimeoutMs": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly startTimeoutMs?: number;"
+  },
+  "ValueResult": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ValueResult extends StatementResultBase"
+  },
+  "ValueResult.kind": {
+   "kind": "member",
+   "literals": [
+    "\"VALUE\""
+   ],
+   "role": "out",
+   "sig": "readonly kind: \"VALUE\";"
+  },
+  "ValueResult.value": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly value: JsonValue;"
+  },
+  "VdbcError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class VdbcError extends Error"
+  },
+  "VdbcError.category": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly category: ErrorCategory;"
+  },
+  "VdbcError.code": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly code: string;"
+  },
+  "VdbcError.diagnostics": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly diagnostics: readonly Diagnostic[];"
+  },
+  "VdbcError.parameter": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly parameter: string | null;"
+  },
+  "VdbcError.transient": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly transient: boolean;"
+  },
+  "VdbcEvent": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface VdbcEvent"
+  },
+  "VdbcEvent.codes": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly codes: readonly string[];"
+  },
+  "VdbcEvent.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly construct: string | null;"
+  },
+  "VdbcEvent.durationMs": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly durationMs: number | null;"
+  },
+  "VdbcEvent.kind": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly kind: ResultKind | null;"
+  },
+  "VdbcEvent.name": {
+   "kind": "member",
+   "literals": [
+    "\"connection.close\"",
+    "\"connection.open\"",
+    "\"error\"",
+    "\"execute.start\"",
+    "\"prepare.end\"",
+    "\"prepare.start\"",
+    "\"statement.end\"",
+    "\"toolchain.exit\"",
+    "\"toolchain.start\""
+   ],
+   "role": "out",
+   "sig": "readonly name: \"prepare.start\" | \"prepare.end\" | \"execute.start\" | \"statement.end\" | \"error\" | \"connection.open\" | \"connection.close\" | \"toolchain.start\" | \"toolchain.exit\";"
+  },
+  "VdbcEvent.programSha256": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly programSha256: string | null;"
+  },
+  "VdbcEvent.programText": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly programText: string | null;"
+  },
+  "VdbcEvent.size": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly size: number | null;"
+  },
+  "VdbcEvent.statementIndex": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly statementIndex: number | null;"
+  },
+  "VdbcEvent.target": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly target: string;"
+  },
+  "VdbcEvent.timestampNs": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly timestampNs: bigint;"
+  },
+  "VendorDetail": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface VendorDetail"
+  },
+  "VendorDetail.code": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly code: string | null;"
+  },
+  "VendorDetail.exceptionType": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly exceptionType: string;"
+  },
+  "VendorDetail.message": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly message: string;"
+  },
+  "VendorError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class VendorError extends VdbcError"
+  },
+  "Versions": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface Versions"
+  },
+  "Versions.core": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly core: string;"
+  },
+  "Versions.driver": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly driver: string | null;"
+  },
+  "Versions.host": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly host: string;"
+  },
+  "Versions.ir": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly ir: string;"
+  },
+  "Versions.sdk": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly sdk: SdkInfo | null;"
+  },
+  "Versions.server": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly server: string | null;"
+  },
+  "Versions.toolchain": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly toolchain: string;"
+  },
+  "Versions.vdbc": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly vdbc: string;"
+  },
+  "Versions.vecdslRange": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly vecdslRange: string;"
+  },
+  "addListener": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "listener",
+     "optional": false,
+     "type": "Listener"
+    }
+   ],
+   "returns": "void",
+   "role": "out",
+   "sig": "export declare function addListener(listener: Listener): void;"
+  },
+  "capabilities": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "target",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "Capabilities",
+   "role": "out",
+   "sig": "export declare function capabilities(target: string): Capabilities;"
+  },
+  "connect": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "options",
+     "optional": true,
+     "type": "ConnectOptions"
+    }
+   ],
+   "returns": "Promise<Connection>",
+   "role": "out",
+   "sig": "export declare function connect(url: string, options?: ConnectOptions): Promise<Connection>;"
+  },
+  "driver": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "vendor",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "Driver",
+   "role": "out",
+   "sig": "export declare function driver(vendor: string): Driver;"
+  },
+  "drivers": {
+   "kind": "function",
+   "params": [],
+   "returns": "readonly Driver[]",
+   "role": "out",
+   "sig": "export declare function drivers(): readonly Driver[];"
+  },
+  "prepare": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "toolchain",
+     "optional": true,
+     "type": "ToolchainOptions"
+    }
+   ],
+   "returns": "Promise<PreparedProgram>",
+   "role": "out",
+   "sig": "export declare function prepare(text: string, target: string, toolchain?: ToolchainOptions): Promise<PreparedProgram>;"
+  },
+  "prepareIr": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "document",
+     "optional": false,
+     "type": "JsonValue"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "toolchain",
+     "optional": true,
+     "type": "ToolchainOptions"
+    }
+   ],
+   "returns": "Promise<PreparedProgram>",
+   "role": "out",
+   "sig": "export declare function prepareIr(document: JsonValue, target: string, toolchain?: ToolchainOptions): Promise<PreparedProgram>;"
+  },
+  "registerDriver": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "driver",
+     "optional": false,
+     "type": "VendorDriver"
+    }
+   ],
+   "returns": "void",
+   "role": "out",
+   "sig": "export declare function registerDriver(driver: VendorDriver): void;"
+  },
+  "wrap": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "client",
+     "optional": false,
+     "type": "unknown"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "options",
+     "optional": true,
+     "type": "ConnectOptions"
+    }
+   ],
+   "returns": "Promise<Connection>",
+   "role": "out",
+   "sig": "export declare function wrap(client: unknown, target: string, options?: ConnectOptions): Promise<Connection>;"
+  }
+ },
+ "format": 1,
+ "marker": "0.1",
+ "title": "VDBC API, TypeScript (vdbc.d.ts before the SPI section)"
+}

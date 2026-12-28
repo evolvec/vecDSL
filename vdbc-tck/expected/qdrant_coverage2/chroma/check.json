@@ -1,0 +1,24 @@
+{
+  "sample": "qdrant_coverage2",
+  "target": "chroma",
+  "targetsClause": "targets [ chroma ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server has no grouping (the Search API is not implemented by its executor)", "line": 31, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server ranks by vector distance only (its executor does not implement the Search API, which ranks BM25 and sparse vectors in Chroma Cloud).", "line": 33, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server ranks by vector distance only (its executor does not implement the Search API, which ranks BM25 and sparse vectors in Chroma Cloud).", "line": 35, "column": 20},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server has no grouping (the Search API is not implemented by its executor)", "line": 37, "column": 82},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: see group-by", "line": 37, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server ranks by vector distance only (its executor does not implement the Search API, which ranks BM25 and sparse vectors in Chroma Cloud).", "line": 39, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server ranks by vector distance only (its executor does not implement the Search API, which ranks BM25 and sparse vectors in Chroma Cloud).", "line": 44, "column": 24},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no score boosting", "line": 50, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server ranks by vector distance only (its executor does not implement the Search API, which ranks BM25 and sparse vectors in Chroma Cloud).", "line": 52, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no score boosting", "line": 56, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server ranks by vector distance only (its executor does not implement the Search API, which ranks BM25 and sparse vectors in Chroma Cloud).", "line": 58, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server ranks by vector distance only (its executor does not implement the Search API, which ranks BM25 and sparse vectors in Chroma Cloud).", "line": 63, "column": 24},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no score boosting", "line": 69, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the local Chroma server has no grouping (the Search API is not implemented by its executor)", "line": 69, "column": 96},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: see group-by", "line": 69, "column": 107}
+  ]
+}

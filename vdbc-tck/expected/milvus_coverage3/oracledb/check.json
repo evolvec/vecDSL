@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "oracledb",
+  "targetsClause": "targets [ oracledb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: an Oracle external table reads its files on the database server through a directory object, which only a user with the CREATE ANY DIRECTORY privilege creates, so a generated program can neither create ...", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: an Oracle external table reads its files on the database server through a directory object, which only a user with the CREATE ANY DIRECTORY privilege creates, so a generated program can neither create ...", "line": 37, "column": 13}
+  ]
+}

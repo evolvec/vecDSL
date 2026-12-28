@@ -1,0 +1,48 @@
+# The Python lint rules of the repository. CI runs them through ci/ruff.sh, which fails on a finding that
+# ci/ruff_baseline.jsonl does not hold (CONTRIBUTING.md, "Linters").
+target-version = "py310"
+line-length = 120
+force-exclude = true
+# Generated code: the runtime copies a driver ships (the source is generator/<vendor>/python/) and the builder's node
+# layer; and test material that is wrong on purpose.
+extend-exclude = [
+    "vdbc-python/drivers/*/src/vecdsl_*_runtime.py",
+    "vdbc-python/drivers/*/src/vecdsl_shapes.py",
+    "builders/python/src/vecdsl_builder/_nodes.py",
+    "builders/python/src/vecdsl_builder/_enums.py",
+    "builders/python/examples/samples",
+    "builders/spikes",
+    "vecdsl-lint/fixtures",
+    "**/tests/fixtures",
+]
+
+[lint]
+select = [
+    "F",        # names that are unused, undefined or redefined
+    "E722",     # bare except
+    "BLE001",   # except Exception without a reason
+    "S110",     # an exception swallowed with pass
+    "S112",     # an exception swallowed with continue
+    "PLW0603",  # module state rebound through global
+    "ERA001",   # code that is commented out
+    "T201",     # print in library code
+    "B",        # likely bugs
+    "SIM115",   # a file opened without a with block
+    "ASYNC",    # blocking calls in async code
+    "ARG001",   # an argument the function does not use
+]
+ignore = [
+    "B028",  # the stack level of a warning
+    "B905",  # zip without strict: the callers check the lengths
+]
+
+[lint.per-file-ignores]
+# A command prints its result.
+"**/{tools,ci,examples,scripts,check,governance}/**" = ["T201"]
+"**/{cli,__main__,run,run_tck}.py" = ["T201"]
+"ci/**" = ["T201"]
+"tools/**" = ["T201"]
+# A test double takes the arguments of what it stands in for; a test may print its measurements.
+"**/{test,tests}/**" = ["T201", "ARG001"]
+"**/test_*.py" = ["T201", "ARG001"]
+"**/*_stub.py" = ["T201", "ARG001"]

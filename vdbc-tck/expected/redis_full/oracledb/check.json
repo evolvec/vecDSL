@@ -1,0 +1,10 @@
+{
+  "sample": "redis_full",
+  "target": "oracledb",
+  "targetsClause": "targets [ oracledb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle rows do not expire (a DBMS_SCHEDULER job deleting old rows needs CREATE JOB and is not generated)", "line": 143, "column": 87}
+  ]
+}

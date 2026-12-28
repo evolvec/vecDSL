@@ -1,0 +1,13 @@
+script unsupportedConstruct
+version "1.0"
+description "A field limit on LanceDB: unsupported (row FieldLimit; Lance tables have no constraints), refused before any vendor call"
+param queryVector : vector = [0.9, 0.1, 0.0, 0.1]
+
+createProducts: create collection products {
+    primary id
+    field id type int
+    field tags type array element-type varchar field-limit tagLimit array_len = 8
+    vector-field embedding type float_vector dim 4 metric cosine
+} if-not-exists
+
+similar: vector-search in products top 3 query vector $queryVector using embedding output [tags]

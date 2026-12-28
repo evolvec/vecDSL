@@ -1,0 +1,34 @@
+{
+  "name": "@vecdsl/toolchain",
+  "version": "0.1.0",
+  "description": "The vecDSL toolchain (vecdsl-cli 0.1.0) with a bundled Java runtime, for @vecdsl/driver on a machine without Java: installs the platform package of the machine",
+  "license": "Apache-2.0",
+  "publishConfig": {"access": "public"},
+  "author": "Elena Akik",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "optionalDependencies": {
+    "@vecdsl/toolchain-darwin-arm64": "0.1.0",
+    "@vecdsl/toolchain-darwin-x64": "0.1.0",
+    "@vecdsl/toolchain-linux-arm64": "0.1.0",
+    "@vecdsl/toolchain-linux-x64": "0.1.0",
+    "@vecdsl/toolchain-win32-x64": "0.1.0"
+  }
+}

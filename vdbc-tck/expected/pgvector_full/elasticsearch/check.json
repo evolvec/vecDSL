@@ -1,0 +1,10 @@
+{
+  "sample": "pgvector_full",
+  "target": "elasticsearch",
+  "targetsClause": "targets [ elasticsearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: Elasticsearch has no multi-document transactions (each document write is atomic, and optimistic concurrency control guards one document)", "line": 105, "column": 9}
+  ]
+}

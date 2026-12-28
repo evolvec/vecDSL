@@ -1,0 +1,15 @@
+{
+  "sample": "milvus_coverage",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: sorting is unavailable with search operators; scroll: concealed (MAPPING.md note 23)", "line": 44, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: sorting is unavailable with search operators; scroll: concealed (MAPPING.md note 23)", "line": 53, "column": 82},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: sorting is unavailable with search operators; scroll: concealed (MAPPING.md note 23)", "line": 65, "column": 62},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: sorting is unavailable with search operators; scroll: concealed (MAPPING.md note 23)", "line": 83, "column": 90},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 92, "column": 71},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 94, "column": 73}
+  ]
+}

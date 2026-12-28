@@ -1,0 +1,75 @@
+script vespaCoverage3
+targets [ vespa ]
+version "1.0"
+description "The Vespa coverage sample: prefetch stages with pgvector's semantics on lancedb_coverage's records and statements (their results equal LanceDB's recording), and clone, rename-field and alter rename, each followed by reads of the count and the values; runs on a fresh node and leaves it without the schemas"
+param queryVector : vector = [0.9, 0.1, 0.0, 0.1]
+
+connectLocal: create connection local uri "http://127.0.0.1:8090"
+
+dropShelf: drop shelf if-exists
+
+dropCopy: drop shelfCopy if-exists
+
+createShelf: create collection shelf {
+    primary id
+    field id type int
+    field title type varchar
+    field genre type varchar
+    field price type float
+    vector-field embedding type float_vector dim 4 metric cosine
+}
+
+seed: insert into shelf values [
+    { id: 1, title: "Vector database design", genre: "databases", price: 99.0, embedding: [0.9, 0.1, 0.0, 0.1] },
+    { id: 2, title: "Approximate nearest neighbour search", genre: "databases", price: 52.0, embedding: [0.8, 0.2, 0.1, 0.0] },
+    { id: 3, title: "Espresso at home", genre: "kitchen", price: 249.0, embedding: [0.0, 0.1, 0.9, 0.3] },
+    { id: 4, title: "Graph databases explained", genre: "databases", price: 30.0, embedding: [0.5, 0.5, 0.2, 0.1] },
+    { id: 5, title: "Database internals for the curious", genre: "databases", price: 45.0, embedding: [0.7, 0.3, 0.0, 0.2] },
+    { id: 6, title: "Coffee grinders and the database of beans", genre: "kitchen", price: 19.0, embedding: [0.1, 0.0, 0.8, 0.5] }
+]
+
+vectorStaged: vector-search in shelf top 2 query vector $queryVector using embedding
+    prefetch { stage query vector [0.0, 0.1, 0.9, 0.3] using embedding limit 3 } output [title]
+
+vectorNested: vector-search in shelf top 2 query vector $queryVector using embedding
+    prefetch { stage limit 3 prefetch { stage query vector [0.5, 0.5, 0.2, 0.1] using embedding limit 5 where genre eq "databases" } } output [title]
+
+stagedTotal: vector-search in shelf top 6 query vector $queryVector using embedding with-total
+    prefetch { stage query vector [0.0, 0.1, 0.9, 0.3] using embedding limit 4 } output [title] where genre eq "kitchen"
+
+copyShelf: clone shelf to "shelfCopy"
+
+declareCopy: create collection shelfCopy {
+    primary id
+    field id type int
+    field title type varchar
+    field genre type varchar
+    field price type float
+    vector-field embedding type float_vector dim 4 metric cosine
+} if-not-exists
+
+copyCount: count in shelfCopy
+
+copyRows: get from shelfCopy ids [1, 3, 6] output [title, genre, price]
+
+copyNearest: vector-search in shelfCopy top 2 query vector $queryVector using embedding output [title]
+
+renameGenre: alter shelf { rename-field genre to category }
+
+categoryCount: count in shelf where genre eq "databases"
+
+categoryRows: get from shelf ids [2, 3] output [title, genre]
+
+renameShelf: alter shelf rename to archive
+
+archiveCount: count in shelf
+
+archiveRows: get from shelf ids [4, 6] output [title, genre, price]
+
+archiveNearest: vector-search in shelf top 3 query vector $queryVector using embedding output [title, genre]
+
+sourceAfterClone: count in shelfCopy where genre eq "kitchen"
+
+dropArchive: drop shelf
+
+dropCopyAfter: drop shelfCopy

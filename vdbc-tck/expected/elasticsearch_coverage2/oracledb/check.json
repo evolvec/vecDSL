@@ -1,0 +1,10 @@
+{
+  "sample": "elasticsearch_coverage2",
+  "target": "oracledb",
+  "targetsClause": "targets [ oracledb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle explains query plans (EXPLAIN PLAN), not scores", "line": 61, "column": 62}
+  ]
+}

@@ -1,0 +1,431 @@
+{
+  "format": "vdbc-tck results 1",
+  "sample": "vespa_coverage",
+  "target": "vespa",
+  "recorded": {
+    "host": "python",
+    "toolchain": "0.1.0",
+    "irHash": "0ab8b70998775e6b5ae275ccc7368cc507246cfc5aa9805da75856d59631af2e",
+    "sdk": {"package": "python-stdlib", "version": "3.12.10"},
+    "server": "Vespa 8.781.11",
+    "date": "2026-12-12",
+    "reviewed": false,
+    "engine": "server"
+  },
+  "connection": "vecdsl:vespa:http://127.0.0.1:8090",
+  "steps": [
+    {"op": "connect", "url": "{connection}"},
+    {"op": "prepare", "targets": "vespa"},
+    {"op": "execute"}
+  ],
+  "statements": [
+    {"index": 0, "label": "connectLocal", "construct": "Method Create", "kind": "SKIPPED", "reason": "connection statements are not executed under VDBC", "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"index": 1, "label": "dropShelf", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 2, "label": "createShelf", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"]]},
+    {
+      "index": 3,
+      "label": "seed",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 6,
+      "counts": {"insert_count": 6},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"]]
+    },
+    {
+      "index": 4,
+      "label": "vectorPlain",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 5,
+          "score": "0.947925",
+          "fields": {"title": "Database internals for the curious"}
+        },
+        {
+          "key": 4,
+          "score": "0.754831",
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 6,
+          "score": "0.161982",
+          "fields": {"title": "Coffee grinders and the database of beans"}
+        },
+        {
+          "key": 3,
+          "score": "0.046026",
+          "fields": {"title": "Espresso at home"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 5,
+      "label": "vectorAggregates",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.aggregations", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 6,
+      "label": "vectorDiverse",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 5,
+          "score": "0.947925",
+          "fields": {"title": "Database internals for the curious"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.mmr", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 7,
+      "label": "vectorBoosted",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 3,
+          "score": "2.536026",
+          "fields": {"title": "Espresso at home", "price": 249}
+        },
+        {
+          "key": 1,
+          "score": "1.990000",
+          "fields": {"title": "Vector database design", "price": 99}
+        },
+        {
+          "key": 2,
+          "score": "1.497841",
+          "fields": {"title": "Approximate nearest neighbour search", "price": 52}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.boost", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 8,
+      "label": "keywordPlain",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.498990",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 4,
+          "score": "0.498990",
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 5,
+          "score": "0.408417",
+          "fields": {"title": "Database internals for the curious"}
+        },
+        {
+          "key": 6,
+          "score": "0.345673",
+          "fields": {"title": "Coffee grinders and the database of beans"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 9,
+      "label": "keywordAggregates",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.498990",
+          "fields": {"title": "Vector database design"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.aggregations", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 10,
+      "label": "keywordDiverse",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.498990",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 4,
+          "score": "0.498990",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.mmr", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 11,
+      "label": "keywordBoosted",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 6,
+          "score": "0.691346",
+          "fields": {"title": "Coffee grinders and the database of beans", "genre": "kitchen"}
+        },
+        {
+          "key": 1,
+          "score": "0.498990",
+          "fields": {"title": "Vector database design", "genre": "databases"}
+        },
+        {
+          "key": 4,
+          "score": "0.498990",
+          "fields": {"title": "Graph databases explained", "genre": "databases"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.boost", "concealed"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 12,
+      "label": "hybridPlain",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.032787",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 4,
+          "score": "0.031754",
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 5,
+          "score": "0.031746",
+          "fields": {"title": "Database internals for the curious"}
+        },
+        {
+          "key": 6,
+          "score": "0.031010",
+          "fields": {"title": "Coffee grinders and the database of beans"}
+        },
+        {
+          "key": 2,
+          "score": "0.016129",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 3,
+          "score": "0.015152",
+          "fields": {"title": "Espresso at home"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 13,
+      "label": "hybridAggregates",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.032787",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 4,
+          "score": "0.031754",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.aggregations", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 14,
+      "label": "hybridDiverse",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.032787",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 3,
+          "score": "0.015152",
+          "fields": {"title": "Espresso at home"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.mmr", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 15,
+      "label": "hybridBoosted",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": "0.038754",
+          "fields": {"title": "Graph databases explained", "stock": 7}
+        },
+        {
+          "key": 1,
+          "score": "0.037787",
+          "fields": {"title": "Vector database design", "stock": 5}
+        },
+        {
+          "key": 6,
+          "score": "0.035010",
+          "fields": {"title": "Coffee grinders and the database of beans", "stock": 4}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.boost", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 16,
+      "label": "suggestPlain",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.817521",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 5,
+          "score": "0.799486",
+          "fields": {"title": "Database internals for the curious"}
+        },
+        {
+          "key": 4,
+          "score": "0.507967",
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 6,
+          "score": "-0.308272",
+          "fields": {"title": "Coffee grinders and the database of beans"}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 17,
+      "label": "suggestAggregates",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.817521",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 5,
+          "score": "0.799486",
+          "fields": {"title": "Database internals for the curious"}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.aggregations", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 18,
+      "label": "suggestDiverse",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.817521",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 5,
+          "score": "0.799486",
+          "fields": {"title": "Database internals for the curious"}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.mmr", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 19,
+      "label": "suggestBoosted",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 5,
+          "score": "0.765590",
+          "fields": {"title": "Database internals for the curious", "price": 45}
+        },
+        {
+          "key": 2,
+          "score": "0.636983",
+          "fields": {"title": "Approximate nearest neighbour search", "price": 52}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.boost", "concealed"], ["RecommendSearch.output", "native"]]
+    },
+    {"index": 20, "label": "dropShelfAfter", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

@@ -1,0 +1,1 @@
+{"sample": "vespa_coverage", "target": "redis", "targetsClause": "targets [ redis ]", "status": 0, "errors": [], "warnings": []}

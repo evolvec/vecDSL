@@ -1,0 +1,13 @@
+{
+  "sample": "elasticsearch_coverage",
+  "target": "chroma",
+  "targetsClause": "targets [ chroma ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma metadata has no nested elements", "line": 25, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma metadata has no nested elements", "line": 27, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma metadata has no nested elements", "line": 29, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma metadata has no nested elements", "line": 31, "column": 74}
+  ]
+}

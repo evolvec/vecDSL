@@ -1,0 +1,13 @@
+{
+  "sample": "pgvector_coverage",
+  "target": "redis",
+  "targetsClause": "targets [ redis ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: a multi-value vector attribute scores a document by its nearest vector and does not report which element matched", "line": 25, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: a multi-value vector attribute scores a document by its nearest vector and does not report which element matched", "line": 27, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: a multi-value vector attribute scores a document by its nearest vector and does not report which element matched", "line": 29, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: a multi-value vector attribute scores a document by its nearest vector and does not report which element matched", "line": 31, "column": 74}
+  ]
+}

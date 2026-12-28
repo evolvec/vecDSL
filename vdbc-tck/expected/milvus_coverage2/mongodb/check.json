@@ -1,0 +1,17 @@
+{
+  "sample": "milvus_coverage2",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: Atlas Search scores string fields with BM25 directly and has no sparse vector field for BM25 weights. text_embedding, sparse_encoding: automated embedding (not configured in the Atlas Local image) ...", "line": 27, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger reads documents and indexes into its cache when they are accessed, and MongoDB has no command that loads or evicts a collection", "line": 34, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MAPPING.md note 21: an element condition must hold on one element, and the $vectorSearch pre-filter has no $elemMatch; element scores need a vector inside the elements, which a search cannot name", "line": 45, "column": 96},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MAPPING.md note 21: an element condition must hold on one element, and the $vectorSearch pre-filter has no $elemMatch; element scores need a vector inside the elements, which a search cannot name", "line": 47, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MAPPING.md note 21: an element condition must hold on one element, and the $vectorSearch pre-filter has no $elemMatch; element scores need a vector inside the elements, which a search cannot name", "line": 49, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MAPPING.md note 21: an element condition must hold on one element, and the $vectorSearch pre-filter has no $elemMatch; element scores need a vector inside the elements, which a search cannot name", "line": 51, "column": 91},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 61, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 63, "column": 15}
+  ]
+}

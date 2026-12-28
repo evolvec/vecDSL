@@ -1,0 +1,10 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "duckdb",
+  "targetsClause": "targets [ duckdb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 21, "column": 17}
+  ]
+}

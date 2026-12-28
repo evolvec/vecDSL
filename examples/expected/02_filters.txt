@@ -1,0 +1,7 @@
+up to 100:
+  Trail shoes, 89
+  City sneakers, 59
+up to 150:
+  Trail shoes, 89
+  Road shoes, 129
+  City sneakers, 59

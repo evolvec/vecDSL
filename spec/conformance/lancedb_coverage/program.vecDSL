@@ -1,0 +1,109 @@
+script lancedbPendingRows
+targets [ lancedb ]
+version "1.0"
+description "The LanceDB coverage sample: cursor, with-total, aggregate, mmr and boost of the four searches through the shared result-shape module, the scroll cursor and prefetch stages; runs on a fresh data folder and leaves it empty"
+param queryVector : vector = [0.9, 0.1, 0.0, 0.1]
+param queryText : text = "database"
+
+connectLocal: create connection local path "lancedb-data"
+
+dropShelf: drop shelf if-exists
+
+createShelf: create collection shelf {
+    primary id
+    field id type int
+    field title type varchar max-length 256 full-text
+    field genre type varchar max-length 64
+    field price type float
+    field stock type int
+    vector-field embedding type float_vector dim 4 metric cosine
+}
+
+seed: insert into shelf values [
+    { id: 1, title: "Vector database design", genre: "databases", price: 99.0, stock: 5, embedding: [0.9, 0.1, 0.0, 0.1] },
+    { id: 2, title: "Approximate nearest neighbour search", genre: "databases", price: 52.0, stock: 3, embedding: [0.8, 0.2, 0.1, 0.0] },
+    { id: 3, title: "Espresso at home", genre: "kitchen", price: 249.0, stock: 2, embedding: [0.0, 0.1, 0.9, 0.3] },
+    { id: 4, title: "Graph databases explained", genre: "databases", price: 30.0, stock: 7, embedding: [0.5, 0.5, 0.2, 0.1] },
+    { id: 5, title: "Database internals for the curious", genre: "databases", price: 45.0, stock: 1, embedding: [0.7, 0.3, 0.0, 0.2] },
+    { id: 6, title: "Coffee grinders and the database of beans", genre: "kitchen", price: 19.0, stock: 4, embedding: [0.1, 0.0, 0.8, 0.5] }
+]
+
+vectorPlain: vector-search in shelf top 6 query vector $queryVector using embedding output [title]
+
+vectorTotal: vector-search in shelf top 2 query vector $queryVector using embedding with-total output [title] where genre eq "databases"
+
+vectorAggregates: vector-search in shelf top 2 query vector $queryVector using embedding
+    aggregate { agg terms on genre as genres agg avg on price as meanPrice } output [title]
+
+vectorDiverse: vector-search in shelf top 3 query vector $queryVector using embedding mmr lambda 0.7 candidates 6 output [title]
+
+vectorBoosted: vector-search in shelf top 3 query vector $queryVector using embedding
+    boost { boost-fn kind field_value field price weight 0.01 combine sum apply sum } output [title, price]
+
+vectorAfter: vector-search in shelf top 2 query vector $queryVector using embedding cursor "1" output [title]
+
+keywordPlain: search in shelf top 6 query text $queryText fields [title] output [title]
+
+keywordTotal: search in shelf top 1 query text $queryText fields [title] with-total output [title]
+
+keywordAggregates: search in shelf top 1 query text $queryText fields [title] aggregate { agg max on price as topPrice } output [title]
+
+keywordDiverse: search in shelf top 2 query text $queryText fields [title] mmr lambda 0.5 candidates 3 using embedding output [title]
+
+keywordBoosted: search in shelf top 3 query text $queryText fields [title]
+    boost { boost-fn kind condition weight 2.0 when genre eq "kitchen" } output [title, genre]
+
+keywordAfter: search in shelf top 2 query text $queryText fields [title] cursor "1" output [title]
+
+hybridPlain: hybrid-search in shelf top 6 fusion rrf {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridTotal: hybrid-search in shelf top 2 fusion rrf with-total {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridAggregates: hybrid-search in shelf top 2 fusion rrf aggregate { agg count on genre as counted agg min on price as lowest } {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridDiverse: hybrid-search in shelf top 2 fusion rrf mmr lambda 0.6 candidates 6 {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridBoosted: hybrid-search in shelf top 3 fusion rrf boost { boost-fn kind field_value field stock weight 0.001 combine sum apply sum } {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title, stock]
+
+hybridAfter: hybrid-search in shelf top 2 fusion rrf cursor "1" {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+suggestPlain: recommend in shelf top 4 positive [1] negative [3] using embedding output [title]
+
+suggestTotal: recommend in shelf top 2 positive [1] negative [3] using embedding with-total output [title]
+
+suggestAggregates: recommend in shelf top 2 positive [1] negative [3] using embedding aggregate { agg sum on stock as units } output [title]
+
+suggestDiverse: recommend in shelf top 2 positive [1] negative [3] using embedding mmr lambda 0.5 candidates 4 output [title]
+
+suggestBoosted: recommend in shelf top 2 positive [1] negative [3] using embedding
+    boost { boost-fn kind decay field price decay gauss origin 40 scale 20 } output [title, price]
+
+suggestAfter: recommend in shelf top 2 positive [1] negative [3] using embedding cursor "2" output [title]
+
+nextPage: scroll in shelf limit 2 cursor "3" output [title]
+
+vectorStaged: vector-search in shelf top 2 query vector $queryVector using embedding
+    prefetch { stage query vector [0.0, 0.1, 0.9, 0.3] using embedding limit 3 } output [title]
+
+vectorNested: vector-search in shelf top 2 query vector $queryVector using embedding
+    prefetch { stage limit 3 prefetch { stage query vector [0.5, 0.5, 0.2, 0.1] using embedding limit 5 where genre eq "databases" } } output [title]
+
+dropShelfAfter: drop shelf

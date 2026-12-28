@@ -1,0 +1,1 @@
+{"name": "chroma_full", "kind": "sample", "program": "spec/conformance/chroma_full/program.vecDSL", "ir": "spec/conformance/chroma_full/ir.json", "diagnostics": "spec/conformance/chroma_full/diagnostics.json", "targets": ["chroma"], "irHash": "ca2e497d80c5e1ac5354dcbec3ef8cac617312cf718f01152f05ecc9abb6c1d2"}

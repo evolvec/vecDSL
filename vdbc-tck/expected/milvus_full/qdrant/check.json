@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_full",
+  "target": "qdrant",
+  "targetsClause": "targets [ qdrant ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant keeps all collections of a server in one namespace (it has no database API).", "line": 51, "column": 21},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant serves every collection and has no release (memory placement is set per component: cold, cached or pinned)", "line": 166, "column": 15}
+  ]
+}

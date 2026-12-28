@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Java core of VDBC 0.1 (vdbc/SPEC.md, section 6.1). The build itself uses
+     javac alone (check.sh); this file is for consumers of the core. Not published. The API declarations come from
+     vdbc/api/java (every file but spi/Spi.java, which the core implements with the sketch's signatures); the toolchain
+     is the vecdsl-cli jar, which is not on Maven Central: it is a provided dependency installed locally
+     (mvn install:install-file), see README.md. No OpenTelemetry dependency (SPEC 13, item 4; T-INS-3). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.evolvec.vecdsl</groupId>
+  <artifactId>vecdsl-driver</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+
+  <name>VDBC core for Java</name>
+  <description>VDBC 0.1 core for Java: prepare, inspect and execute vecDSL programs for 14 vector databases, with the
+    vecDSL toolchain in-process (VDBC Core; VDBC Execute with a vendor driver io.github.evolvec.vecdsl:vecdsl-driver-&lt;vendor&gt;).</description>
+  <url>https://github.com/EvolVEC</url>
+
+  <licenses>
+    <license>
+      <name>Apache-2.0</name>
+      <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <name>Elena Akik</name>
+    </developer>
+  </developers>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <vecdsl.cli.version>0.1.0</vecdsl.cli.version>
+  </properties>
+
+  <dependencies>
+    <!-- the in-process toolchain (SPEC 3.2, item 1): vecdsl-cli's shaded jar, installed locally -->
+    <dependency>
+      <groupId>io.github.evolvec.vecdsl</groupId>
+      <artifactId>vecdsl-cli</artifactId>
+      <version>${vecdsl.cli.version}</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <sourceDirectory>src/main/java</sourceDirectory>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>${project.basedir}</directory>
+        <targetPath>META-INF</targetPath>
+        <includes>
+          <include>LICENSE</include>
+          <include>NOTICE</include>
+        </includes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <!-- the API declarations of vdbc/api/java but spi/Spi.java, copied as sources (the file set of check.sh): the
+             compiler's excludes are relative to each source root and cannot drop one file of one root -->
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>api-sources-copy</id>
+            <phase>initialize</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/generated-sources/vdbc-api</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/../../vdbc/api/java</directory>
+                  <includes>
+                    <include>**/*.java</include>
+                  </includes>
+                  <excludes>
+                    <exclude>org/ftn/vecdsl/vdbc/spi/Spi.java</exclude>
+                  </excludes>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <id>api-sources</id>
+            <phase>generate-sources</phase>
+            <goals>
+              <goal>add-source</goal>
+            </goals>
+            <configuration>
+              <sources>
+                <source>${project.build.directory}/generated-sources/vdbc-api</source>
+              </sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>21</release>
+          <compilerArgs>
+            <arg>-Xlint:all</arg>
+            <arg>-Werror</arg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

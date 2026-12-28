@@ -1,0 +1,190 @@
+{
+  "vecdsl-lint": "0.2.0",
+  "embedding": 2,
+  "target": null,
+  "files": [
+    {
+      "path": "fixtures/tag/Catalog.java",
+      "host": "java",
+      "fragments": [
+        {
+          "form": "call",
+          "start": [
+            14,
+            58
+          ],
+          "end": [
+            24,
+            11
+          ],
+          "checked": true,
+          "suppressed": false
+        },
+        {
+          "form": "call",
+          "start": [
+            26,
+            50
+          ],
+          "end": [
+            26,
+            84
+          ],
+          "checked": true,
+          "suppressed": false
+        },
+        {
+          "form": "call",
+          "start": [
+            28,
+            50
+          ],
+          "end": [
+            32,
+            11
+          ],
+          "checked": true,
+          "suppressed": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "error",
+          "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+          "message": "no viable alternative at input 'colections'",
+          "line": 26,
+          "column": 72,
+          "source": "toolchain",
+          "fragment": 1
+        }
+      ]
+    },
+    {
+      "path": "fixtures/tag/catalog.ts",
+      "host": "typescript",
+      "fragments": [
+        {
+          "form": "tag",
+          "start": [
+            8,
+            25
+          ],
+          "end": [
+            19,
+            1
+          ],
+          "checked": true,
+          "suppressed": false
+        },
+        {
+          "form": "tag",
+          "start": [
+            25,
+            16
+          ],
+          "end": [
+            29,
+            1
+          ],
+          "checked": true,
+          "suppressed": false
+        },
+        {
+          "form": "tag",
+          "start": [
+            34,
+            16
+          ],
+          "end": [
+            42,
+            1
+          ],
+          "checked": true,
+          "suppressed": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "error",
+          "code": "VL001",
+          "message": "the vecdsl tag refuses this interpolation, in a name, keyword or other non-value position: it binds every ${...} as a parameter and only a value (Literal) position takes one",
+          "line": 27,
+          "column": 13,
+          "source": "vecdsl-lint",
+          "fragment": 1
+        },
+        {
+          "severity": "error",
+          "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+          "message": "no viable alternative at input 'eq'",
+          "line": 27,
+          "column": 33,
+          "source": "toolchain",
+          "fragment": 1
+        },
+        {
+          "severity": "error",
+          "code": "VL001",
+          "message": "the vecdsl tag refuses this interpolation, inside a string literal; interpolate the whole value instead: it binds every ${...} as a parameter and only a value (Literal) position takes one",
+          "line": 27,
+          "column": 49,
+          "source": "vecdsl-lint",
+          "fragment": 1
+        },
+        {
+          "severity": "error",
+          "code": "VL001",
+          "message": "the vecdsl tag refuses this interpolation, in a name, keyword or other non-value position: it binds every ${...} as a parameter and only a value (Literal) position takes one",
+          "line": 28,
+          "column": 21,
+          "source": "vecdsl-lint",
+          "fragment": 1
+        },
+        {
+          "severity": "error",
+          "code": "VL001",
+          "message": "the vecdsl tag refuses this interpolation, in a name, keyword or other non-value position: it binds every ${...} as a parameter and only a value (Literal) position takes one",
+          "line": 28,
+          "column": 39,
+          "source": "vecdsl-lint",
+          "fragment": 1
+        },
+        {
+          "severity": "error",
+          "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+          "message": "no viable alternative at input 'output'",
+          "line": 28,
+          "column": 74,
+          "source": "toolchain",
+          "fragment": 1
+        },
+        {
+          "severity": "error",
+          "code": "org.eclipse.xtext.diagnostics.Diagnostic.Syntax",
+          "message": "no viable alternative at input ']'",
+          "line": 28,
+          "column": 92,
+          "source": "toolchain",
+          "fragment": 1
+        },
+        {
+          "severity": "error",
+          "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "message": "Couldn't resolve reference to VectorField 'embeding'.",
+          "line": 41,
+          "column": 65,
+          "source": "toolchain",
+          "fragment": 2
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "files": 2,
+    "fragments": 6,
+    "errors": 9,
+    "warnings": 0,
+    "information": 0,
+    "suppressed": 0
+  }
+}

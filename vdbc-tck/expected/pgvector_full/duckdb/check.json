@@ -1,0 +1,21 @@
+{
+  "sample": "pgvector_full",
+  "target": "duckdb",
+  "targetsClause": "targets [ duckdb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 126, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 127, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 133, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 135, "column": 93},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 140, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 143, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 145, "column": 38},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the vss extension indexes FLOAT[n] arrays only (\"Only vectors consisting of FLOATs (32-bit, single precision) are supported\"), and DuckDB has no half-precision, binary or sparse vector type with dista ...", "line": 162, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 183, "column": 22},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 185, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts extension returns scores only and has no highlighting function", "line": 280, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts extension returns scores only and has no highlighting function", "line": 294, "column": 100}
+  ]
+}

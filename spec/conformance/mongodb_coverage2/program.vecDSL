@@ -1,0 +1,63 @@
+script mongodbCoverage2
+targets [ mongodb ]
+version "1.0"
+description "The MongoDB coverage sample (prefetch stages, highlight and explain on a hybrid search), on a fresh server, which the program leaves as found"
+param queryVector : vector = [0.9, 0.1, 0.0, 0.1]
+param queryText : text = "database"
+
+connectLocal: create connection local uri "mongodb://127.0.0.1:27017/?directConnection=true" password env("VECDSL_MONGODB_PASSWORD") timeout 30000
+
+dropShelf: drop shelf if-exists
+
+createShelf: create collection shelf {
+    primary id
+    field id type int
+    field title type varchar max-length 256 full-text
+    field genre type varchar max-length 64
+    field price type float
+    vector-field embedding type float_vector dim 4 metric cosine
+}
+
+seed: insert into shelf values [
+    { id: 1, title: "Vector database design", genre: "databases", price: 99.0, embedding: [0.9, 0.1, 0.0, 0.1] },
+    { id: 2, title: "Approximate nearest neighbour search", genre: "databases", price: 52.0, embedding: [0.8, 0.2, 0.1, 0.0] },
+    { id: 3, title: "Espresso at home", genre: "kitchen", price: 249.0, embedding: [0.0, 0.1, 0.9, 0.3] },
+    { id: 4, title: "Graph databases explained", genre: "databases", price: 30.0, embedding: [0.5, 0.5, 0.2, 0.1] },
+    { id: 5, title: "Database internals for the curious", genre: "databases", price: 45.0, embedding: [0.7, 0.3, 0.0, 0.2] },
+    { id: 6, title: "Coffee grinders and the database of beans", genre: "kitchen", price: 19.0, embedding: [0.1, 0.0, 0.8, 0.5] }
+] wait
+
+vectorStaged: vector-search in shelf top 2 query vector $queryVector using embedding
+    prefetch { stage query vector [0.0, 0.1, 0.9, 0.3] using embedding limit 3 } output [title]
+
+vectorNested: vector-search in shelf top 2 query vector $queryVector using embedding
+    prefetch { stage limit 3 prefetch { stage query vector [0.5, 0.5, 0.2, 0.1] using embedding limit 5 where genre eq "databases" } } output [title]
+
+vectorTwoStages: vector-search in shelf top 3 query vector $queryVector using embedding
+    prefetch {
+        stage query vector [0.0, 0.1, 0.9, 0.3] limit 2
+        stage query vector [0.5, 0.5, 0.2, 0.1] limit 2
+    } output [title]
+
+vectorNoStageRow: vector-search in shelf top 3 query vector $queryVector using embedding
+    prefetch { stage limit 3 where genre eq "garden" } output [title]
+
+vectorStagedDiverse: vector-search in shelf top 2 query vector $queryVector using embedding mmr lambda 0.5 candidates 4
+    prefetch { stage query vector [0.5, 0.5, 0.2, 0.1] limit 4 } output [title]
+
+hybridMarked: hybrid-search in shelf top 3 fusion rrf highlight [title] {
+    vector { query vector $queryVector using embedding limit 6 }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridExplained: hybrid-search in shelf top 3 fusion rrf explain {
+    keyword { query text $queryText fields [title] }
+    vector { query vector $queryVector using embedding limit 6 }
+} output [title]
+
+hybridMarkedTotal: hybrid-search in shelf top 2 fusion weighted explain with-total highlight [title] {
+    vector { query vector $queryVector using embedding weight 0.5 limit 6 }
+    keyword { query text $queryText fields [title] weight 0.5 }
+} output [title]
+
+dropShelfAfter: drop shelf

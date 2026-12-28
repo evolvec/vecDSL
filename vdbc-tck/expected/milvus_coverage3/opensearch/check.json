@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch reads parquet, lance, iceberg or vortex files neither as indices nor through ingest pipelines", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch reads parquet, lance, iceberg or vortex files neither as indices nor through ingest pipelines", "line": 37, "column": 13}
+  ]
+}

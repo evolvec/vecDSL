@@ -1,0 +1,1 @@
+{"sample": "qdrant_coverage2", "target": "duckdb", "targetsClause": "targets [ duckdb ]", "status": 0, "errors": [], "warnings": []}

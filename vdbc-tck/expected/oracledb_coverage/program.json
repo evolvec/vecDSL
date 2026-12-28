@@ -1,0 +1,1 @@
+{"name": "oracledb_coverage", "kind": "sample", "program": "spec/conformance/oracledb_coverage/program.vecDSL", "ir": "spec/conformance/oracledb_coverage/ir.json", "diagnostics": "spec/conformance/oracledb_coverage/diagnostics.json", "targets": ["oracledb"], "irHash": "408de55bdd607e8437b3a9513a92b72ec7eed5389b0c7fb5b4da278a9b4d8106"}

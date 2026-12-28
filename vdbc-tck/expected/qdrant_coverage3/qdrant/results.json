@@ -1,0 +1,68 @@
+{
+  "format": "vdbc-tck results 1",
+  "sample": "qdrant_coverage3",
+  "target": "qdrant",
+  "recorded": {
+    "host": "python",
+    "toolchain": "0.1.0",
+    "irHash": "159a0f9df3ebb25db889c9c98fdc2eaa72dfc249d52f15b189e7e5047ea1b984",
+    "sdk": {"package": "qdrant-client", "version": "1.20.0"},
+    "server": "Qdrant 1.20.0",
+    "date": "2026-12-16",
+    "reviewed": false,
+    "engine": "server"
+  },
+  "connection": "vecdsl:qdrant:http://localhost:6333",
+  "steps": [
+    {"op": "connect", "url": "{connection}"},
+    {"op": "prepare", "targets": "qdrant"},
+    {"op": "execute"}
+  ],
+  "statements": [
+    {"index": 0, "label": "connectLocal", "construct": "Method Create", "kind": "SKIPPED", "reason": "connection statements are not executed under VDBC", "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"index": 1, "label": "dropNotes", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {
+      "index": 2,
+      "label": "createShelf",
+      "construct": "Method Create",
+      "kind": "DONE",
+      "applied": null,
+      "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Cluster", "concealed"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "concealed"], ["Concept FieldLimit", "concealed"], ["Concept VectorField", "native"], ["Concept ShardConfig", "native"]]
+    },
+    {
+      "index": 3,
+      "label": "seed",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 3,
+      "counts": {"insert_count": 3, "skipped": 0},
+      "provenance": [["Method Insert", "concealed"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.waitForPersistence", "native"]]
+    },
+    {"index": 4, "label": "countAll", "construct": "Method Count", "kind": "VALUE", "value": 3, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {"index": 5, "label": "byShard", "construct": "Method Snapshot", "kind": "DONE", "applied": null, "provenance": [["Method Snapshot", "native"], ["Snapshot.name", "not-applicable"], ["Snapshot.collection", "native"], ["Snapshot.snapshotName", "concealed"], ["Snapshot.scope", "native"]]},
+    {"index": 6, "label": "shardNames", "construct": "Method ListObjects", "kind": "VALUE", "value": ["notesByShard"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {"index": 7, "label": "dropShard", "construct": "Method DropSnapshot", "kind": "DONE", "applied": null, "provenance": [["Method DropSnapshot", "native"], ["DropSnapshot.name", "not-applicable"], ["DropSnapshot.snapshotName", "concealed"]]},
+    {"index": 8, "label": "namesAfter", "construct": "Method ListObjects", "kind": "VALUE", "value": [], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {
+      "index": 9,
+      "label": "readBack",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"body": "first note", "tags": ["a"]}
+        },
+        {
+          "key": 3,
+          "score": null,
+          "fields": {"body": "third, a longer note", "tags": ["a", "b", "c"]}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]
+    },
+    {"index": 10, "label": "dropAgain", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

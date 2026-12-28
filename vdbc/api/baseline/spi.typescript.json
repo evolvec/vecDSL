@@ -1,0 +1,561 @@
+{
+ "contract": "spi.typescript",
+ "elements": {
+  "CandidateHit": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface CandidateHit"
+  },
+  "CandidateHit.explanation": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly explanation?: JsonValue;"
+  },
+  "CandidateHit.fields": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly fields: Readonly<Record<string, JsonValue>>;"
+  },
+  "CandidateHit.highlight": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly highlight?: JsonValue;"
+  },
+  "CandidateHit.key": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly key: string | number;"
+  },
+  "CandidateHit.nativeScore": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly nativeScore?: number | null;"
+  },
+  "CandidateHit.score": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly score: number | null;"
+  },
+  "CandidateHit.vectors": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly vectors?: Readonly<Record<string, readonly number[]>>;"
+  },
+  "CollectionInfo": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface CollectionInfo"
+  },
+  "CollectionInfo.keyField": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly keyField: string;"
+  },
+  "CollectionInfo.keyType": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly keyType: string;"
+  },
+  "CollectionInfo.name": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly name: string;"
+  },
+  "CollectionInfo.vectorFields": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly vectorFields: Readonly<Record<string, Readonly<Record<string, JsonValue>>>>;"
+  },
+  "Descriptor": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface Descriptor"
+  },
+  "Descriptor.conformance": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly conformance: Conformance;"
+  },
+  "Descriptor.driverVersion": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly driverVersion: string;"
+  },
+  "Descriptor.nodeMin": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "readonly nodeMin?: string;"
+  },
+  "Descriptor.sdk": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly sdk: SdkInfo;"
+  },
+  "Descriptor.vdbcVersion": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly vdbcVersion: string;"
+  },
+  "Descriptor.vecdslRange": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly vecdslRange: string;"
+  },
+  "Descriptor.vendor": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly vendor: string;"
+  },
+  "ExecutionContext": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface ExecutionContext"
+  },
+  "ExecutionContext.env": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "string | undefined",
+   "role": "out",
+   "sig": "readonly env: (name: string) => string | undefined;"
+  },
+  "ExecutionContext.nativeScore": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly nativeScore: boolean;"
+  },
+  "ExecutionContext.signal": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly signal: AbortSignal;"
+  },
+  "ExecutionContext.timeoutMs": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly timeoutMs: number | null;"
+  },
+  "RawResult": {
+   "kind": "type",
+   "role": "in",
+   "sig": "export type RawResult = readonly CandidateHit[] | { readonly groups: readonly { group: JsonValue; hits: readonly CandidateHit[]; }[]; } | { readonly hits: readonly CandidateHit[]; readonly total?: number; readonly aggregations?: JsonValue; } | Readonly<Record<string, number>> | JsonValue | readonly RawResult[] | undefined;"
+  },
+  "RuntimeLibrary": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface RuntimeLibrary"
+  },
+  "RuntimeLibrary.file": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly file: string;"
+  },
+  "RuntimeLibrary.module": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly module: unknown;"
+  },
+  "RuntimeLibrary.source": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly source: string;"
+  },
+  "RuntimeRefusal": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class RuntimeRefusal extends Error"
+  },
+  "RuntimeSupport": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface RuntimeSupport"
+  },
+  "RuntimeSupport.libraries": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly libraries: readonly RuntimeLibrary[];"
+  },
+  "RuntimeSupport.require": {
+   "kind": "member",
+   "optional": true,
+   "params": [
+    {
+     "name": "specifier",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "unknown",
+   "role": "in",
+   "sig": "readonly require?: (specifier: string) => unknown;"
+  },
+  "Session": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface Session"
+  },
+  "Session.client": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly client: unknown;"
+  },
+  "Session.owned": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly owned: boolean;"
+  },
+  "Session.runtimeClient": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly runtimeClient: unknown;"
+  },
+  "Session.settings": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly settings: readonly string[];"
+  },
+  "StatementPlan": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "interface StatementPlan"
+  },
+  "StatementPlan.collections": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly collections: Readonly<Record<string, CollectionInfo>>;"
+  },
+  "StatementPlan.compiled": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "runtimeClient",
+     "optional": false,
+     "type": "unknown"
+    },
+    {
+     "name": "bindings",
+     "optional": false,
+     "type": "Readonly<Record<string, ParameterValue>>"
+    }
+   ],
+   "returns": "Promise<unknown>",
+   "role": "out",
+   "sig": "readonly compiled: (runtimeClient: unknown, bindings: Readonly<Record<string, ParameterValue>>) => Promise<unknown>;"
+  },
+  "StatementPlan.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly construct: string;"
+  },
+  "StatementPlan.index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly index: number;"
+  },
+  "StatementPlan.ir": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly ir: JsonValue;"
+  },
+  "StatementPlan.kind": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly kind: ResultKind;"
+  },
+  "StatementPlan.label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly label: string | null;"
+  },
+  "StatementPlan.parameters": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly parameters: readonly string[];"
+  },
+  "StatementPlan.provenance": {
+   "kind": "member",
+   "role": "out",
+   "sig": "readonly provenance: readonly ProvenanceEntry[];"
+  },
+  "VendorDriver": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface VendorDriver"
+  },
+  "VendorDriver.accepts": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "boolean",
+   "role": "in",
+   "sig": "accepts(url: string): boolean;"
+  },
+  "VendorDriver.close": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "session",
+     "optional": false,
+     "type": "Session"
+    }
+   ],
+   "returns": "Promise<void>",
+   "role": "in",
+   "sig": "close(session: Session): Promise<void>;"
+  },
+  "VendorDriver.descriptor": {
+   "kind": "member",
+   "params": [],
+   "returns": "Descriptor",
+   "role": "in",
+   "sig": "descriptor(): Descriptor;"
+  },
+  "VendorDriver.execute": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "session",
+     "optional": false,
+     "type": "Session"
+    },
+    {
+     "name": "plan",
+     "optional": false,
+     "type": "StatementPlan"
+    },
+    {
+     "name": "bindings",
+     "optional": false,
+     "type": "Readonly<Record<string, ParameterValue>>"
+    },
+    {
+     "name": "context",
+     "optional": false,
+     "type": "ExecutionContext"
+    }
+   ],
+   "returns": "Promise<RawResult>",
+   "role": "in",
+   "sig": "execute(session: Session, plan: StatementPlan, bindings: Readonly<Record<string, ParameterValue>>, context: ExecutionContext): Promise<RawResult>;"
+  },
+  "VendorDriver.features": {
+   "kind": "member",
+   "params": [],
+   "returns": "DriverFeatures",
+   "role": "in",
+   "sig": "features(): DriverFeatures;"
+  },
+  "VendorDriver.isValid": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "session",
+     "optional": false,
+     "type": "Session"
+    },
+    {
+     "name": "timeoutMs",
+     "optional": true,
+     "type": "number | null"
+    }
+   ],
+   "returns": "Promise<boolean>",
+   "role": "in",
+   "sig": "isValid(session: Session, timeoutMs?: number | null): Promise<boolean>;"
+  },
+  "VendorDriver.open": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "options",
+     "optional": false,
+     "type": "Readonly<Record<string, unknown>>"
+    },
+    {
+     "name": "env",
+     "optional": false,
+     "type": "(name: string) => string | undefined"
+    }
+   ],
+   "returns": "Promise<Session>",
+   "role": "in",
+   "sig": "open(url: string, options: Readonly<Record<string, unknown>>, env: (name: string) => string | undefined): Promise<Session>;"
+  },
+  "VendorDriver.runtime": {
+   "kind": "member",
+   "optional": true,
+   "params": [],
+   "returns": "RuntimeSupport",
+   "role": "in",
+   "sig": "runtime?(): RuntimeSupport;"
+  },
+  "VendorDriver.serverVersion": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "session",
+     "optional": false,
+     "type": "Session"
+    }
+   ],
+   "returns": "Promise<string | null>",
+   "role": "in",
+   "sig": "serverVersion(session: Session): Promise<string | null>;"
+  },
+  "VendorDriver.translate": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "error",
+     "optional": false,
+     "type": "unknown"
+    }
+   ],
+   "returns": "VendorFailure",
+   "role": "in",
+   "sig": "translate(error: unknown): VendorFailure;"
+  },
+  "VendorDriver.wrap": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "client",
+     "optional": false,
+     "type": "unknown"
+    },
+    {
+     "name": "options",
+     "optional": false,
+     "type": "Readonly<Record<string, unknown>>"
+    }
+   ],
+   "returns": "Promise<Session>",
+   "role": "in",
+   "sig": "wrap(client: unknown, options: Readonly<Record<string, unknown>>): Promise<Session>;"
+  },
+  "VendorFailure": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "interface VendorFailure"
+  },
+  "VendorFailure.code": {
+   "kind": "member",
+   "literals": [
+    "\"VE000\"",
+    "\"VE001\"",
+    "\"VE002\"",
+    "\"VE003\"",
+    "\"VN000\"",
+    "\"VN001\"",
+    "\"VT000\"",
+    "\"VT001\""
+   ],
+   "role": "in",
+   "sig": "readonly code: \"VE000\" | \"VE001\" | \"VE002\" | \"VE003\" | \"VN000\" | \"VN001\" | \"VT000\" | \"VT001\";"
+  },
+  "VendorFailure.transient": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly transient: boolean;"
+  },
+  "VendorFailure.vendorCode": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly vendorCode: string | null;"
+  },
+  "VendorFailure.vendorMessage": {
+   "kind": "member",
+   "role": "in",
+   "sig": "readonly vendorMessage: string;"
+  },
+  "driverError": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "code",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "message",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "cause",
+     "optional": true,
+     "type": "unknown"
+    }
+   ],
+   "returns": "VdbcError",
+   "role": "out",
+   "sig": "export declare function driverError(code: string, message: string, cause?: unknown): VdbcError;"
+  },
+  "driverFeatures": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "features",
+     "optional": false,
+     "type": "{ readonly cancel: boolean; readonly timeout: \"vendor\" | \"core\"; readonly windowedTotals: boolean; readonly sessionSettings?: readonly string[]; readonly nativeScore?: boolean; }"
+    }
+   ],
+   "returns": "DriverFeatures",
+   "role": "out",
+   "sig": "export declare function driverFeatures(features: { readonly cancel: boolean; readonly timeout: \"vendor\" | \"core\"; readonly windowedTotals: boolean; readonly sessionSettings?: readonly string[]; readonly nativeScore?: boolean; }): DriverFeatures;"
+  },
+  "kindOf": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "node",
+     "optional": false,
+     "type": "Readonly<Record<string, JsonValue>>"
+    }
+   ],
+   "returns": "ResultKind",
+   "role": "out",
+   "sig": "export declare function kindOf(node: Readonly<Record<string, JsonValue>>): ResultKind;"
+  },
+  "sdkInfo": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "packageName",
+     "optional": false,
+     "type": "string"
+    },
+    {
+     "name": "supported",
+     "optional": false,
+     "type": "string"
+    }
+   ],
+   "returns": "SdkInfo",
+   "role": "out",
+   "sig": "export declare function sdkInfo(packageName: string, supported: string): SdkInfo;"
+  }
+ },
+ "format": 1,
+ "marker": "0.1",
+ "title": "Driver SPI, TypeScript (vdbc.d.ts, section Driver SPI)"
+}

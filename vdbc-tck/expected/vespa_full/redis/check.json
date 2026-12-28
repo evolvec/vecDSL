@@ -1,0 +1,10 @@
+{
+  "sample": "vespa_full",
+  "target": "redis",
+  "targetsClause": "targets [ redis ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on redis: Redis keys carry no version number, and the generator adds no version field (WATCH protects a write only within one client's read-modify-write)", "line": 91, "column": 66}
+  ]
+}

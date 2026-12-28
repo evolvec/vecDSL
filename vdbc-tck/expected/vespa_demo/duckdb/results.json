@@ -1,0 +1,191 @@
+{
+  "format": "vdbc-tck results 1",
+  "sample": "vespa_demo",
+  "target": "duckdb",
+  "recorded": {
+    "host": "python",
+    "toolchain": "0.1.0",
+    "irHash": "79fd780267c3bb4d1b6165d7d58424cd7ed62228fcb108a7ca224e137b1de30a",
+    "sdk": {"package": "duckdb", "version": "2.0.1"},
+    "server": null,
+    "date": "2026-12-24",
+    "reviewed": false
+  },
+  "connection": "vecdsl:duckdb::memory:",
+  "steps": [
+    {"op": "connect", "url": "vecdsl:duckdb::memory:"},
+    {"op": "prepare", "targets": null},
+    {"op": "execute"}
+  ],
+  "statements": [
+    {"index": 0, "label": "connectLocal", "construct": "Method Create", "kind": "SKIPPED", "reason": "connection statements are not executed under VDBC", "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"index": 1, "label": "dropOld", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {
+      "index": 2,
+      "label": "createProducts",
+      "construct": "Method Create",
+      "kind": "DONE",
+      "applied": null,
+      "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept VectorCollection", "native"], ["Concept Analyzer", "concealed"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept VectorIndex", "native"], ["Concept PayloadIndex", "native"]]
+    },
+    {
+      "index": 3,
+      "label": "seed",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 4,
+      "counts": {"insert_count": 4},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.waitForPersistence", "concealed"]]
+    },
+    {
+      "index": 4,
+      "label": "similar",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Milvus in action: vector database design", "category": "books", "price": 39.5}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search", "category": "books", "price": 52}
+        },
+        {
+          "key": 4,
+          "score": "0.754831",
+          "fields": {"title": "Graph databases explained", "category": "books", "price": 28}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.scoreForm", "concealed"], ["VectorSearch.bounds", "concealed"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 5,
+      "label": "keywords",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.701005",
+          "fields": {"title": "Milvus in action: vector database design", "price": 39.5}
+        },
+        {
+          "key": 4,
+          "score": "0.319715",
+          "fields": {"title": "Graph databases explained", "price": 28}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 6,
+      "label": "hybrid",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.032787",
+          "fields": {"title": "Milvus in action: vector database design", "price": 39.5}
+        },
+        {
+          "key": 4,
+          "score": "0.032002",
+          "fields": {"title": "Graph databases explained", "price": 28}
+        },
+        {
+          "key": 2,
+          "score": "0.016129",
+          "fields": {"title": "Approximate nearest neighbour search", "price": 52}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.fusionConstant", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 7,
+      "label": "byId",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"title": "Milvus in action: vector database design", "price": 39.5}
+        },
+        {
+          "key": 2,
+          "score": null,
+          "fields": {"title": "Approximate nearest neighbour search", "price": 52}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]
+    },
+    {"index": 8, "label": "cheapBooks", "construct": "Method Count", "kind": "VALUE", "value": 2, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {
+      "index": 9,
+      "label": "reprice",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.ids", "native"], ["Update.waitForPersistence", "concealed"]]
+    },
+    {
+      "index": 10,
+      "label": "similarToFirst",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.817521",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        },
+        {
+          "key": 4,
+          "score": "0.507966",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 11,
+      "label": "browse",
+      "construct": "Method Scroll",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"title": "Milvus in action: vector database design", "tags": ["vector", "database"]}
+        },
+        {
+          "key": 4,
+          "score": null,
+          "fields": {"title": "Graph databases explained", "tags": ["graph", "database"]}
+        }
+      ],
+      "provenance": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.output", "native"], ["Scroll.filter", "native"]]
+    },
+    {
+      "index": 12,
+      "label": "removeOne",
+      "construct": "Method Delete",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"delete_count": 1},
+      "provenance": [["Method Delete", "native"], ["Delete.name", "not-applicable"], ["Delete.collection", "native"], ["Delete.ids", "native"], ["Delete.waitForPersistence", "concealed"]]
+    },
+    {"index": 13, "label": "remaining", "construct": "Method Count", "kind": "VALUE", "value": 3, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]}
+  ]
+}

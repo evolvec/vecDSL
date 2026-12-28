@@ -1,0 +1,20 @@
+{
+  "sample": "qdrant_full",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards are placed by object id and cannot be named; a multi-tenant request names one tenant", "line": 44, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards are placed by object id and cannot be named; a multi-tenant request names one tenant", "line": 45, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: ", "line": 66, "column": 27},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 80, "column": 71},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 82, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards cannot be named", "line": 97, "column": 101},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate compacts its storage in the background and has no API to start it", "line": 103, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards cannot be named", "line": 146, "column": 42},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards cannot be named", "line": 148, "column": 43},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate has no API that deletes a backup (DELETE /backups cancels a running one)", "line": 182, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: collection names are immutable", "line": 196, "column": 36}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "vdbc-api-check",
+  "private": true,
+  "description": "The TypeScript compiler for the signature dump of vdbc/api/typescript/vdbc.d.ts (vdbc/DECISIONS.md, D36); npm ci here.",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

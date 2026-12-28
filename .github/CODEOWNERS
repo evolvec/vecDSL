@@ -1,0 +1,33 @@
+# Code owners (vdbc/DECISIONS.md D37). One maintainer owns every path. The finer entries name
+# the areas whose changes pass the review gate of docs/internals/process.md 2 (the SPI, the specification, the protocols, the
+# generators, the three cores, CI and governance). GitHub requests a code owner's review on a pull request that
+# touches them; branch protection requires that review (require_code_owner_reviews) from the day a second maintainer
+# is listed here, not before, because an author cannot approve their own pull request (D37).
+# The last matching line wins.
+
+*                                                   @akikelena
+
+# The specification, the SPI and the conformance kit
+/vdbc/                                              @akikelena
+/vdbc-tck/                                          @akikelena
+/spec/                                              @akikelena
+
+# The language and the generators (grammar, IR, validation, the fourteen generators and their runtimes)
+/org.ftn.vecDSL/src/org/ftn/vecDSL/VecDSL.xtext     @akikelena
+/org.ftn.vecDSL/src/org/ftn/vecDSL/ir/              @akikelena
+/org.ftn.vecDSL/src/org/ftn/vecDSL/validation/      @akikelena
+/org.ftn.vecDSL/src/org/ftn/vecDSL/generator/       @akikelena
+
+# The toolchain protocol and the three cores
+/vecdsl-cli/                                        @akikelena
+/vdbc-python/core/                                  @akikelena
+/vdbc-typescript/core/                              @akikelena
+/vdbc-java/core/                                    @akikelena
+
+# CI, the expected numbers and the governance of the repository
+/ci/                                                @akikelena
+/.github/                                           @akikelena
+/CONTRIBUTING.md                                    @akikelena
+/SECURITY.md                                        @akikelena
+/docs/internals/releasing.md                                       @akikelena
+/docs/                                              @akikelena

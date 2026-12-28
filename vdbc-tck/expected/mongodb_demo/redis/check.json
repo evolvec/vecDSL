@@ -1,0 +1,1 @@
+{"sample": "mongodb_demo", "target": "redis", "targetsClause": "targets [ redis ]", "status": 0, "errors": [], "warnings": []}

@@ -1,0 +1,14 @@
+{
+  "sample": "lancedb_coverage",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 43, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: maximal marginal relevance compares the hits' vectors with a query vector, which a text query has not", "line": 51, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 56, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 83, "column": 61},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: ranked results have no key order to continue after (searchAfter needs a sort on indexed fields, which vecDSL cursors do not give)", "line": 99, "column": 89}
+  ]
+}

@@ -1,0 +1,9 @@
+# pre-commit hook of vecdsl-lint: checks the vecDSL programs in the staged Python, TypeScript, JavaScript and Java
+# files. Needs Java 21+ and vecdsl-cli.jar, named by the environment variable VECDSL_CLI_JAR or by args: [--jar, ...].
+- id: vecdsl-lint
+  name: vecdsl-lint (vecDSL in host-language strings)
+  description: Checks vecDSL programs embedded in string literals with the vecDSL toolchain (EMBEDDING.md).
+  entry: vecdsl-lint
+  language: python
+  types_or: [python, ts, tsx, javascript, jsx, java]
+  require_serial: true

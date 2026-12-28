@@ -1,0 +1,19 @@
+{
+  "sample": "pinecone_full",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: ", "line": 80, "column": 27},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 102, "column": 71},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: arrays are replaced as a whole", "line": 104, "column": 67},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate compacts its storage in the background and has no API to start it", "line": 125, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no fuzzy matching", "line": 165, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no fuzzy matching", "line": 167, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no fuzzy matching", "line": 169, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: no phrase slop", "line": 173, "column": 101},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate embeds query text with the vectorizer of the named vector", "line": 232, "column": 132},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: the Weaviate reranker scores each hit against the query text (Rerank(property, query)), and a vector or recommend search has none", "line": 234, "column": 108}
+  ]
+}

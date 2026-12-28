@@ -1,0 +1,9 @@
+vecDSL
+Copyright 2025-2026 Elena Akik
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+Developed as part of a doctoral thesis at the Faculty of Technical Sciences, University of Novi Sad.
+
+The class org.ftn.vecdsl.vdbc.driver.duckdb.runtime.DuckdbRuntime is the runtime library the vecDSL
+generator writes for duckdb (org.ftn.vecDSL/src/org/ftn/vecDSL/generator/duckdb/java), byte for byte apart from its package
+line (vdbc-java/drivers/tools/sync_runtime.py).

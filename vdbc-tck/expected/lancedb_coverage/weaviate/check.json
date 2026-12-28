@@ -1,0 +1,15 @@
+{
+  "sample": "lancedb_coverage",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: searches page by offset; scroll: concealed (MAPPING.md note 23)", "line": 43, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: searches page by offset; scroll: concealed (MAPPING.md note 23)", "line": 56, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: searches page by offset; scroll: concealed (MAPPING.md note 23)", "line": 83, "column": 61},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: searches page by offset; scroll: concealed (MAPPING.md note 23)", "line": 99, "column": 89},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: single-stage searches", "line": 104, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: single-stage searches", "line": 107, "column": 16}
+  ]
+}

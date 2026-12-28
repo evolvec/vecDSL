@@ -1,0 +1,216 @@
+{
+  "format": "vdbc-tck results 1",
+  "sample": "vespa_coverage3",
+  "target": "vespa",
+  "recorded": {
+    "host": "python",
+    "toolchain": "0.1.0",
+    "irHash": "22f339098e4c5109b6d4fa37b74d38549a314e0f18afc586c447b261589de863",
+    "sdk": {"package": "python-stdlib", "version": "3.12.10"},
+    "server": "Vespa 8.781.11",
+    "date": "2026-12-19",
+    "reviewed": false,
+    "engine": "server"
+  },
+  "connection": "vecdsl:vespa:http://127.0.0.1:8090",
+  "steps": [
+    {"op": "connect", "url": "{connection}"},
+    {"op": "prepare", "targets": "vespa"},
+    {"op": "execute"}
+  ],
+  "statements": [
+    {"index": 0, "label": "connectLocal", "construct": "Method Create", "kind": "SKIPPED", "reason": "connection statements are not executed under VDBC", "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"index": 1, "label": "dropShelf", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 2, "label": "dropCopy", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 3, "label": "createShelf", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"]]},
+    {
+      "index": 4,
+      "label": "seed",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 6,
+      "counts": {"insert_count": 6},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"]]
+    },
+    {
+      "index": 5,
+      "label": "vectorStaged",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": "0.754831",
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 6,
+          "score": "0.161982",
+          "fields": {"title": "Coffee grinders and the database of beans"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 6,
+      "label": "vectorNested",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 7,
+      "label": "stagedTotal",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 6,
+          "score": "0.161982",
+          "fields": {"title": "Coffee grinders and the database of beans"}
+        },
+        {
+          "key": 3,
+          "score": "0.046026",
+          "fields": {"title": "Espresso at home"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.withTotal", "native"], ["VectorSearch.prefetches", "concealed"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {"index": 8, "label": "copyShelf", "construct": "Method Clone", "kind": "DONE", "applied": true, "provenance": [["Method Clone", "concealed"], ["Clone.name", "not-applicable"], ["Clone.sourceCollection", "concealed"], ["Clone.targetName", "concealed"]]},
+    {"index": 9, "label": "declareCopy", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"]]},
+    {"index": 10, "label": "copyCount", "construct": "Method Count", "kind": "VALUE", "value": 6, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {
+      "index": 11,
+      "label": "copyRows",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"title": "Vector database design", "genre": "databases", "price": 99}
+        },
+        {
+          "key": 3,
+          "score": null,
+          "fields": {"title": "Espresso at home", "genre": "kitchen", "price": 249}
+        },
+        {
+          "key": 6,
+          "score": null,
+          "fields": {"title": "Coffee grinders and the database of beans", "genre": "kitchen", "price": 19}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]
+    },
+    {
+      "index": 12,
+      "label": "copyNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {"index": 13, "label": "renameGenre", "construct": "Method Alter", "kind": "DONE", "applied": true, "provenance": [["Method Alter", "native"], ["Alter.name", "not-applicable"], ["Alter.target", "native"], ["Alter.operations", "native"], ["AlterOperation RenameFieldOp", "concealed"]]},
+    {"index": 14, "label": "categoryCount", "construct": "Method Count", "kind": "VALUE", "value": 4, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {
+      "index": 15,
+      "label": "categoryRows",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": null,
+          "fields": {"title": "Approximate nearest neighbour search", "category": "databases"}
+        },
+        {
+          "key": 3,
+          "score": null,
+          "fields": {"title": "Espresso at home", "category": "kitchen"}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]
+    },
+    {"index": 16, "label": "renameShelf", "construct": "Method Alter", "kind": "DONE", "applied": true, "provenance": [["Method Alter", "native"], ["Alter.name", "not-applicable"], ["Alter.target", "native"], ["Alter.newName", "concealed"]]},
+    {"index": 17, "label": "archiveCount", "construct": "Method Count", "kind": "VALUE", "value": 6, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {
+      "index": 18,
+      "label": "archiveRows",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": null,
+          "fields": {"title": "Graph databases explained", "category": "databases", "price": 30}
+        },
+        {
+          "key": 6,
+          "score": null,
+          "fields": {"title": "Coffee grinders and the database of beans", "category": "kitchen", "price": 19}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]
+    },
+    {
+      "index": 19,
+      "label": "archiveNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design", "category": "databases"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "Approximate nearest neighbour search", "category": "databases"}
+        },
+        {
+          "key": 5,
+          "score": "0.947925",
+          "fields": {"title": "Database internals for the curious", "category": "databases"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {"index": 20, "label": "sourceAfterClone", "construct": "Method Count", "kind": "VALUE", "value": 2, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"index": 21, "label": "dropArchive", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 22, "label": "dropCopyAfter", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "sample": "mongodb_full",
+  "target": "elasticsearch",
+  "targetsClause": "targets [ elasticsearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: Elasticsearch has no multi-document transactions (each document write is atomic, and optimistic concurrency control guards one document)", "line": 127, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: Elasticsearch documents do not expire (index lifecycle management deletes whole indices after rollover, not single documents)", "line": 145, "column": 118},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: Elasticsearch documents do not expire (index lifecycle management deletes whole indices after rollover, not single documents)", "line": 147, "column": 119}
+  ]
+}

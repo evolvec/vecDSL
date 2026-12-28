@@ -1,0 +1,1 @@
+{"sample": "vespa_coverage", "target": "duckdb", "targetsClause": "targets [ duckdb ]", "status": 0, "errors": [], "warnings": []}

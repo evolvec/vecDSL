@@ -1,0 +1,15 @@
+{
+  "sample": "qdrant_full",
+  "target": "duckdb",
+  "targetsClause": "targets [ duckdb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 44, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 45, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 97, "column": 101},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the statement is unsupported", "line": 99, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 146, "column": 42},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB tables have no partitions (Hive partitioning applies to COPY ... TO files, not to tables)", "line": 148, "column": 43}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "sample": "elasticsearch_coverage2",
+  "target": "pinecone",
+  "statements": [
+    {"label": "connectLocal", "statement": "Method Create", "line": 8, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"label": "dropShelf", "statement": "Method Drop", "line": 10, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"label": "createShelf", "statement": "Method Create", "line": 12, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "concealed"], ["Concept VectorField", "native"]]},
+    {"label": "seed", "statement": "Method Insert", "line": 21, "constructs": [["Method Insert", "concealed"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"]]},
+    {"label": "vectorStaged", "statement": "Method VectorSearch", "line": 30, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "unsupported"], ["VectorSearch.output", "native"]]},
+    {"label": "vectorNested", "statement": "Method VectorSearch", "line": 33, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "unsupported"], ["VectorSearch.output", "native"]]},
+    {"label": "vectorTwoStages", "statement": "Method VectorSearch", "line": 36, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "unsupported"], ["VectorSearch.output", "native"]]},
+    {"label": "vectorNoStageRow", "statement": "Method VectorSearch", "line": 42, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.prefetches", "unsupported"], ["VectorSearch.output", "native"]]},
+    {
+      "label": "vectorStagedDiverse",
+      "statement": "Method VectorSearch",
+      "line": 45,
+      "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.mmr", "unsupported"], ["VectorSearch.prefetches", "unsupported"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "label": "vectorStagedTotal",
+      "statement": "Method VectorSearch",
+      "line": 48,
+      "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.withTotal", "unsupported"], ["VectorSearch.prefetches", "unsupported"], ["VectorSearch.output", "native"]]
+    },
+    {"label": "hybridBoosted", "statement": "Method HybridSearch", "line": 51, "constructs": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.boost", "unsupported"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]},
+    {"label": "hybridWeightedBoosted", "statement": "Method HybridSearch", "line": 56, "constructs": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.boost", "unsupported"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]},
+    {
+      "label": "hybridBoostedShaped",
+      "statement": "Method HybridSearch",
+      "line": 61,
+      "constructs": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.explain", "unsupported"], ["HybridSearch.boost", "unsupported"], ["HybridSearch.groupBy", "unsupported"], ["HybridSearch.groupSize", "unsupported"], ["HybridSearch.withTotal", "unsupported"], ["HybridSearch.highlighted", "unsupported"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {"label": "dropShelfAfter", "statement": "Method Drop", "line": 67, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

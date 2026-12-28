@@ -1,0 +1,12 @@
+{
+  "sample": "weaviate_full",
+  "target": "milvus",
+  "targetsClause": "targets [ milvus ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no generation API", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no generation API (its functions are BM25, text embedding, rerank, MinHash and molecular fingerprints)", "line": 93, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no generation API (its functions are BM25, text embedding, rerank, MinHash and molecular fingerprints)", "line": 95, "column": 11}
+  ]
+}

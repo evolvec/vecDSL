@@ -1,0 +1,10 @@
+{
+  "sample": "vespa_coverage3",
+  "target": "qdrant",
+  "targetsClause": "targets [ qdrant ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant returns no total hit count with query results", "line": 37, "column": 85}
+  ]
+}

@@ -1,0 +1,1 @@
+{"sample": "opensearch_coverage3", "target": "mongodb", "targetsClause": "targets [ mongodb ]", "status": 0, "errors": [], "warnings": []}

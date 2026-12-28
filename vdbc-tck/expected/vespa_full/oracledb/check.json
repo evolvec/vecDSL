@@ -1,0 +1,18 @@
+{
+  "sample": "vespa_full",
+  "target": "oracledb",
+  "targetsClause": "targets [ oracledb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle search parameters are written in the SQL text, and the generator takes them from vecDSL clauses (target-recall, candidates, probes, timeout)", "line": 38, "column": 22},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle rows do not expire (a DBMS_SCHEDULER job deleting old rows needs CREATE JOB and is not generated)", "line": 124, "column": 87},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: extension oracledb keys are rejected by name (every Oracle search parameter is part of the SQL text); other vendors' blocks ignored", "line": 208, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle search parameters are written in the SQL text, and the generator takes them from vecDSL clauses (target-recall, candidates, probes, timeout)", "line": 208, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle search parameters are written in the SQL text, and the generator takes them from vecDSL clauses (target-recall, candidates, probes, timeout)", "line": 208, "column": 52},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: extension oracledb keys are rejected by name (every Oracle search parameter is part of the SQL text); other vendors' blocks ignored", "line": 213, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle explains query plans (EXPLAIN PLAN), not scores", "line": 264, "column": 83},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle explains query plans (EXPLAIN PLAN), not scores", "line": 266, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle explains query plans (EXPLAIN PLAN), not scores", "line": 268, "column": 58}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "host": "typescript",
+ "fragments": [
+  {
+   "form": "tag",
+   "start": [
+    3,
+    17
+   ],
+   "end": [
+    3,
+    43
+   ],
+   "text": "script tag_without_import",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     3,
+     18,
+     25
+    ]
+   ]
+  }
+ ],
+ "findings": []
+}

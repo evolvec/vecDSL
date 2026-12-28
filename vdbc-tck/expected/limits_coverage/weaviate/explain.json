@@ -1,0 +1,17 @@
+{
+  "sample": "limits_coverage",
+  "target": "weaviate",
+  "statements": [
+    {"label": "dropOld", "statement": "Method Drop", "line": 8, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "concealed"]]},
+    {"label": "createNotes", "statement": "Method Create", "line": 10, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept FieldLimit", "concealed"], ["Concept VectorField", "native"]]},
+    {"label": "atLimit", "statement": "Method Insert", "line": 19, "constructs": [["Method Insert", "concealed"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.waitForPersistence", "concealed"]]},
+    {"label": "upsertAtLimit", "statement": "Method Upsert", "line": 24, "constructs": [["Method Upsert", "concealed"], ["Upsert.name", "not-applicable"], ["Upsert.collection", "native"], ["Upsert.source", "native"], ["Upsert.waitForPersistence", "concealed"]]},
+    {"label": "setAtLimit", "statement": "Method Update", "line": 28, "constructs": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.ids", "native"], ["Update.waitForPersistence", "concealed"]]},
+    {"label": "recordsAtLimit", "statement": "Method Update", "line": 30, "constructs": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.source", "native"], ["Update.ids", "native"], ["Update.waitForPersistence", "concealed"]]},
+    {"label": "countAll", "statement": "Method Count", "line": 32, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {"label": "byTitle", "statement": "Method Count", "line": 34, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"label": "byTitles", "statement": "Method Count", "line": 36, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"label": "readBack", "statement": "Method GetById", "line": 38, "constructs": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]},
+    {"label": "dropAgain", "statement": "Method Drop", "line": 40, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]}
+  ]
+}

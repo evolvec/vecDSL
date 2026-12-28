@@ -1,0 +1,6 @@
+# Build and tool outputs of the Python distributions
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/

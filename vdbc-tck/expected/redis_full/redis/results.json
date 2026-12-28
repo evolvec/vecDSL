@@ -1,0 +1,1087 @@
+{
+  "format": "vdbc-tck results 1",
+  "sample": "redis_full",
+  "target": "redis",
+  "recorded": {
+    "host": "python",
+    "toolchain": "0.1.0",
+    "irHash": "10feebfef1b894f69516e331b2b0d3d6ae07043598354302b6980ee816a9c11e",
+    "sdk": {"package": "redis", "version": "8.1.0"},
+    "server": "Redis 8.10.3, Query Engine 81001",
+    "date": "2026-12-25",
+    "reviewed": false,
+    "engine": "server"
+  },
+  "connection": "vecdsl:redis:redis://127.0.0.1:6379",
+  "steps": [
+    {"op": "fixture", "files": ["org.ftn.vecDSL/src/org/ftn/vecDSL/generator/redis/environment/books.jsonl", "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/redis/environment/docker-compose.yml"], "cwd": "python"},
+    {"op": "connect", "url": "{connection}"},
+    {"op": "prepare", "targets": "redis"},
+    {"op": "execute"}
+  ],
+  "statements": [
+    {"index": 0, "label": "connectLocal", "construct": "Method Create", "kind": "SKIPPED", "reason": "connection statements are not executed under VDBC", "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"index": 1, "label": "cleanView", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 2, "label": "cleanBooks", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 3, "label": "cleanLogs", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 4, "label": "cleanSignals", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {
+      "index": 5,
+      "label": "createShop",
+      "construct": "Method Create",
+      "kind": "DONE",
+      "applied": null,
+      "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept VectorDatabase", "concealed"], ["Concept Connection", "native"], ["Concept Database", "concealed"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept Namespace", "concealed"], ["Concept Tenant", "concealed"]]
+    },
+    {
+      "index": 6,
+      "label": "createBooks",
+      "construct": "Method Create",
+      "kind": "DONE",
+      "applied": null,
+      "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept Analyzer", "concealed"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept VectorIndex", "native"], ["Concept PayloadIndex", "concealed"]]
+    },
+    {"index": 7, "label": "createReaders", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept AuthConfig", "concealed"], ["Concept RoleBinding", "native"]]},
+    {"index": 8, "label": "createSearchers", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.target", "native"], ["Create.ifNotExists", "native"], ["Create.nested", "native"], ["Create.definition", "native"], ["Concept RoleBinding", "native"]]},
+    {
+      "index": 9,
+      "label": "seed",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 4,
+      "counts": {"insert_count": 4},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 10,
+      "label": "reseed",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 0,
+      "counts": {"insert_count": 0},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.onConflict", "native"], ["Insert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 11,
+      "label": "localImport",
+      "construct": "Method BulkImport",
+      "kind": "COUNT",
+      "count": 2,
+      "counts": {"insert_count": 2},
+      "provenance": [["Method BulkImport", "concealed"], ["BulkImport.name", "not-applicable"], ["BulkImport.collection", "native"], ["BulkImport.location", "concealed"], ["BulkImport.format", "concealed"]]
+    },
+    {"index": 12, "label": "evolveBooks", "construct": "Method Alter", "kind": "DONE", "applied": null, "provenance": [["Method Alter", "concealed"], ["Alter.name", "not-applicable"], ["Alter.target", "native"], ["Alter.operations", "native"], ["AlterOperation AddFieldOp", "native"], ["Concept PayloadField", "native"], ["AlterOperation SetPropertyOp", "concealed"]]},
+    {"index": 13, "label": "renameMeta", "construct": "Method Alter", "kind": "DONE", "applied": null, "provenance": [["Method Alter", "concealed"], ["Alter.name", "not-applicable"], ["Alter.target", "native"], ["Alter.operations", "native"], ["AlterOperation RenameFieldOp", "concealed"]]},
+    {"index": 14, "label": "pruneBooks", "construct": "Method Alter", "kind": "DONE", "applied": null, "provenance": [["Method Alter", "concealed"], ["Alter.name", "not-applicable"], ["Alter.target", "native"], ["Alter.operations", "native"], ["AlterOperation DropFieldOp", "concealed"]]},
+    {"index": 15, "label": "addView", "construct": "Method Alter", "kind": "DONE", "applied": null, "provenance": [["Method Alter", "concealed"], ["Alter.name", "not-applicable"], ["Alter.target", "native"], ["Alter.operations", "native"], ["AlterOperation AddAliasOp", "native"], ["Concept Alias", "native"]]},
+    {"index": 16, "label": "addLibrary", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.target", "native"], ["Create.ifNotExists", "native"], ["Create.nested", "native"], ["Create.definition", "native"], ["Concept Alias", "native"]]},
+    {"index": 17, "label": "addTitleIndex", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.target", "native"], ["Create.ifNotExists", "native"], ["Create.nested", "native"], ["Create.definition", "native"], ["Concept PayloadIndex", "concealed"]]},
+    {
+      "index": 18,
+      "label": "restock",
+      "construct": "Method Upsert",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"upsert_count": 1},
+      "provenance": [["Method Upsert", "native"], ["Upsert.name", "not-applicable"], ["Upsert.collection", "native"], ["Upsert.source", "native"], ["Upsert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 19,
+      "label": "reprice",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.ids", "native"], ["Update.waitForPersistence", "native"]]
+    },
+    {
+      "index": 20,
+      "label": "tagMore",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.ids", "native"], ["Update.appendFields", "native"], ["Update.waitForPersistence", "native"]]
+    },
+    {
+      "index": 21,
+      "label": "untag",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.ids", "native"], ["Update.arrayRemoveFields", "native"], ["Update.waitForPersistence", "native"]]
+    },
+    {
+      "index": 22,
+      "label": "replaceTwo",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.mode", "concealed"], ["Update.ids", "native"], ["Update.waitForPersistence", "native"]]
+    },
+    {
+      "index": 23,
+      "label": "clearTags",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.ids", "native"], ["Update.removedFields", "native"], ["Update.waitForPersistence", "native"]]
+    },
+    {
+      "index": 24,
+      "label": "trimKitchen",
+      "construct": "Method Delete",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"delete_count": 1},
+      "provenance": [["Method Delete", "native"], ["Delete.name", "not-applicable"], ["Delete.collection", "native"], ["Delete.deleteLimit", "native"], ["Delete.waitForPersistence", "native"], ["Delete.filter", "native"]]
+    },
+    {
+      "index": 25,
+      "label": "bundle",
+      "construct": "Method Transaction",
+      "kind": "BATCH",
+      "results": [
+        {
+          "kind": "COUNT",
+          "count": 1,
+          "counts": {"insert_count": 1}
+        },
+        {
+          "kind": "COUNT",
+          "count": 1,
+          "counts": {"update_count": 1}
+        }
+      ],
+      "provenance": [["Method Transaction", "native"], ["Transaction.name", "not-applicable"], ["Transaction.isolationLevel", "concealed"], ["Transaction.methods", "native"], ["Method Insert", "native"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Method Update", "native"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.ids", "native"]]
+    },
+    {
+      "index": 26,
+      "label": "writeNorth",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"insert_count": 1},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.tenant", "concealed"], ["Insert.source", "native"], ["Insert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 27,
+      "label": "writeBeta",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 2,
+      "counts": {"insert_count": 2},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.tenant", "concealed"], ["Insert.source", "native"], ["Insert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 28,
+      "label": "writeTeam",
+      "construct": "Method Upsert",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"upsert_count": 1},
+      "provenance": [["Method Upsert", "native"], ["Upsert.name", "not-applicable"], ["Upsert.collection", "native"], ["Upsert.namespace", "concealed"], ["Upsert.source", "native"], ["Upsert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 29,
+      "label": "createLogs",
+      "construct": "Method Create",
+      "kind": "DONE",
+      "applied": null,
+      "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept VectorIndex", "native"], ["Concept Partition", "concealed"]]
+    },
+    {
+      "index": 30,
+      "label": "writeHot",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 2,
+      "counts": {"insert_count": 2},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.partition", "concealed"], ["Insert.source", "native"], ["Insert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 31,
+      "label": "writeCold",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"insert_count": 1},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.partition", "concealed"], ["Insert.source", "native"], ["Insert.ttlSeconds", "native"], ["Insert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 32,
+      "label": "writeUnfiled",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"insert_count": 1},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.waitForPersistence", "native"]]
+    },
+    {"index": 33, "label": "addWarm", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.target", "native"], ["Create.ifNotExists", "native"], ["Create.nested", "native"], ["Create.definition", "native"], ["Concept Partition", "concealed"]]},
+    {"index": 34, "label": "addLevel", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.target", "native"], ["Create.ifNotExists", "native"], ["Create.nested", "native"], ["Create.definition", "native"], ["Concept PayloadField", "native"]]},
+    {"index": 35, "label": "addShadow", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.target", "native"], ["Create.ifNotExists", "native"], ["Create.nested", "native"], ["Create.definition", "native"], ["Concept VectorField", "native"]]},
+    {"index": 36, "label": "flatLogs", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 37, "label": "expireLogs", "construct": "Method Alter", "kind": "DONE", "applied": null, "provenance": [["Method Alter", "concealed"], ["Alter.name", "not-applicable"], ["Alter.target", "native"], ["Alter.operations", "native"], ["AlterOperation SetPropertyOp", "concealed"]]},
+    {
+      "index": 38,
+      "label": "hotNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.000000",
+          "fields": {"body": "hot one"}
+        },
+        {
+          "key": 2,
+          "score": "-0.632456",
+          "fields": {"body": "hot two"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.partitions", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {"index": 39, "label": "coldCount", "construct": "Method Count", "kind": "VALUE", "value": 1, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.partitions", "concealed"]]},
+    {"index": 40, "label": "logParts", "construct": "Method ListObjects", "kind": "VALUE", "value": ["cold", "default", "hot"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {"index": 41, "label": "loadHot", "construct": "Method Load", "kind": "DONE", "applied": null, "provenance": [["Method Load", "concealed"], ["Load.name", "not-applicable"], ["Load.collection", "native"], ["Load.partitions", "concealed"]]},
+    {
+      "index": 42,
+      "label": "createSignals",
+      "construct": "Method Create",
+      "kind": "DONE",
+      "applied": null,
+      "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept VectorIndex", "native"], ["Concept Quantization", "concealed"]]
+    },
+    {
+      "index": 43,
+      "label": "writeSignals",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 3,
+      "counts": {"insert_count": 3},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"], ["Insert.waitForPersistence", "native"]]
+    },
+    {
+      "index": 44,
+      "label": "denseNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.000000",
+          "fields": {}
+        },
+        {
+          "key": 3,
+          "score": "-0.707107",
+          "fields": {}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 45,
+      "label": "halfNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {}
+        },
+        {
+          "key": 3,
+          "score": "0.600098",
+          "fields": {}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 46,
+      "label": "brainNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {}
+        },
+        {
+          "key": 3,
+          "score": "0.601562",
+          "fields": {}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 47,
+      "label": "wideNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.000000",
+          "fields": {}
+        },
+        {
+          "key": 3,
+          "score": "-0.894427",
+          "fields": {}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 48,
+      "label": "smallNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "10.000000",
+          "fields": {}
+        },
+        {
+          "key": 3,
+          "score": "6.000000",
+          "fields": {}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 49,
+      "label": "coarseNearest",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {}
+        },
+        {
+          "key": 3,
+          "score": "0.754831",
+          "fields": {}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {"index": 50, "label": "loadBooks", "construct": "Method Load", "kind": "DONE", "applied": null, "provenance": [["Method Load", "concealed"], ["Load.name", "not-applicable"], ["Load.collection", "native"]]},
+    {"index": 51, "label": "persist", "construct": "Method Flush", "kind": "DONE", "applied": null, "provenance": [["Method Flush", "native"], ["Flush.name", "not-applicable"], ["Flush.collection", "native"]]},
+    {"index": 52, "label": "compactBooks", "construct": "Method Compact", "kind": "DONE", "applied": null, "provenance": [["Method Compact", "concealed"], ["Compact.name", "not-applicable"], ["Compact.collection", "native"]]},
+    {
+      "index": 53,
+      "label": "vectorsReady",
+      "construct": "Method AwaitIndex",
+      "kind": "VALUE",
+      "value": {"index": "books", "state": "ready"},
+      "provenance": [["Method AwaitIndex", "native"], ["AwaitIndex.name", "not-applicable"], ["AwaitIndex.index", "native"], ["AwaitIndex.timeoutSeconds", "native"]]
+    },
+    {
+      "index": 54,
+      "label": "priceReady",
+      "construct": "Method AwaitIndex",
+      "kind": "VALUE",
+      "value": {"index": "books", "state": "ready"},
+      "provenance": [["Method AwaitIndex", "native"], ["AwaitIndex.name", "not-applicable"], ["AwaitIndex.index", "native"], ["AwaitIndex.state", "concealed"]]
+    },
+    {"index": 55, "label": "rebuildPrices", "construct": "Method RebuildIndex", "kind": "DONE", "applied": null, "provenance": [["Method RebuildIndex", "concealed"], ["RebuildIndex.name", "not-applicable"], ["RebuildIndex.index", "concealed"]]},
+    {
+      "index": 56,
+      "label": "info",
+      "construct": "Method Describe",
+      "kind": "VALUE",
+      "value": {
+        "name": "books",
+        "prefix": "books:",
+        "attributes": [
+          {"name": "id", "path": "$.id", "type": "NUMERIC"},
+          {"name": "title", "path": "$.title", "type": "TEXT"},
+          {"name": "vecdsl_exact_title", "path": "$.title", "type": "TAG"},
+          {"name": "genre", "path": "$.genre", "type": "TAG"},
+          {"name": "price", "path": "$.price", "type": "NUMERIC"},
+          {"name": "tags", "path": "$.tags[*]", "type": "TAG"},
+          {"name": "remark", "path": "$.remark", "type": "TAG"},
+          {"name": "details_pageCount", "path": "$.details.pageCount", "type": "NUMERIC"},
+          {"name": "details_lang", "path": "$.details.lang", "type": "TAG"},
+          {"name": "embedding", "path": "$.embedding", "type": "VECTOR"},
+          {"name": "pages", "path": "$.pages", "type": "NUMERIC"}
+        ]
+      },
+      "provenance": [["Method Describe", "native"], ["Describe.name", "not-applicable"], ["Describe.collection", "native"], ["Describe.includeStats", "native"], ["Describe.includeIndexProgress", "native"]]
+    },
+    {
+      "index": 57,
+      "label": "similar",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design", "price": 35}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "ANN search", "price": 50}
+        },
+        {
+          "key": 5,
+          "score": "0.949424",
+          "fields": {"title": "Vector search in practice", "price": 45}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 58,
+      "label": "pagedSimilar",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "ANN search"}
+        },
+        {
+          "key": 5,
+          "score": "0.949424",
+          "fields": {"title": "Vector search in practice"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.offset", "native"], ["VectorSearch.scoreForm", "concealed"], ["VectorSearch.bounds", "concealed"], ["VectorSearch.withVectors", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 59,
+      "label": "nearFirst",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "ANN search"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 60,
+      "label": "nativeScores",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.022159",
+          "fields": {"title": "ANN search"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.scoreForm", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 61,
+      "label": "exactScan",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "ANN search"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.exact", "concealed"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 62,
+      "label": "widerSearch",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "ANN search"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.params", "concealed"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 63,
+      "label": "counted",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": "0.977841",
+          "fields": {"title": "ANN search"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.withTotal", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 64,
+      "label": "keywords",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": "2.375690",
+          "fields": {"title": "Graph databases explained", "price": 32}
+        },
+        {
+          "key": 1,
+          "score": "1.903498",
+          "fields": {"title": "Vector database design", "price": 35}
+        },
+        {
+          "key": 5,
+          "score": "0.951749",
+          "fields": {"title": "Vector search in practice", "price": 45}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 65,
+      "label": "phrased",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": "5.223571",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.textQueryType", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 66,
+      "label": "loosePhrase",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "2.375690",
+          "fields": {"title": "Vector database design"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.textQueryType", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.slop", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 67,
+      "label": "anyTerm",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 6,
+          "score": "3.355425",
+          "fields": {"title": "Coffee grinders"}
+        },
+        {
+          "key": 4,
+          "score": "1.423941",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.matchOperator", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 68,
+      "label": "misspelled",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.423941",
+          "fields": {"title": "Vector database design"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.textQueryType", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 69,
+      "label": "typoTolerant",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": "1.423941",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.fuzziness", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 70,
+      "label": "prefixed",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 6,
+          "score": "1.677712",
+          "fields": {"title": "Coffee grinders"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.textQueryType", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 71,
+      "label": "startsLike",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": "2.847882",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.textQueryType", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 72,
+      "label": "exactTerm",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": "1.423941",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.textQueryType", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 73,
+      "label": "patterned",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 6,
+          "score": "1.677712",
+          "fields": {"title": "Coffee grinders"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.textQueryType", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 74,
+      "label": "totalKeywords",
+      "construct": "Method KeywordSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": "2.375690",
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 1,
+          "score": "0.951749",
+          "fields": {"title": "Vector database design"}
+        }
+      ],
+      "provenance": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.withTotal", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {
+      "index": 75,
+      "label": "hybridRrf",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.032522",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 5,
+          "score": "0.031746",
+          "fields": {"title": "Vector search in practice"}
+        },
+        {
+          "key": 4,
+          "score": "0.016393",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.fusionConstant", "native"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 76,
+      "label": "hybridWeighted",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.271049",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 5,
+          "score": "0.950121",
+          "fields": {"title": "Vector search in practice"}
+        },
+        {
+          "key": 4,
+          "score": "0.712707",
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.alpha", "concealed"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 77,
+      "label": "hybridRelative",
+      "construct": "Method HybridSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.867356",
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 4,
+          "score": "0.400000",
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 2,
+          "score": "0.337119",
+          "fields": {"title": "ANN search"}
+        }
+      ],
+      "provenance": [["Method HybridSearch", "native"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "native"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]
+    },
+    {
+      "index": 78,
+      "label": "suggest",
+      "construct": "Method RecommendSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.836365",
+          "fields": {"title": "ANN search"}
+        },
+        {
+          "key": 5,
+          "score": "0.781391",
+          "fields": {"title": "Vector search in practice"}
+        }
+      ],
+      "provenance": [["Method RecommendSearch", "concealed"], ["RecommendSearch.name", "not-applicable"], ["RecommendSearch.collection", "native"], ["RecommendSearch.topK", "native"], ["RecommendSearch.positives", "concealed"], ["RecommendSearch.negatives", "concealed"], ["RecommendSearch.vectorField", "native"], ["RecommendSearch.output", "native"]]
+    },
+    {
+      "index": 79,
+      "label": "byId",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"title": "Vector database design", "price": 35, "tags": ["vector", "database"], "remark": "first"}
+        },
+        {
+          "key": 4,
+          "score": null,
+          "fields": {"title": "Graph databases explained", "price": 32, "tags": ["database", "classic"], "remark": null}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]
+    },
+    {
+      "index": 80,
+      "label": "browse",
+      "construct": "Method Scroll",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 5,
+          "score": null,
+          "fields": {"title": "Vector search in practice", "price": 45}
+        },
+        {
+          "key": 7,
+          "score": null,
+          "fields": {"title": "Transactions in Redis", "price": 40}
+        },
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"title": "Vector database design", "price": 35}
+        }
+      ],
+      "provenance": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.offset", "native"], ["Scroll.sortClauses", "native"], ["Scroll.output", "native"]]
+    },
+    {
+      "index": 81,
+      "label": "everything",
+      "construct": "Method Scroll",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": null,
+          "fields": {"title": "ANN search"}
+        },
+        {
+          "key": 4,
+          "score": null,
+          "fields": {"title": "Graph databases explained"}
+        },
+        {
+          "key": 5,
+          "score": null,
+          "fields": {"title": "Vector search in practice"}
+        },
+        {
+          "key": 6,
+          "score": null,
+          "fields": {"title": "Coffee grinders"}
+        },
+        {
+          "key": 7,
+          "score": null,
+          "fields": {"title": "Transactions in Redis"}
+        }
+      ],
+      "provenance": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.output", "native"]]
+    },
+    {
+      "index": 82,
+      "label": "firstTwo",
+      "construct": "Method Sample",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"title": "Vector database design"}
+        },
+        {
+          "key": 2,
+          "score": null,
+          "fields": {"title": "ANN search"}
+        }
+      ],
+      "provenance": [["Method Sample", "concealed"], ["Sample.name", "not-applicable"], ["Sample.collection", "native"], ["Sample.sampleSize", "concealed"], ["Sample.method", "native"], ["Sample.output", "native"]]
+    },
+    {"index": 83, "label": "anyTwo", "construct": "Method Sample", "kind": "ROWS", "size": 2, "provenance": [["Method Sample", "concealed"], ["Sample.name", "not-applicable"], ["Sample.collection", "native"], ["Sample.sampleSize", "concealed"], ["Sample.output", "native"]]},
+    {"index": 84, "label": "pairs", "construct": "Method DistanceMatrix", "kind": "VALUE", "size": 3, "provenance": [["Method DistanceMatrix", "concealed"], ["DistanceMatrix.name", "not-applicable"], ["DistanceMatrix.collection", "native"], ["DistanceMatrix.vectorField", "native"], ["DistanceMatrix.sampleSize", "concealed"], ["DistanceMatrix.matrixLimit", "concealed"]]},
+    {"index": 85, "label": "cheap", "construct": "Method Count", "kind": "VALUE", "value": 3, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"index": 86, "label": "aboutVectors", "construct": "Method Count", "kind": "VALUE", "value": 1, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {
+      "index": 87,
+      "label": "titledGraph",
+      "construct": "Method Scroll",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": null,
+          "fields": {"title": "Graph databases explained"}
+        }
+      ],
+      "provenance": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.output", "native"], ["Scroll.filter", "native"]]
+    },
+    {"index": 88, "label": "notKitchen", "construct": "Method Count", "kind": "VALUE", "value": 5, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"index": 89, "label": "longBooks", "construct": "Method Count", "kind": "VALUE", "value": 1, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"index": 90, "label": "unremarked", "construct": "Method Count", "kind": "VALUE", "value": 5, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"index": 91, "label": "midPrice", "construct": "Method Count", "kind": "VALUE", "value": 4, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"index": 92, "label": "listedGenres", "construct": "Method Count", "kind": "VALUE", "value": 1, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"index": 93, "label": "coffeeish", "construct": "Method Count", "kind": "VALUE", "value": 1, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {
+      "index": 94,
+      "label": "repriceMany",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.source", "native"], ["Update.ids", "native"], ["Update.waitForPersistence", "native"]]
+    },
+    {"index": 95, "label": "northCount", "construct": "Method Count", "kind": "VALUE", "value": 1, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.tenant", "concealed"]]},
+    {"index": 96, "label": "teamCount", "construct": "Method Count", "kind": "VALUE", "value": 1, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.namespace", "concealed"]]},
+    {
+      "index": 97,
+      "label": "northNotes",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.000000",
+          "fields": {"body": "north note"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.tenant", "concealed"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 98,
+      "label": "northById",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"body": "north note"}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.tenant", "concealed"], ["GetById.output", "native"]]
+    },
+    {
+      "index": 99,
+      "label": "teamById",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 4,
+          "score": null,
+          "fields": {"body": "team note"}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.namespace", "concealed"], ["GetById.output", "native"]]
+    },
+    {
+      "index": 100,
+      "label": "hotById",
+      "construct": "Method GetById",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": null,
+          "fields": {"body": "hot one"}
+        }
+      ],
+      "provenance": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.partitions", "concealed"], ["GetById.output", "native"]]
+    },
+    {"index": 101, "label": "collectionNames", "construct": "Method ListObjects", "kind": "VALUE", "value": ["books", "logs", "signals"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"]]},
+    {"index": 102, "label": "catalogCollections", "construct": "Method ListObjects", "kind": "VALUE", "value": ["notes"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {"index": 103, "label": "databaseNames", "construct": "Method ListObjects", "kind": "VALUE", "value": ["catalog"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.prefix", "native"]]},
+    {"index": 104, "label": "tenantNames", "construct": "Method ListObjects", "kind": "VALUE", "value": ["beta", "north"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {"index": 105, "label": "namespaceNames", "construct": "Method ListObjects", "kind": "VALUE", "value": ["team-a"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {"index": 106, "label": "viewNames", "construct": "Method ListObjects", "kind": "VALUE", "value": ["library", "shelfView"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {"index": 107, "label": "bookIndexes", "construct": "Method ListObjects", "kind": "VALUE", "value": ["books"], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"], ["ListObjects.scope", "native"]]},
+    {"index": 108, "label": "copyBooks", "construct": "Method Clone", "kind": "DONE", "applied": null, "provenance": [["Method Clone", "concealed"], ["Clone.name", "not-applicable"], ["Clone.sourceCollection", "concealed"], ["Clone.targetName", "concealed"]]},
+    {"index": 109, "label": "swapView", "construct": "Method SwapAlias", "kind": "DONE", "applied": null, "provenance": [["Method SwapAlias", "native"], ["SwapAlias.name", "not-applicable"], ["SwapAlias.alias", "native"], ["SwapAlias.oldCollection", "native"], ["SwapAlias.newCollection", "native"]]},
+    {"index": 110, "label": "dropNorth", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 111, "label": "northLeft", "construct": "Method Count", "kind": "VALUE", "value": 0, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.tenant", "concealed"]]},
+    {"index": 112, "label": "clearTeam", "construct": "Method Truncate", "kind": "DONE", "applied": null, "provenance": [["Method Truncate", "native"], ["Truncate.name", "not-applicable"], ["Truncate.collection", "native"], ["Truncate.namespace", "concealed"]]},
+    {"index": 113, "label": "emptyNotes", "construct": "Method Truncate", "kind": "DONE", "applied": null, "provenance": [["Method Truncate", "native"], ["Truncate.name", "not-applicable"], ["Truncate.collection", "native"]]},
+    {"index": 114, "label": "dropCold", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 115, "label": "dropLevel", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 116, "label": "dropLibrary", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 117, "label": "renameBooks", "construct": "Method Alter", "kind": "DONE", "applied": null, "provenance": [["Method Alter", "concealed"], ["Alter.name", "not-applicable"], ["Alter.target", "native"], ["Alter.newName", "concealed"]]},
+    {"index": 118, "label": "shelfCount", "construct": "Method Count", "kind": "VALUE", "value": 6, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"]]},
+    {"index": 119, "label": "dropView", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 120, "label": "dropReaders", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 121, "label": "dropSearchers", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 122, "label": "dropShelf", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 123, "label": "declareCopy", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Create.ifNotExists", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"]]},
+    {"index": 124, "label": "dropCopy", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 125, "label": "dropLogs", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 126, "label": "dropSignals", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 127, "label": "dropCatalog", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"]]},
+    {"index": 128, "label": "finalNames", "construct": "Method ListObjects", "kind": "VALUE", "value": [], "provenance": [["Method ListObjects", "native"], ["ListObjects.name", "not-applicable"], ["ListObjects.kind", "native"]]}
+  ]
+}

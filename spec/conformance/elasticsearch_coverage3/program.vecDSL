@@ -1,0 +1,37 @@
+script elasticsearchCoverage3
+targets [ elasticsearch ]
+version "1.0"
+description "The Elasticsearch coverage sample: array_len and max_size limits checked by the runtime before each write (insert, upsert, update with set, update from records), vector_dim equal to the mapping's dims; values within the limits are written and read back; on a fresh server, which the program leaves as found"
+
+connectLocal: create connection local uri "http://127.0.0.1:9200" username "elastic" password env("VECDSL_ELASTICSEARCH_PASSWORD") timeout 30000
+
+dropNotes: drop notes if-exists
+
+createNotes: create collection notes {
+    primary id
+    field id type int
+    field body type varchar field-limit bodySize max_size = 24
+    field tags type array element-type varchar field-limit tagLimit array_len = 3
+    field rating type int default 3
+    vector-field embedding type float_vector dim 4 metric cosine field-limit dimLimit vector_dim = 4
+}
+
+seed: insert into notes values [
+    { id: 1, body: "first note", tags: ["a"], embedding: [0.9, 0.1, 0.0, 0.1] },
+    { id: 2, body: "second note", tags: ["a", "b"], embedding: [0.1, 0.9, 0.1, 0.0] },
+    { id: 3, body: "third, a longer note", tags: ["a", "b", "c"], embedding: [0.0, 0.1, 0.9, 0.1] }
+] wait
+
+replaceFour: upsert into notes values [
+    { id: 4, body: "fourth note", tags: ["d"], rating: 5, embedding: [0.5, 0.5, 0.0, 0.0] }
+] wait
+
+setBody: update notes set { body: "first note, changed" } ids [1] wait
+
+setTags: update notes values [ { id: 2, tags: ["x", "y", "z"] } ] ids [2] wait
+
+countAll: count in notes
+
+readBack: get from notes ids [1, 2, 3, 4] output [body, tags, rating]
+
+dropAgain: drop notes

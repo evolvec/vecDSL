@@ -1,0 +1,16 @@
+{
+  "sample": "weaviate_coverage",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: generative models run through ML Commons connectors to remote services (the retrieval_augmented_generation response processor), which need a registered model and the credentials of that service", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: the rerank response processor needs a cross-encoder model deployed through ML Commons (type ml_opensearch); its by_field type sorts by a document field and is no reranking model", "line": 12, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: the rerank response processor needs a cross-encoder model deployed through ML Commons (type ml_opensearch); its by_field type sorts by a document field and is no reranking model", "line": 49, "column": 84},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: MMR reranking supports only a knn or neural query as the top-level query of a search", "line": 57, "column": 80},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: the rerank response processor needs a cross-encoder model deployed through ML Commons (type ml_opensearch); its by_field type sorts by a document field and is no reranking model", "line": 67, "column": 64},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: generative models run through ML Commons connectors to remote services (the retrieval_augmented_generation response processor), which need a registered model and the credentials of that service", "line": 109, "column": 18},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: generative models run through ML Commons connectors to remote services (the retrieval_augmented_generation response processor), which need a registered model and the credentials of that service", "line": 112, "column": 18}
+  ]
+}

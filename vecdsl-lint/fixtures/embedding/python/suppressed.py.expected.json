@@ -1,0 +1,184 @@
+{
+ "host": "python",
+ "fragments": [
+  {
+   "form": "call",
+   "start": [
+    5,
+    14
+   ],
+   "end": [
+    5,
+    39
+   ],
+   "text": "script broken\nx: drop\n",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     5,
+     15,
+     14
+    ],
+    [
+     14,
+     5,
+     30,
+     8
+    ]
+   ],
+   "suppressed": true
+  },
+  {
+   "form": "call",
+   "start": [
+    7,
+    14
+   ],
+   "end": [
+    7,
+    34
+   ],
+   "text": "script lineBefore\n",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     7,
+     15,
+     18
+    ]
+   ]
+  },
+  {
+   "form": "call",
+   "start": [
+    8,
+    14
+   ],
+   "end": [
+    8,
+    34
+   ],
+   "text": "script notIgnored\n",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     8,
+     15,
+     18
+    ]
+   ]
+  },
+  {
+   "form": "marker",
+   "start": [
+    10,
+    5
+   ],
+   "end": [
+    10,
+    25
+   ],
+   "text": "script marked $_x\n",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     10,
+     6,
+     18
+    ]
+   ],
+   "suppressed": true
+  },
+  {
+   "form": "call",
+   "start": [
+    12,
+    29
+   ],
+   "end": [
+    12,
+    62
+   ],
+   "text": "script interpolated $_interp1\n",
+   "checked": true,
+   "interpolations": [
+    [
+     12,
+     51
+    ]
+   ],
+   "runs": [
+    [
+     0,
+     12,
+     31,
+     21
+    ],
+    [
+     21,
+     12,
+     51,
+     1
+    ],
+    [
+     22,
+     12,
+     51,
+     1
+    ],
+    [
+     23,
+     12,
+     51,
+     1
+    ],
+    [
+     24,
+     12,
+     51,
+     1
+    ],
+    [
+     25,
+     12,
+     51,
+     1
+    ],
+    [
+     26,
+     12,
+     51,
+     1
+    ],
+    [
+     27,
+     12,
+     51,
+     1
+    ],
+    [
+     28,
+     12,
+     51,
+     1
+    ],
+    [
+     29,
+     12,
+     60,
+     1
+    ]
+   ],
+   "suppressed": true
+  }
+ ],
+ "findings": []
+}

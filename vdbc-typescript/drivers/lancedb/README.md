@@ -1,0 +1,88 @@
+# LanceDB driver for vecDSL (TypeScript)
+
+Runs vecDSL programs on LanceDB, inside your program.
+
+## Install
+
+[docs/install.md](../../../docs/install.md#typescript) installs the packages; the name of this one is `@vecdsl/driver-lancedb`. You need
+Node.js 22.13 or later. The driver uses `@lancedb/lancedb 0.41.0`.
+
+## Start the engine
+
+Nothing to start: LanceDB runs inside your program and stores its data in a folder.
+
+## Example
+
+```js
+import { connect, registerDriver } from "@vecdsl/driver";
+import { driver } from "@vecdsl/driver-lancedb";
+
+const program = `
+script bookshop
+param q : vector
+
+create collection books {
+    primary id
+    field id type int
+    field title type varchar
+    vector-field embedding type float_vector dim 3 metric cosine
+}
+
+insert into books values [
+    { id: 1, title: "Vector search in practice", embedding: [0.9, 0.1, 0.0] },
+    { id: 2, title: "Graph databases",           embedding: [0.6, 0.7, 0.1] }
+] wait
+
+nearest: vector-search in books top 2 query vector $q using embedding output [title]
+`;
+
+registerDriver(driver);
+const connection = await connect("vecdsl:lancedb:./lancedb-data");
+const statement = await connection.prepare(program);
+statement.bind("q", [1.0, 0.0, 0.0]);
+const results = await statement.execute();
+for await (const hit of (await results.get("nearest")).rows) {
+  console.log(hit.score.toFixed(3), hit.fields.title);
+}
+await connection.close();
+```
+
+```
+0.994 Vector search in practice
+0.647 Graph databases
+```
+
+The program creates the collection `books`. To run it again, add the line `drop books if-exists` before `create`.
+
+More examples: [examples](../../../examples/README.md)
+
+## Address
+
+| address | what it opens |
+|---|---|
+| `vecdsl:lancedb:<folder>` | a database folder, created on first use |
+| `vecdsl:lancedb:s3://<bucket>/<path>` | object storage; LanceDB reads the credentials from its usual environment variables |
+
+## Options
+
+```js
+await connect("vecdsl:lancedb:./lancedb-data", { options: { readConsistencySeconds: 5 } });
+```
+
+| option | meaning |
+|---|---|
+| `readConsistencySeconds` | how old a read may be, in seconds; default 0, which always reads the latest data |
+
+## Use a client you already have
+
+`await wrap(client, "lancedb")` makes a connection from a `Connection` of `@lancedb/lancedb`. Closing the connection leaves your client open.
+
+## Good to know
+
+- LanceDB cannot enforce limits on a field (`field-limit`). A program that declares one is refused.
+- A logical database is a folder inside the database folder.
+
+## When something fails
+
+[docs/errors.md](../../../docs/errors.md) explains every error code. The engine's own message is always part of the error.
+The [Capability Matrix](https://evolvec.github.io/vecDSL/) shows what LanceDB supports.

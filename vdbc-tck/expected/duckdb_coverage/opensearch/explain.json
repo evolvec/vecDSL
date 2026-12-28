@@ -1,0 +1,17 @@
+{
+  "sample": "duckdb_coverage",
+  "target": "opensearch",
+  "statements": [
+    {"label": "connectLocal", "statement": "Method Create", "line": 7, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"label": "dropShelf", "statement": "Method Drop", "line": 9, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"label": "createShelf", "statement": "Method Create", "line": 11, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"]]},
+    {"label": "importShelf", "statement": "Method BulkImport", "line": 23, "constructs": [["Method BulkImport", "concealed"], ["BulkImport.name", "not-applicable"], ["BulkImport.collection", "native"], ["BulkImport.location", "concealed"], ["BulkImport.format", "concealed"]]},
+    {"label": "introInEnglish", "statement": "Method VectorSearch", "line": 25, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"]]},
+    {"label": "anyPassage", "statement": "Method VectorSearch", "line": 27, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"]]},
+    {"label": "longPassage", "statement": "Method VectorSearch", "line": 29, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]},
+    {"label": "notGerman", "statement": "Method VectorSearch", "line": 31, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"]]},
+    {"label": "anyIntroInEnglish", "statement": "Method Count", "line": 33, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"label": "noIntroInEnglish", "statement": "Method Count", "line": 35, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"label": "cleanShelf", "statement": "Method Drop", "line": 37, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]}
+  ]
+}

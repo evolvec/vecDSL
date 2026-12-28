@@ -1,0 +1,48 @@
+{
+  "check": "T-VER-1",
+  "level": "Core",
+  "code": "VV002",
+  "about": "prepareIr refuses an IR document whose \"vecdsl-ir\" is outside the core's vecDSL range (>=1.0,<2.0) with VV002. ir-1.0.json and ir-1.1.json are `vecdsl ir program.vecDSL` with that value set (the toolchain of vecDSL 1.1 writes 1.1; the program names no vendor id added in 1.1); the other two differ from them in that value only.",
+  "program": "vdbc-tck/programs/T-VER-1/program.vecDSL",
+  "target": "duckdb",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "above",
+      "steps": [
+        {"op": "prepareIr", "ir": "vdbc-tck/programs/T-VER-1/ir-2.0.json"}
+      ],
+      "expect": [
+        {"step": 0, "raises": "VV002", "statement": null}
+      ]
+    },
+    {
+      "case": "below",
+      "steps": [
+        {"op": "prepareIr", "ir": "vdbc-tck/programs/T-VER-1/ir-0.9.json"}
+      ],
+      "expect": [
+        {"step": 0, "raises": "VV002", "statement": null}
+      ]
+    },
+    {
+      "case": "in-range",
+      "steps": [
+        {"op": "prepareIr", "ir": "vdbc-tck/programs/T-VER-1/ir-1.0.json"}
+      ],
+      "expect": [
+        {"step": 0, "ok": true}
+      ]
+    },
+    {
+      "case": "in-range-1.1",
+      "steps": [
+        {"op": "prepareIr", "ir": "vdbc-tck/programs/T-VER-1/ir-1.1.json"}
+      ],
+      "expect": [
+        {"step": 0, "ok": true}
+      ]
+    }
+  ],
+  "irVersions": ["1.0", "1.1", "2.0", "0.9"]
+}

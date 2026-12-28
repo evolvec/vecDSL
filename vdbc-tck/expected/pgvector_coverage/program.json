@@ -1,0 +1,1 @@
+{"name": "pgvector_coverage", "kind": "sample", "program": "spec/conformance/pgvector_coverage/program.vecDSL", "ir": "spec/conformance/pgvector_coverage/ir.json", "diagnostics": "spec/conformance/pgvector_coverage/diagnostics.json", "targets": ["pgvector"], "irHash": "986c0a14488d756cc039b684006b57429ea1950835db69e7553c15dd960fdf6e"}

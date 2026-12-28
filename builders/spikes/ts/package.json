@@ -1,0 +1,7 @@
+{
+  "name": "vecdsl-builder-spike-ts",
+  "private": true,
+  "description": "Spike: the TypeScript node layer generated for five $defs (vdbc/BUILDERS.md, section 10)",
+  "devDependencies": { "typescript": "5.9.3" },
+  "scripts": { "check": "tsc -p tsconfig.json" }
+}

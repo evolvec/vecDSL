@@ -1,0 +1,16 @@
+[
+  {"vendor": "chroma", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/chroma/COVERAGE.md", "sourceSha256": "4478f947799fac046fbe12bb21da9f486a2f6180043b92b9a7021ecc4aad3eec", "rows": 456},
+  {"vendor": "duckdb", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/duckdb/COVERAGE.md", "sourceSha256": "1f17456e29983f7f6a63af008fb309aa8050557371aca4ac7bfac7c0d709170d", "rows": 456},
+  {"vendor": "elasticsearch", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/elasticsearch/COVERAGE.md", "sourceSha256": "7c3d96b74917d9c8a7de0c71f295ba198c0fa96c89f417bd9c62868f296c7fff", "rows": 456},
+  {"vendor": "lancedb", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/lancedb/COVERAGE.md", "sourceSha256": "218d4e1845454c16a3294b26177c708038cdceedf451a96bee035da995f83dcc", "rows": 456},
+  {"vendor": "milvus", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/milvus/COVERAGE.md", "sourceSha256": "162033764ef91129188311b195b0d52d034a4d07d4a9617d29044dd47e436f30", "rows": 456},
+  {"vendor": "mongodb", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/mongodb/COVERAGE.md", "sourceSha256": "0a71aaef88b18d8bebf53ce7bff8e43e8eb613904f70d3b4a86ff1db804b0f28", "rows": 456},
+  {"vendor": "opensearch", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/opensearch/COVERAGE.md", "sourceSha256": "5e0b3b4f5e07dcb851450791f293b5e38dec5ac5ceea21dde8db393a0d4f527a", "rows": 456},
+  {"vendor": "oracledb", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/oracledb/COVERAGE.md", "sourceSha256": "c1f9a0eff82238aea6b516a6661a6727cd19f4397748556ad07ca2038b280502", "rows": 456},
+  {"vendor": "pgvector", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/pgvector/COVERAGE.md", "sourceSha256": "3660b5b0a9daf1c387d92bb82705d7d42ded47c10ccbe20334b2c645249121ef", "rows": 456},
+  {"vendor": "pinecone", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/pinecone/COVERAGE.md", "sourceSha256": "f1386b2cbc33b62c4fab1ed58f7607b7d94b75bd78ec3ef0dd085174a4f5d124", "rows": 456},
+  {"vendor": "qdrant", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/qdrant/COVERAGE.md", "sourceSha256": "95de5ec9160a9412fc2c1f1f8d4ece4a6802cbc5eec5b51e3305e3223c201d44", "rows": 456},
+  {"vendor": "redis", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/redis/COVERAGE.md", "sourceSha256": "7600573a299c0384d188b3c29b0a96c0814b180a6b9b1ff0de9cc094811a3c46", "rows": 456},
+  {"vendor": "vespa", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/vespa/COVERAGE.md", "sourceSha256": "6eb527e58835da4fe1fa30e7a669d581ddfb5cefdc19be10788003e4e098e143", "rows": 456},
+  {"vendor": "weaviate", "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/weaviate/COVERAGE.md", "sourceSha256": "79f31d4bbcbfac2e188efce0f7204f1cc750f9cbb381e86e975cce64c17f15a6", "rows": 456}
+]

@@ -1,0 +1,10 @@
+{
+  "sample": "chroma_full",
+  "target": "milvus",
+  "targetsClause": "targets [ milvus ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus adds and drops fields but cannot rename them", "line": 62, "column": 27}
+  ]
+}

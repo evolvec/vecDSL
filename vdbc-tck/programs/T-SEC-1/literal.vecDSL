@@ -1,0 +1,6 @@
+script secretLiterals
+version "1.0"
+description "String literals in the secret-bearing attributes of a connection"
+
+connectRemote: create connection remote uri "http://localhost:6333" api-key "literal-api-key" username "reader"
+    password "literal-password" token "literal-token"

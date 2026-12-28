@@ -1,0 +1,76 @@
+# Publishes the files of a GitHub release to PyPI or npm: the same bytes, checked against SHA256SUMS, nothing is built.
+# Only a person starts it, one registry at a time. No token is stored: both registries trust this workflow in its
+# protected environment (OIDC). npm accepts that only for a package that exists, and PyPI for three new ones at a time,
+# so the first version of each package is uploaded by the maintainer with ci/publish_first.sh (RELEASING.md). Files that a registry has already are left out.
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the published release
+        required: true
+      registry:
+        description: Where to publish
+        type: choice
+        options: [pypi, npm]
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  TAG: ${{ inputs.tag }}
+
+jobs:
+  pypi:
+    if: ${{ inputs.registry == 'pypi' && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: gh release download "$TAG" --dir files
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: (cd files && sha256sum --check --quiet SHA256SUMS)
+      - run: mkdir dist && python ci/release_files.py order pypi files | xargs -I{} cp {} dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist
+          skip-existing: true
+
+  npm:
+    if: ${{ inputs.registry == 'npm' && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          registry-url: https://registry.npmjs.org
+      # npm 10, which comes with Node.js 22, cannot use a trusted publisher
+      - run: npm install -g npm@11
+      - run: gh release download "$TAG" --dir files
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: (cd files && sha256sum --check --quiet SHA256SUMS)
+      - run: bash ci/publish_first.sh npm files

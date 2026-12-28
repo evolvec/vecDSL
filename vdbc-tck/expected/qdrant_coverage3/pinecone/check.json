@@ -1,0 +1,10 @@
+{
+  "sample": "qdrant_coverage3",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone serverless indexes scale replicas and shards themselves, and API 2026-07 creates no pod-based indexes", "line": 18, "column": 5}
+  ]
+}

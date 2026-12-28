@@ -1,0 +1,15 @@
+script bindDimension
+version "1.0"
+description "A vector parameter used as the query vector of a field of dimension 4"
+param queryVector : vector = [0.9, 0.1, 0.0, 0.1]
+
+createProducts: create collection products {
+    primary id
+    field id type int
+    field title type varchar max-length 256 full-text
+    field category type varchar max-length 64
+    field price type float
+    vector-field embedding type float_vector dim 4 metric cosine
+} if-not-exists
+
+similar: vector-search in products top 3 query vector $queryVector using embedding output [title]

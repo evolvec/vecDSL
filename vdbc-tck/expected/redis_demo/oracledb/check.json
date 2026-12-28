@@ -1,0 +1,1 @@
+{"sample": "redis_demo", "target": "oracledb", "targetsClause": "targets [ oracledb ]", "status": 0, "errors": [], "warnings": []}

@@ -1,0 +1,37 @@
+script elasticsearchCoverage
+targets [ elasticsearch ]
+version "1.0"
+description "The Elasticsearch coverage sample (the 'within' clause and the 'any' predicate), on a fresh server, which the program leaves as found"
+param queryVector : vector = [1.0, 0.0]
+
+connectLocal: create connection local uri "http://127.0.0.1:9200" username "elastic" password env("VECDSL_ELASTICSEARCH_PASSWORD") timeout 30000
+
+dropShelf: drop shelf if-exists
+
+createShelf: create collection shelf {
+    primary id
+    field id type int
+    field title type varchar
+    field passages type array element-type struct nested {
+        field tag type varchar
+        field lang type varchar
+        field pages type int
+    }
+    vector-field shelfVector type float_vector dim 2 metric cosine
+}
+
+importShelf: bulk-import into shelf from "file://../shelf.jsonl" format json
+
+introInEnglish: vector-search in shelf top 5 query vector $queryVector within passages ( tag eq "intro" and lang eq "en" ) output [title]
+
+anyPassage: vector-search in shelf top 5 query vector $queryVector within passages output [title]
+
+longPassage: vector-search in shelf top 5 query vector $queryVector within passages ( pages gt 10 ) output [title] where title neq "Atlas of vectors"
+
+notGerman: vector-search in shelf top 5 query vector $queryVector within passages ( not lang eq "de" or pages between 1 to 4 ) output [title]
+
+anyIntroInEnglish: count in shelf where any passages ( tag eq "intro" and lang eq "en" )
+
+noIntroInEnglish: count in shelf where not any passages ( tag eq "intro" and lang eq "en" )
+
+cleanShelf: drop shelf if-exists

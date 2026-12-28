@@ -1,0 +1,11 @@
+{
+  "sample": "mongodb_coverage2",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL explains query plans (EXPLAIN), not scores", "line": 53, "column": 58},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL explains query plans (EXPLAIN), not scores", "line": 58, "column": 65}
+  ]
+}

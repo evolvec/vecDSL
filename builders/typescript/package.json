@@ -1,0 +1,32 @@
+{
+  "name": "@vecdsl/builder",
+  "version": "0.1.0",
+  "description": "Typed TypeScript builders for vecDSL programs, generated from the vecDSL IR 1.1 schema",
+  "license": "Apache-2.0",
+  "publishConfig": {"access": "public"},
+  "author": "Elena Akik",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./ir2builder": { "types": "./dist/ir2builder.d.ts", "default": "./dist/ir2builder.js" },
+    "./canonical": { "types": "./dist/canonical.d.ts", "default": "./dist/canonical.js" },
+    "./package.json": "./package.json"
+  },
+  "bin": { "vecdsl-ir2builder": "dist/cli.js" },
+  "files": ["dist", "README.md", "LICENSE", "NOTICE"],
+  "sideEffects": ["./dist/nodes.js", "./dist/index.js", "./dist/ir2builder.js"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:test": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run build:test && node --test --test-reporter=spec build/test/tck.test.js",
+    "regen-examples": "npm run build && npm run build:test && node build/test/regen-examples.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3"
+  }
+}

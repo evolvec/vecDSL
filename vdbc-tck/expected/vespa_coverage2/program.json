@@ -1,0 +1,1 @@
+{"name": "vespa_coverage2", "kind": "sample", "program": "spec/conformance/vespa_coverage2/program.vecDSL", "ir": "spec/conformance/vespa_coverage2/ir.json", "diagnostics": "spec/conformance/vespa_coverage2/diagnostics.json", "targets": ["vespa"], "irHash": "46c806619c05fdfd5023f30cd54834469ad0c1366689a20fe67ebc901243c19c"}

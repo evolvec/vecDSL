@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate stores the objects of every collection itself", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate stores the objects of every collection itself", "line": 37, "column": 13}
+  ]
+}

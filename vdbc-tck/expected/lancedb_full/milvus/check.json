@@ -1,0 +1,19 @@
+{
+  "sample": "lancedb_full",
+  "target": "milvus",
+  "targetsClause": "targets [ milvus ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus adds and drops fields but cannot rename them", "line": 80, "column": 27},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no per-query exact search (a FLAT index is always exhaustive)", "line": 171, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no per-query exact search (a FLAT index is always exhaustive)", "line": 200, "column": 83},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no parallel scroll slices", "line": 274, "column": 35},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: with slice", "line": 274, "column": 40},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus has no parallel scroll slices", "line": 276, "column": 36},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: with slice", "line": 276, "column": 41},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus reads only the current state of a collection (travel_timestamp is only logged by the query node)", "line": 286, "column": 35},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus reads only the current state of a collection (travel_timestamp is only logged by the query node)", "line": 288, "column": 46},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus snapshots record the current state only", "line": 318, "column": 50}
+  ]
+}

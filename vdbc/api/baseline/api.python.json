@@ -1,0 +1,2500 @@
+{
+ "contract": "api.python",
+ "elements": {
+  "__init__.JsonLinesRecorder": {
+   "kind": "reexport",
+   "role": "out",
+   "sig": "from .vdbc import JsonLinesRecorder"
+  },
+  "__init__.aio": {
+   "kind": "reexport",
+   "role": "out",
+   "sig": "from . import aio"
+  },
+  "__init__.spi": {
+   "kind": "reexport",
+   "role": "out",
+   "sig": "from . import spi"
+  },
+  "__init__.vdbc": {
+   "kind": "reexport",
+   "role": "out",
+   "sig": "from . import vdbc"
+  },
+  "aio.AsyncConnection": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class AsyncConnection"
+  },
+  "aio.AsyncConnection.__aenter__": {
+   "kind": "member",
+   "params": [],
+   "returns": "AsyncConnection",
+   "role": "out",
+   "sig": "async def __aenter__(self) -> AsyncConnection"
+  },
+  "aio.AsyncConnection.__aexit__": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "exc_type",
+     "optional": false,
+     "type": "type[BaseException] | None"
+    },
+    {
+     "name": "exc",
+     "optional": false,
+     "type": "BaseException | None"
+    },
+    {
+     "name": "tb",
+     "optional": false,
+     "type": "TracebackType | None"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "async def __aexit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None) -> None"
+  },
+  "aio.AsyncConnection.add_listener": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "listener",
+     "optional": false,
+     "type": "Listener"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def add_listener(self, listener: Listener) -> None"
+  },
+  "aio.AsyncConnection.capabilities": {
+   "kind": "member",
+   "params": [],
+   "returns": "Capabilities",
+   "role": "out",
+   "sig": "def capabilities(self) -> Capabilities"
+  },
+  "aio.AsyncConnection.close": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "async def close(self) -> None"
+  },
+  "aio.AsyncConnection.closed": {
+   "kind": "member",
+   "params": [],
+   "returns": "bool",
+   "role": "out",
+   "sig": "@property def closed(self) -> bool"
+  },
+  "aio.AsyncConnection.connection": {
+   "kind": "member",
+   "params": [],
+   "returns": "Connection",
+   "role": "out",
+   "sig": "@property def connection(self) -> Connection"
+  },
+  "aio.AsyncConnection.execute": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "parameters",
+     "optional": true,
+     "type": "Mapping[str, Any] | None"
+    }
+   ],
+   "returns": "ExecutionResult",
+   "role": "out",
+   "sig": "async def execute(self, text: str, parameters: Mapping[str, Any] | None=None) -> ExecutionResult"
+  },
+  "aio.AsyncConnection.is_valid": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "timeout_ms",
+     "optional": true,
+     "type": "int | None"
+    }
+   ],
+   "returns": "bool",
+   "role": "out",
+   "sig": "async def is_valid(self, timeout_ms: int | None=None) -> bool"
+  },
+  "aio.AsyncConnection.prepare": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "concealed=",
+     "optional": true,
+     "type": "ConcealedPolicy"
+    },
+    {
+     "name": "native_score=",
+     "optional": true,
+     "type": "bool"
+    }
+   ],
+   "returns": "AsyncPreparedStatement",
+   "role": "out",
+   "sig": "async def prepare(self, text: str, *, concealed: ConcealedPolicy=..., native_score: bool=False) -> AsyncPreparedStatement"
+  },
+  "aio.AsyncConnection.target": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "def target(self) -> str"
+  },
+  "aio.AsyncConnection.unwrap": {
+   "kind": "member",
+   "params": [],
+   "returns": "Any",
+   "role": "out",
+   "sig": "def unwrap(self) -> Any"
+  },
+  "aio.AsyncPreparedStatement": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class AsyncPreparedStatement"
+  },
+  "aio.AsyncPreparedStatement.__aenter__": {
+   "kind": "member",
+   "params": [],
+   "returns": "AsyncPreparedStatement",
+   "role": "out",
+   "sig": "async def __aenter__(self) -> AsyncPreparedStatement"
+  },
+  "aio.AsyncPreparedStatement.__aexit__": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "exc_type",
+     "optional": false,
+     "type": "type[BaseException] | None"
+    },
+    {
+     "name": "exc",
+     "optional": false,
+     "type": "BaseException | None"
+    },
+    {
+     "name": "tb",
+     "optional": false,
+     "type": "TracebackType | None"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "async def __aexit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None) -> None"
+  },
+  "aio.AsyncPreparedStatement.bind": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "value",
+     "optional": false,
+     "type": "Any"
+    }
+   ],
+   "returns": "AsyncPreparedStatement",
+   "role": "out",
+   "sig": "def bind(self, name: str, value: Any) -> AsyncPreparedStatement"
+  },
+  "aio.AsyncPreparedStatement.bind_all": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "parameters",
+     "optional": false,
+     "type": "Mapping[str, Any]"
+    }
+   ],
+   "returns": "AsyncPreparedStatement",
+   "role": "out",
+   "sig": "def bind_all(self, parameters: Mapping[str, Any]) -> AsyncPreparedStatement"
+  },
+  "aio.AsyncPreparedStatement.cancel": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "def cancel(self) -> None"
+  },
+  "aio.AsyncPreparedStatement.clear_bindings": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "def clear_bindings(self) -> None"
+  },
+  "aio.AsyncPreparedStatement.close": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "async def close(self) -> None"
+  },
+  "aio.AsyncPreparedStatement.execute": {
+   "kind": "member",
+   "role": "out",
+   "sig": "async def execute(self, statement: None=None, parameters: Mapping[str, Any] | None=None, *, on_error: OnError=...) -> ExecutionResult | async def execute(self, statement: str | int, parameters: Mapping[str, Any] | None=None, *, on_error: OnError=...) -> StatementResult"
+  },
+  "aio.AsyncPreparedStatement.set_max_rows": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "rows",
+     "optional": false,
+     "type": "int | None"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def set_max_rows(self, rows: int | None) -> None"
+  },
+  "aio.AsyncPreparedStatement.set_timeout": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "milliseconds",
+     "optional": false,
+     "type": "int | None"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def set_timeout(self, milliseconds: int | None) -> None"
+  },
+  "aio.AsyncPreparedStatement.statement": {
+   "kind": "member",
+   "params": [],
+   "returns": "PreparedStatement",
+   "role": "out",
+   "sig": "@property def statement(self) -> PreparedStatement"
+  },
+  "aio.connect": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "options=",
+     "optional": true,
+     "type": "Mapping[str, Any] | None"
+    },
+    {
+     "name": "env=",
+     "optional": true,
+     "type": "Callable[[str], str | None] | None"
+    },
+    {
+     "name": "toolchain=",
+     "optional": true,
+     "type": "ToolchainOptions | None"
+    }
+   ],
+   "returns": "AsyncConnection",
+   "role": "out",
+   "sig": "async def connect(url: str, *, options: Mapping[str, Any] | None=None, env: Callable[[str], str | None] | None=None, toolchain: ToolchainOptions | None=None) -> AsyncConnection"
+  },
+  "aio.wrap": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "client",
+     "optional": false,
+     "type": "Any"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "options=",
+     "optional": true,
+     "type": "Mapping[str, Any] | None"
+    },
+    {
+     "name": "env=",
+     "optional": true,
+     "type": "Callable[[str], str | None] | None"
+    },
+    {
+     "name": "toolchain=",
+     "optional": true,
+     "type": "ToolchainOptions | None"
+    }
+   ],
+   "returns": "AsyncConnection",
+   "role": "out",
+   "sig": "async def wrap(client: Any, target: str, *, options: Mapping[str, Any] | None=None, env: Callable[[str], str | None] | None=None, toolchain: ToolchainOptions | None=None) -> AsyncConnection"
+  },
+  "vdbc.BindingDataError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class BindingDataError(DataError)"
+  },
+  "vdbc.BindingError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class BindingError(ProgrammingError)"
+  },
+  "vdbc.Capabilities": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Capabilities"
+  },
+  "vdbc.Capabilities.check": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "program",
+     "optional": false,
+     "type": "str | PreparedProgram"
+    }
+   ],
+   "returns": "ProgramReport",
+   "role": "out",
+   "sig": "def check(self, program: str | PreparedProgram) -> ProgramReport"
+  },
+  "vdbc.Capabilities.coverage": {
+   "kind": "member",
+   "params": [],
+   "returns": "CoverageSummary",
+   "role": "out",
+   "sig": "def coverage(self) -> CoverageSummary"
+  },
+  "vdbc.Capabilities.features": {
+   "kind": "member",
+   "params": [],
+   "returns": "DriverFeatures | None",
+   "role": "out",
+   "sig": "def features(self) -> DriverFeatures | None"
+  },
+  "vdbc.Capabilities.rows": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "status=",
+     "optional": true,
+     "type": "CoverageStatus | Literal['pending'] | None"
+    },
+    {
+     "name": "prefix=",
+     "optional": true,
+     "type": "str | None"
+    }
+   ],
+   "returns": "list[CoverageRow]",
+   "role": "out",
+   "sig": "def rows(self, *, status: CoverageStatus | Literal['pending'] | None=None, prefix: str | None=None) -> list[CoverageRow]"
+  },
+  "vdbc.Capabilities.status": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "construct",
+     "optional": false,
+     "type": "str"
+    }
+   ],
+   "returns": "CoverageRow | None",
+   "role": "out",
+   "sig": "def status(self, construct: str) -> CoverageRow | None"
+  },
+  "vdbc.Capabilities.target": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "def target(self) -> str"
+  },
+  "vdbc.Capabilities.versions": {
+   "kind": "member",
+   "params": [],
+   "returns": "Versions",
+   "role": "out",
+   "sig": "def versions(self) -> Versions"
+  },
+  "vdbc.CapabilityError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class CapabilityError(NotSupportedError)"
+  },
+  "vdbc.ColumnInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ColumnInfo"
+  },
+  "vdbc.ColumnInfo.name": {
+   "kind": "member",
+   "role": "out",
+   "sig": "name: str"
+  },
+  "vdbc.ColumnInfo.type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "type: str"
+  },
+  "vdbc.ConcealedPolicy": {
+   "kind": "enum",
+   "literals": [
+    "ALLOW",
+    "DENY",
+    "WARN"
+   ],
+   "role": "out",
+   "sig": "class ConcealedPolicy(enum.Enum)"
+  },
+  "vdbc.Conformance": {
+   "kind": "enum",
+   "literals": [
+    "CONFORMANT",
+    "CORE",
+    "EXECUTE"
+   ],
+   "role": "out",
+   "sig": "class Conformance(enum.Enum)"
+  },
+  "vdbc.Connection": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Connection"
+  },
+  "vdbc.Connection.__enter__": {
+   "kind": "member",
+   "params": [],
+   "returns": "Connection",
+   "role": "out",
+   "sig": "def __enter__(self) -> Connection"
+  },
+  "vdbc.Connection.__exit__": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "exc_type",
+     "optional": false,
+     "type": "type[BaseException] | None"
+    },
+    {
+     "name": "exc",
+     "optional": false,
+     "type": "BaseException | None"
+    },
+    {
+     "name": "tb",
+     "optional": false,
+     "type": "TracebackType | None"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def __exit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None) -> None"
+  },
+  "vdbc.Connection.add_listener": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "listener",
+     "optional": false,
+     "type": "Listener"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def add_listener(self, listener: Listener) -> None"
+  },
+  "vdbc.Connection.capabilities": {
+   "kind": "member",
+   "params": [],
+   "returns": "Capabilities",
+   "role": "out",
+   "sig": "def capabilities(self) -> Capabilities"
+  },
+  "vdbc.Connection.close": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "def close(self) -> None"
+  },
+  "vdbc.Connection.closed": {
+   "kind": "member",
+   "params": [],
+   "returns": "bool",
+   "role": "out",
+   "sig": "@property def closed(self) -> bool"
+  },
+  "vdbc.Connection.commit": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "def commit(self) -> None"
+  },
+  "vdbc.Connection.execute": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "parameters",
+     "optional": true,
+     "type": "Mapping[str, Any] | None"
+    }
+   ],
+   "returns": "ExecutionResult",
+   "role": "out",
+   "sig": "def execute(self, text: str, parameters: Mapping[str, Any] | None=None) -> ExecutionResult"
+  },
+  "vdbc.Connection.is_valid": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "timeout_ms",
+     "optional": true,
+     "type": "int | None"
+    }
+   ],
+   "returns": "bool",
+   "role": "out",
+   "sig": "def is_valid(self, timeout_ms: int | None=None) -> bool"
+  },
+  "vdbc.Connection.prepare": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "concealed=",
+     "optional": true,
+     "type": "ConcealedPolicy"
+    },
+    {
+     "name": "native_score=",
+     "optional": true,
+     "type": "bool"
+    }
+   ],
+   "returns": "PreparedStatement",
+   "role": "out",
+   "sig": "def prepare(self, text: str, *, concealed: ConcealedPolicy=..., native_score: bool=False) -> PreparedStatement"
+  },
+  "vdbc.Connection.prepare_ir": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "document",
+     "optional": false,
+     "type": "Mapping[str, JsonValue]"
+    },
+    {
+     "name": "concealed=",
+     "optional": true,
+     "type": "ConcealedPolicy"
+    },
+    {
+     "name": "native_score=",
+     "optional": true,
+     "type": "bool"
+    }
+   ],
+   "returns": "PreparedStatement",
+   "role": "out",
+   "sig": "def prepare_ir(self, document: Mapping[str, JsonValue], *, concealed: ConcealedPolicy=..., native_score: bool=False) -> PreparedStatement"
+  },
+  "vdbc.Connection.rollback": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "def rollback(self) -> None"
+  },
+  "vdbc.Connection.target": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "def target(self) -> str"
+  },
+  "vdbc.Connection.unwrap": {
+   "kind": "member",
+   "params": [],
+   "returns": "Any",
+   "role": "out",
+   "sig": "def unwrap(self) -> Any"
+  },
+  "vdbc.CoverageRow": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class CoverageRow"
+  },
+  "vdbc.CoverageRow.calls": {
+   "kind": "member",
+   "role": "out",
+   "sig": "calls: Mapping[Literal['python', 'typescript', 'java'], str]"
+  },
+  "vdbc.CoverageRow.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "construct: str"
+  },
+  "vdbc.CoverageRow.index_sha256": {
+   "kind": "member",
+   "role": "out",
+   "sig": "index_sha256: str"
+  },
+  "vdbc.CoverageRow.index_source": {
+   "kind": "member",
+   "role": "out",
+   "sig": "index_source: str"
+  },
+  "vdbc.CoverageRow.pending": {
+   "kind": "member",
+   "role": "out",
+   "sig": "pending: Pending"
+  },
+  "vdbc.CoverageRow.reason": {
+   "kind": "member",
+   "role": "out",
+   "sig": "reason: str | None"
+  },
+  "vdbc.CoverageRow.reference": {
+   "kind": "member",
+   "role": "out",
+   "sig": "reference: str | None"
+  },
+  "vdbc.CoverageRow.status": {
+   "kind": "member",
+   "role": "out",
+   "sig": "status: CoverageStatus"
+  },
+  "vdbc.CoverageRow.vendor": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vendor: str"
+  },
+  "vdbc.CoverageStatus": {
+   "kind": "enum",
+   "literals": [
+    "CONCEALED",
+    "NATIVE",
+    "NOT_APPLICABLE",
+    "UNSUPPORTED"
+   ],
+   "role": "out",
+   "sig": "class CoverageStatus(enum.Enum)"
+  },
+  "vdbc.CoverageSummary": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class CoverageSummary"
+  },
+  "vdbc.CoverageSummary.by_status": {
+   "kind": "member",
+   "role": "out",
+   "sig": "by_status: Mapping[CoverageStatus, int]"
+  },
+  "vdbc.CoverageSummary.pending": {
+   "kind": "member",
+   "role": "out",
+   "sig": "pending: int"
+  },
+  "vdbc.CoverageSummary.rows": {
+   "kind": "member",
+   "role": "out",
+   "sig": "rows: int"
+  },
+  "vdbc.CoverageSummary.sha256": {
+   "kind": "member",
+   "role": "out",
+   "sig": "sha256: str"
+  },
+  "vdbc.CoverageSummary.source": {
+   "kind": "member",
+   "role": "out",
+   "sig": "source: str"
+  },
+  "vdbc.CoverageSummary.vendor": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vendor: str"
+  },
+  "vdbc.DataError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class DataError(DatabaseError)"
+  },
+  "vdbc.DatabaseError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class DatabaseError(Error)"
+  },
+  "vdbc.Diagnostic": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Diagnostic"
+  },
+  "vdbc.Diagnostic.code": {
+   "kind": "member",
+   "role": "out",
+   "sig": "code: str"
+  },
+  "vdbc.Diagnostic.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "construct: str | None"
+  },
+  "vdbc.Diagnostic.coverage": {
+   "kind": "member",
+   "role": "out",
+   "sig": "coverage: CoverageRow | None"
+  },
+  "vdbc.Diagnostic.detail": {
+   "kind": "member",
+   "role": "out",
+   "sig": "detail: str | None"
+  },
+  "vdbc.Diagnostic.ir_path": {
+   "kind": "member",
+   "role": "out",
+   "sig": "ir_path: str | None"
+  },
+  "vdbc.Diagnostic.message": {
+   "kind": "member",
+   "role": "out",
+   "sig": "message: str"
+  },
+  "vdbc.Diagnostic.range": {
+   "kind": "member",
+   "role": "out",
+   "sig": "range: SourceRange | None"
+  },
+  "vdbc.Diagnostic.severity": {
+   "kind": "member",
+   "role": "out",
+   "sig": "severity: Severity"
+  },
+  "vdbc.Diagnostic.source": {
+   "kind": "member",
+   "literals": [
+    "'binder'",
+    "'coverage'",
+    "'driver'",
+    "'linker'",
+    "'parser'",
+    "'planner'",
+    "'validator'",
+    "'vendor'"
+   ],
+   "role": "out",
+   "sig": "source: Literal['parser', 'linker', 'validator', 'coverage', 'planner', 'binder', 'driver', 'vendor']"
+  },
+  "vdbc.Diagnostic.statement_index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "statement_index: int | None"
+  },
+  "vdbc.Diagnostic.statement_label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "statement_label: str | None"
+  },
+  "vdbc.Diagnostic.to_ir_diagnostic": {
+   "kind": "member",
+   "params": [],
+   "returns": "dict[str, JsonValue]",
+   "role": "out",
+   "sig": "def to_ir_diagnostic(self) -> dict[str, JsonValue]"
+  },
+  "vdbc.Diagnostic.to_lsp_diagnostic": {
+   "kind": "member",
+   "params": [],
+   "returns": "dict[str, JsonValue]",
+   "role": "out",
+   "sig": "def to_lsp_diagnostic(self) -> dict[str, JsonValue]"
+  },
+  "vdbc.Diagnostic.vendor": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vendor: VendorDetail | None"
+  },
+  "vdbc.Driver": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Driver"
+  },
+  "vdbc.Driver.accepts": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "str"
+    }
+   ],
+   "returns": "bool",
+   "role": "out",
+   "sig": "def accepts(self, url: str) -> bool"
+  },
+  "vdbc.Driver.conformance": {
+   "kind": "member",
+   "params": [],
+   "returns": "Conformance",
+   "role": "out",
+   "sig": "def conformance(self) -> Conformance"
+  },
+  "vdbc.Driver.features": {
+   "kind": "member",
+   "params": [],
+   "returns": "DriverFeatures",
+   "role": "out",
+   "sig": "def features(self) -> DriverFeatures"
+  },
+  "vdbc.Driver.sdk": {
+   "kind": "member",
+   "params": [],
+   "returns": "SdkInfo",
+   "role": "out",
+   "sig": "def sdk(self) -> SdkInfo"
+  },
+  "vdbc.Driver.vdbc_version": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "def vdbc_version(self) -> str"
+  },
+  "vdbc.Driver.vecdsl_range": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "def vecdsl_range(self) -> str"
+  },
+  "vdbc.Driver.vendor": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "def vendor(self) -> str"
+  },
+  "vdbc.Driver.version": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "def version(self) -> str"
+  },
+  "vdbc.DriverFeatures": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class DriverFeatures"
+  },
+  "vdbc.DriverFeatures.async_style": {
+   "kind": "member",
+   "literals": [
+    "'executor'",
+    "'native'",
+    "'none'"
+   ],
+   "role": "out",
+   "sig": "async_style: Literal['native', 'executor', 'none']"
+  },
+  "vdbc.DriverFeatures.cancel": {
+   "kind": "member",
+   "role": "out",
+   "sig": "cancel: bool"
+  },
+  "vdbc.DriverFeatures.native_score": {
+   "kind": "member",
+   "role": "out",
+   "sig": "native_score: bool"
+  },
+  "vdbc.DriverFeatures.session_settings": {
+   "kind": "member",
+   "role": "out",
+   "sig": "session_settings: Sequence[str]"
+  },
+  "vdbc.DriverFeatures.streaming": {
+   "kind": "member",
+   "role": "out",
+   "sig": "streaming: bool"
+  },
+  "vdbc.DriverFeatures.timeout": {
+   "kind": "member",
+   "literals": [
+    "'core'",
+    "'vendor'"
+   ],
+   "role": "out",
+   "sig": "timeout: Literal['vendor', 'core']"
+  },
+  "vdbc.DriverFeatures.transactions": {
+   "kind": "member",
+   "literals": [
+    "'connection'",
+    "'none'"
+   ],
+   "role": "out",
+   "sig": "transactions: Literal['none', 'connection']"
+  },
+  "vdbc.DriverFeatures.windowed_totals": {
+   "kind": "member",
+   "role": "out",
+   "sig": "windowed_totals: bool"
+  },
+  "vdbc.DriverInternalError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class DriverInternalError(InternalError)"
+  },
+  "vdbc.Error": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Error(Exception)"
+  },
+  "vdbc.Error.category": {
+   "kind": "member",
+   "literals": [
+    "'binding'",
+    "'capability'",
+    "'connection'",
+    "'internal'",
+    "'parse'",
+    "'state'",
+    "'timeout'",
+    "'validation'",
+    "'vendor'"
+   ],
+   "role": "out",
+   "sig": "category: Literal['parse', 'validation', 'capability', 'binding', 'vendor', 'connection', 'timeout', 'state', 'internal']"
+  },
+  "vdbc.Error.code": {
+   "kind": "member",
+   "role": "out",
+   "sig": "code: str"
+  },
+  "vdbc.Error.diagnostics": {
+   "kind": "member",
+   "role": "out",
+   "sig": "diagnostics: Sequence[Diagnostic]"
+  },
+  "vdbc.Error.transient": {
+   "kind": "member",
+   "role": "out",
+   "sig": "transient: bool"
+  },
+  "vdbc.Event": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Event"
+  },
+  "vdbc.Event.cache": {
+   "kind": "member",
+   "role": "out",
+   "sig": "cache: Literal['hit', 'miss', 'aot'] | None"
+  },
+  "vdbc.Event.calls": {
+   "kind": "member",
+   "role": "out",
+   "sig": "calls: Sequence[str]"
+  },
+  "vdbc.Event.codes": {
+   "kind": "member",
+   "role": "out",
+   "sig": "codes: Sequence[str]"
+  },
+  "vdbc.Event.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "construct: str | None"
+  },
+  "vdbc.Event.driver": {
+   "kind": "member",
+   "role": "out",
+   "sig": "driver: str | None"
+  },
+  "vdbc.Event.driver_version": {
+   "kind": "member",
+   "role": "out",
+   "sig": "driver_version: str | None"
+  },
+  "vdbc.Event.duration_ms": {
+   "kind": "member",
+   "role": "out",
+   "sig": "duration_ms: float | None"
+  },
+  "vdbc.Event.kind": {
+   "kind": "member",
+   "role": "out",
+   "sig": "kind: ResultKind | None"
+  },
+  "vdbc.Event.label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "label: str | None"
+  },
+  "vdbc.Event.name": {
+   "kind": "member",
+   "literals": [
+    "'connection.close'",
+    "'connection.open'",
+    "'error'",
+    "'execute.start'",
+    "'prepare.end'",
+    "'prepare.start'",
+    "'statement.end'",
+    "'toolchain.exit'",
+    "'toolchain.start'"
+   ],
+   "role": "out",
+   "sig": "name: Literal['prepare.start', 'prepare.end', 'execute.start', 'statement.end', 'error', 'connection.open', 'connection.close', 'toolchain.start', 'toolchain.exit']"
+  },
+  "vdbc.Event.outcome": {
+   "kind": "member",
+   "role": "out",
+   "sig": "outcome: Literal['ok', 'failed', 'skipped', 'refused'] | None"
+  },
+  "vdbc.Event.program_sha256": {
+   "kind": "member",
+   "role": "out",
+   "sig": "program_sha256: str | None"
+  },
+  "vdbc.Event.program_text": {
+   "kind": "member",
+   "role": "out",
+   "sig": "program_text: str | None"
+  },
+  "vdbc.Event.provenance": {
+   "kind": "member",
+   "role": "out",
+   "sig": "provenance: Mapping[str, int] | None"
+  },
+  "vdbc.Event.size": {
+   "kind": "member",
+   "role": "out",
+   "sig": "size: int | None"
+  },
+  "vdbc.Event.statement_index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "statement_index: int | None"
+  },
+  "vdbc.Event.target": {
+   "kind": "member",
+   "role": "out",
+   "sig": "target: str"
+  },
+  "vdbc.Event.timestamp_ns": {
+   "kind": "member",
+   "role": "out",
+   "sig": "timestamp_ns: int"
+  },
+  "vdbc.Event.transient": {
+   "kind": "member",
+   "role": "out",
+   "sig": "transient: bool | None"
+  },
+  "vdbc.Event.vendor_error_code": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vendor_error_code: str | None"
+  },
+  "vdbc.Event.vendor_error_type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vendor_error_type: str | None"
+  },
+  "vdbc.ExecutionEntry": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ExecutionEntry"
+  },
+  "vdbc.ExecutionEntry.error": {
+   "kind": "member",
+   "role": "out",
+   "sig": "error: Error | None"
+  },
+  "vdbc.ExecutionEntry.failed": {
+   "kind": "member",
+   "params": [],
+   "returns": "bool",
+   "role": "out",
+   "sig": "def failed(self) -> bool"
+  },
+  "vdbc.ExecutionEntry.index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "index: int"
+  },
+  "vdbc.ExecutionEntry.label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "label: str | None"
+  },
+  "vdbc.ExecutionEntry.result": {
+   "kind": "member",
+   "role": "out",
+   "sig": "result: StatementResult | None"
+  },
+  "vdbc.ExecutionError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ExecutionError(Error)"
+  },
+  "vdbc.ExecutionError.completed": {
+   "kind": "member",
+   "role": "out",
+   "sig": "completed: Sequence[StatementResult]"
+  },
+  "vdbc.ExecutionError.failed_index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "failed_index: int"
+  },
+  "vdbc.ExecutionError.failed_label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "failed_label: str | None"
+  },
+  "vdbc.ExecutionResult": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ExecutionResult"
+  },
+  "vdbc.ExecutionResult.__getitem__": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "selector",
+     "optional": false,
+     "type": "str | int"
+    }
+   ],
+   "returns": "StatementResult",
+   "role": "out",
+   "sig": "def __getitem__(self, selector: str | int) -> StatementResult"
+  },
+  "vdbc.ExecutionResult.__iter__": {
+   "kind": "member",
+   "params": [],
+   "returns": "Iterator[StatementResult]",
+   "role": "out",
+   "sig": "def __iter__(self) -> Iterator[StatementResult]"
+  },
+  "vdbc.ExecutionResult.entries": {
+   "kind": "member",
+   "params": [],
+   "returns": "list[ExecutionEntry]",
+   "role": "out",
+   "sig": "def entries(self) -> list[ExecutionEntry]"
+  },
+  "vdbc.ExecutionResult.next_result": {
+   "kind": "member",
+   "params": [],
+   "returns": "StatementResult | None",
+   "role": "out",
+   "sig": "def next_result(self) -> StatementResult | None"
+  },
+  "vdbc.ExecutionResult.results": {
+   "kind": "member",
+   "params": [],
+   "returns": "list[StatementResult]",
+   "role": "out",
+   "sig": "def results(self) -> list[StatementResult]"
+  },
+  "vdbc.Group": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Group"
+  },
+  "vdbc.Group.hits": {
+   "kind": "member",
+   "role": "out",
+   "sig": "hits: Sequence[Hit]"
+  },
+  "vdbc.Group.value": {
+   "kind": "member",
+   "role": "out",
+   "sig": "value: JsonValue"
+  },
+  "vdbc.Hit": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Hit"
+  },
+  "vdbc.Hit.explanation": {
+   "kind": "member",
+   "role": "out",
+   "sig": "explanation: JsonValue"
+  },
+  "vdbc.Hit.fields": {
+   "kind": "member",
+   "role": "out",
+   "sig": "fields: Mapping[str, JsonValue]"
+  },
+  "vdbc.Hit.highlight": {
+   "kind": "member",
+   "role": "out",
+   "sig": "highlight: JsonValue"
+  },
+  "vdbc.Hit.key": {
+   "kind": "member",
+   "role": "out",
+   "sig": "key: str | int"
+  },
+  "vdbc.Hit.key_field": {
+   "kind": "member",
+   "role": "out",
+   "sig": "key_field: str"
+  },
+  "vdbc.Hit.native_score": {
+   "kind": "member",
+   "role": "out",
+   "sig": "native_score: float | None"
+  },
+  "vdbc.Hit.score": {
+   "kind": "member",
+   "role": "out",
+   "sig": "score: float | None"
+  },
+  "vdbc.Hit.vectors": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vectors: Mapping[str, Sequence[float]] | None"
+  },
+  "vdbc.IntegrityError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class IntegrityError(DatabaseError)"
+  },
+  "vdbc.InterfaceError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class InterfaceError(Error)"
+  },
+  "vdbc.InternalError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class InternalError(DatabaseError)"
+  },
+  "vdbc.JsonLinesRecorder": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class JsonLinesRecorder(Listener)"
+  },
+  "vdbc.JsonLinesRecorder.__init__": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "path",
+     "optional": false,
+     "type": "str | os.PathLike[str]"
+    },
+    {
+     "name": "include_program_text",
+     "optional": true,
+     "type": "bool"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def __init__(self, path: str | os.PathLike[str], include_program_text: bool=False) -> None"
+  },
+  "vdbc.JsonLinesRecorder.on_event": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "Event"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def on_event(self, event: Event) -> None"
+  },
+  "vdbc.JsonLinesRecorder.path": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "@property def path(self) -> str"
+  },
+  "vdbc.JsonValue": {
+   "kind": "alias",
+   "role": "in",
+   "sig": "JsonValue = Any"
+  },
+  "vdbc.Listener": {
+   "kind": "class",
+   "role": "in",
+   "sig": "class Listener"
+  },
+  "vdbc.Listener.include_program_text": {
+   "kind": "member",
+   "role": "in",
+   "sig": "include_program_text: bool"
+  },
+  "vdbc.Listener.on_event": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "event",
+     "optional": false,
+     "type": "Event"
+    }
+   ],
+   "returns": "None",
+   "role": "in",
+   "sig": "def on_event(self, event: Event) -> None"
+  },
+  "vdbc.NotSupportedError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class NotSupportedError(DatabaseError)"
+  },
+  "vdbc.OnError": {
+   "kind": "enum",
+   "literals": [
+    "CONTINUE",
+    "STOP"
+   ],
+   "role": "out",
+   "sig": "class OnError(enum.Enum)"
+  },
+  "vdbc.OperationalError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class OperationalError(DatabaseError)"
+  },
+  "vdbc.ParamType": {
+   "kind": "enum",
+   "literals": [
+    "BOOL",
+    "FLOAT",
+    "INT",
+    "JSON",
+    "MULTI_VECTOR",
+    "RECORDS",
+    "SPARSE_VECTOR",
+    "STRING_LIST",
+    "TEXT",
+    "VECTOR"
+   ],
+   "role": "out",
+   "sig": "class ParamType(enum.Enum)"
+  },
+  "vdbc.ParameterInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ParameterInfo"
+  },
+  "vdbc.ParameterInfo.default": {
+   "kind": "member",
+   "role": "out",
+   "sig": "default: JsonValue"
+  },
+  "vdbc.ParameterInfo.has_default": {
+   "kind": "member",
+   "role": "out",
+   "sig": "has_default: bool"
+  },
+  "vdbc.ParameterInfo.name": {
+   "kind": "member",
+   "role": "out",
+   "sig": "name: str"
+  },
+  "vdbc.ParameterInfo.type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "type: ParamType"
+  },
+  "vdbc.Pending": {
+   "kind": "enum",
+   "literals": [
+    "CONSTRUCT",
+    "NONE",
+    "PART"
+   ],
+   "role": "out",
+   "sig": "class Pending(enum.Enum)"
+  },
+  "vdbc.PrepareError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class PrepareError(ProgrammingError)"
+  },
+  "vdbc.PreparedProgram": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class PreparedProgram"
+  },
+  "vdbc.PreparedProgram.columns": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "selector",
+     "optional": false,
+     "type": "str | int"
+    }
+   ],
+   "returns": "list[ColumnInfo]",
+   "role": "out",
+   "sig": "def columns(self, selector: str | int) -> list[ColumnInfo]"
+  },
+  "vdbc.PreparedProgram.diagnostics": {
+   "kind": "member",
+   "params": [],
+   "returns": "list[Diagnostic]",
+   "role": "out",
+   "sig": "def diagnostics(self) -> list[Diagnostic]"
+  },
+  "vdbc.PreparedProgram.ir": {
+   "kind": "member",
+   "params": [],
+   "returns": "dict[str, JsonValue]",
+   "role": "out",
+   "sig": "def ir(self) -> dict[str, JsonValue]"
+  },
+  "vdbc.PreparedProgram.parameters": {
+   "kind": "member",
+   "params": [],
+   "returns": "list[ParameterInfo]",
+   "role": "out",
+   "sig": "def parameters(self) -> list[ParameterInfo]"
+  },
+  "vdbc.PreparedProgram.report": {
+   "kind": "member",
+   "params": [],
+   "returns": "ProgramReport",
+   "role": "out",
+   "sig": "def report(self) -> ProgramReport"
+  },
+  "vdbc.PreparedProgram.statement": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "selector",
+     "optional": false,
+     "type": "str | int"
+    }
+   ],
+   "returns": "StatementInfo",
+   "role": "out",
+   "sig": "def statement(self, selector: str | int) -> StatementInfo"
+  },
+  "vdbc.PreparedProgram.statements": {
+   "kind": "member",
+   "params": [],
+   "returns": "list[StatementInfo]",
+   "role": "out",
+   "sig": "def statements(self) -> list[StatementInfo]"
+  },
+  "vdbc.PreparedProgram.target": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "@property def target(self) -> str"
+  },
+  "vdbc.PreparedProgram.text": {
+   "kind": "member",
+   "params": [],
+   "returns": "str | None",
+   "role": "out",
+   "sig": "@property def text(self) -> str | None"
+  },
+  "vdbc.PreparedStatement": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class PreparedStatement(PreparedProgram)"
+  },
+  "vdbc.PreparedStatement.__enter__": {
+   "kind": "member",
+   "params": [],
+   "returns": "PreparedStatement",
+   "role": "out",
+   "sig": "def __enter__(self) -> PreparedStatement"
+  },
+  "vdbc.PreparedStatement.__exit__": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "exc_type",
+     "optional": false,
+     "type": "type[BaseException] | None"
+    },
+    {
+     "name": "exc",
+     "optional": false,
+     "type": "BaseException | None"
+    },
+    {
+     "name": "tb",
+     "optional": false,
+     "type": "TracebackType | None"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def __exit__(self, exc_type: type[BaseException] | None, exc: BaseException | None, tb: TracebackType | None) -> None"
+  },
+  "vdbc.PreparedStatement.bind": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "name",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "value",
+     "optional": false,
+     "type": "Any"
+    }
+   ],
+   "returns": "PreparedStatement",
+   "role": "out",
+   "sig": "def bind(self, name: str, value: Any) -> PreparedStatement"
+  },
+  "vdbc.PreparedStatement.bind_all": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "parameters",
+     "optional": false,
+     "type": "Mapping[str, Any]"
+    }
+   ],
+   "returns": "PreparedStatement",
+   "role": "out",
+   "sig": "def bind_all(self, parameters: Mapping[str, Any]) -> PreparedStatement"
+  },
+  "vdbc.PreparedStatement.cancel": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "def cancel(self) -> None"
+  },
+  "vdbc.PreparedStatement.clear_bindings": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "def clear_bindings(self) -> None"
+  },
+  "vdbc.PreparedStatement.close": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "def close(self) -> None"
+  },
+  "vdbc.PreparedStatement.execute": {
+   "kind": "member",
+   "role": "out",
+   "sig": "def execute(self, statement: None=None, parameters: Mapping[str, Any] | None=None, *, on_error: OnError=...) -> ExecutionResult | def execute(self, statement: str | int, parameters: Mapping[str, Any] | None=None, *, on_error: OnError=...) -> StatementResult"
+  },
+  "vdbc.PreparedStatement.set_max_rows": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "rows",
+     "optional": false,
+     "type": "int | None"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def set_max_rows(self, rows: int | None) -> None"
+  },
+  "vdbc.PreparedStatement.set_timeout": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "milliseconds",
+     "optional": false,
+     "type": "int | None"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def set_timeout(self, milliseconds: int | None) -> None"
+  },
+  "vdbc.ProgramReport": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ProgramReport"
+  },
+  "vdbc.ProgramReport.diagnostics": {
+   "kind": "member",
+   "role": "out",
+   "sig": "diagnostics: Sequence[Diagnostic]"
+  },
+  "vdbc.ProgramReport.runnable": {
+   "kind": "member",
+   "role": "out",
+   "sig": "runnable: bool"
+  },
+  "vdbc.ProgramReport.statements": {
+   "kind": "member",
+   "role": "out",
+   "sig": "statements: Sequence[StatementReport]"
+  },
+  "vdbc.ProgramReport.target": {
+   "kind": "member",
+   "role": "out",
+   "sig": "target: str"
+  },
+  "vdbc.ProgrammingError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ProgrammingError(DatabaseError)"
+  },
+  "vdbc.ProvenanceEntry": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ProvenanceEntry"
+  },
+  "vdbc.ProvenanceEntry.calls": {
+   "kind": "member",
+   "role": "out",
+   "sig": "calls: Mapping[Literal['python', 'typescript', 'java'], str]"
+  },
+  "vdbc.ProvenanceEntry.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "construct: str"
+  },
+  "vdbc.ProvenanceEntry.coverage": {
+   "kind": "member",
+   "role": "out",
+   "sig": "coverage: CoverageRow"
+  },
+  "vdbc.ProvenanceEntry.ir_path": {
+   "kind": "member",
+   "role": "out",
+   "sig": "ir_path: str"
+  },
+  "vdbc.ProvenanceEntry.pending": {
+   "kind": "member",
+   "role": "out",
+   "sig": "pending: Pending"
+  },
+  "vdbc.ProvenanceEntry.range": {
+   "kind": "member",
+   "role": "out",
+   "sig": "range: SourceRange | None"
+  },
+  "vdbc.ProvenanceEntry.reason": {
+   "kind": "member",
+   "role": "out",
+   "sig": "reason: str | None"
+  },
+  "vdbc.ProvenanceEntry.reference": {
+   "kind": "member",
+   "role": "out",
+   "sig": "reference: str | None"
+  },
+  "vdbc.ProvenanceEntry.status": {
+   "kind": "member",
+   "role": "out",
+   "sig": "status: CoverageStatus"
+  },
+  "vdbc.RECORDER_FORMAT": {
+   "kind": "variable",
+   "role": "out",
+   "sig": "RECORDER_FORMAT: int"
+  },
+  "vdbc.ResultKind": {
+   "kind": "enum",
+   "literals": [
+    "BATCH",
+    "COUNT",
+    "DONE",
+    "ROWS",
+    "SKIPPED",
+    "VALUE"
+   ],
+   "role": "out",
+   "sig": "class ResultKind(enum.Enum)"
+  },
+  "vdbc.ResultSet": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ResultSet"
+  },
+  "vdbc.ResultSet.__iter__": {
+   "kind": "member",
+   "params": [],
+   "returns": "Iterator[Hit]",
+   "role": "out",
+   "sig": "def __iter__(self) -> Iterator[Hit]"
+  },
+  "vdbc.ResultSet.aggregations": {
+   "kind": "member",
+   "params": [],
+   "returns": "Mapping[str, JsonValue] | None",
+   "role": "out",
+   "sig": "def aggregations(self) -> Mapping[str, JsonValue] | None"
+  },
+  "vdbc.ResultSet.close": {
+   "kind": "member",
+   "params": [],
+   "returns": "None",
+   "role": "out",
+   "sig": "def close(self) -> None"
+  },
+  "vdbc.ResultSet.columns": {
+   "kind": "member",
+   "params": [],
+   "returns": "list[ColumnInfo]",
+   "role": "out",
+   "sig": "def columns(self) -> list[ColumnInfo]"
+  },
+  "vdbc.ResultSet.fetch_all": {
+   "kind": "member",
+   "params": [],
+   "returns": "list[Hit]",
+   "role": "out",
+   "sig": "def fetch_all(self) -> list[Hit]"
+  },
+  "vdbc.ResultSet.fetch_many": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "size",
+     "optional": true,
+     "type": "int | None"
+    }
+   ],
+   "returns": "list[Hit]",
+   "role": "out",
+   "sig": "def fetch_many(self, size: int | None=None) -> list[Hit]"
+  },
+  "vdbc.ResultSet.fetch_size": {
+   "kind": "member",
+   "role": "out",
+   "sig": "fetch_size: int"
+  },
+  "vdbc.ResultSet.groups": {
+   "kind": "member",
+   "params": [],
+   "returns": "list[Group] | None",
+   "role": "out",
+   "sig": "def groups(self) -> list[Group] | None"
+  },
+  "vdbc.ResultSet.next": {
+   "kind": "member",
+   "params": [],
+   "returns": "Hit | None",
+   "role": "out",
+   "sig": "def next(self) -> Hit | None"
+  },
+  "vdbc.ResultSet.row_count": {
+   "kind": "member",
+   "params": [],
+   "returns": "int",
+   "role": "out",
+   "sig": "def row_count(self) -> int"
+  },
+  "vdbc.ResultSet.score_info": {
+   "kind": "member",
+   "params": [],
+   "returns": "ScoreInfo",
+   "role": "out",
+   "sig": "def score_info(self) -> ScoreInfo"
+  },
+  "vdbc.ResultSet.total": {
+   "kind": "member",
+   "params": [],
+   "returns": "int | None",
+   "role": "out",
+   "sig": "def total(self) -> int | None"
+  },
+  "vdbc.ScoreInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ScoreInfo"
+  },
+  "vdbc.ScoreInfo.form": {
+   "kind": "member",
+   "role": "out",
+   "sig": "form: Literal['similarity', 'native'] | None"
+  },
+  "vdbc.ScoreInfo.higher_is_better": {
+   "kind": "member",
+   "role": "out",
+   "sig": "higher_is_better: bool | None"
+  },
+  "vdbc.ScoreInfo.metric": {
+   "kind": "member",
+   "role": "out",
+   "sig": "metric: str | None"
+  },
+  "vdbc.ScoreInfo.range": {
+   "kind": "member",
+   "role": "out",
+   "sig": "range: tuple[float | None, float | None] | None"
+  },
+  "vdbc.SdkInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class SdkInfo"
+  },
+  "vdbc.SdkInfo.installed": {
+   "kind": "member",
+   "role": "out",
+   "sig": "installed: str | None"
+  },
+  "vdbc.SdkInfo.package": {
+   "kind": "member",
+   "role": "out",
+   "sig": "package: str"
+  },
+  "vdbc.SdkInfo.supported": {
+   "kind": "member",
+   "role": "out",
+   "sig": "supported: str"
+  },
+  "vdbc.Severity": {
+   "kind": "enum",
+   "literals": [
+    "ERROR",
+    "INFORMATION",
+    "WARNING"
+   ],
+   "role": "out",
+   "sig": "class Severity(enum.Enum)"
+  },
+  "vdbc.SourceRange": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class SourceRange"
+  },
+  "vdbc.SourceRange.column": {
+   "kind": "member",
+   "role": "out",
+   "sig": "column: int"
+  },
+  "vdbc.SourceRange.end_column": {
+   "kind": "member",
+   "role": "out",
+   "sig": "end_column: int"
+  },
+  "vdbc.SourceRange.end_line": {
+   "kind": "member",
+   "role": "out",
+   "sig": "end_line: int"
+  },
+  "vdbc.SourceRange.length": {
+   "kind": "member",
+   "role": "out",
+   "sig": "length: int"
+  },
+  "vdbc.SourceRange.line": {
+   "kind": "member",
+   "role": "out",
+   "sig": "line: int"
+  },
+  "vdbc.SourceRange.offset": {
+   "kind": "member",
+   "role": "out",
+   "sig": "offset: int"
+  },
+  "vdbc.SparseVector": {
+   "kind": "class",
+   "role": "in",
+   "sig": "class SparseVector"
+  },
+  "vdbc.SparseVector.__init__": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "indices",
+     "optional": false,
+     "type": "Sequence[int]"
+    },
+    {
+     "name": "values",
+     "optional": false,
+     "type": "Sequence[float]"
+    }
+   ],
+   "returns": "None",
+   "role": "in",
+   "sig": "def __init__(self, indices: Sequence[int], values: Sequence[float]) -> None"
+  },
+  "vdbc.SparseVector.indices": {
+   "kind": "member",
+   "role": "in",
+   "sig": "indices: Sequence[int]"
+  },
+  "vdbc.SparseVector.values": {
+   "kind": "member",
+   "role": "in",
+   "sig": "values: Sequence[float]"
+  },
+  "vdbc.StateError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class StateError(InterfaceError)"
+  },
+  "vdbc.StatementInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class StatementInfo"
+  },
+  "vdbc.StatementInfo.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "construct: str"
+  },
+  "vdbc.StatementInfo.findings": {
+   "kind": "member",
+   "role": "out",
+   "sig": "findings: Sequence[Diagnostic]"
+  },
+  "vdbc.StatementInfo.index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "index: int"
+  },
+  "vdbc.StatementInfo.kind": {
+   "kind": "member",
+   "role": "out",
+   "sig": "kind: ResultKind"
+  },
+  "vdbc.StatementInfo.label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "label: str | None"
+  },
+  "vdbc.StatementInfo.parameters": {
+   "kind": "member",
+   "role": "out",
+   "sig": "parameters: Sequence[str]"
+  },
+  "vdbc.StatementInfo.provenance": {
+   "kind": "member",
+   "role": "out",
+   "sig": "provenance: Sequence[ProvenanceEntry]"
+  },
+  "vdbc.StatementReport": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class StatementReport"
+  },
+  "vdbc.StatementReport.concealed": {
+   "kind": "member",
+   "role": "out",
+   "sig": "concealed: Sequence[CoverageRow]"
+  },
+  "vdbc.StatementReport.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "construct: str"
+  },
+  "vdbc.StatementReport.diagnostics": {
+   "kind": "member",
+   "role": "out",
+   "sig": "diagnostics: Sequence[Diagnostic]"
+  },
+  "vdbc.StatementReport.index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "index: int"
+  },
+  "vdbc.StatementReport.label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "label: str | None"
+  },
+  "vdbc.StatementReport.native": {
+   "kind": "member",
+   "role": "out",
+   "sig": "native: Sequence[CoverageRow]"
+  },
+  "vdbc.StatementReport.not_applicable": {
+   "kind": "member",
+   "role": "out",
+   "sig": "not_applicable: Sequence[CoverageRow]"
+  },
+  "vdbc.StatementReport.pending": {
+   "kind": "member",
+   "role": "out",
+   "sig": "pending: Sequence[CoverageRow]"
+  },
+  "vdbc.StatementReport.runnable": {
+   "kind": "member",
+   "role": "out",
+   "sig": "runnable: bool"
+  },
+  "vdbc.StatementReport.unsupported": {
+   "kind": "member",
+   "role": "out",
+   "sig": "unsupported: Sequence[CoverageRow]"
+  },
+  "vdbc.StatementResult": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class StatementResult"
+  },
+  "vdbc.StatementResult.applied": {
+   "kind": "member",
+   "params": [],
+   "returns": "bool | None",
+   "role": "out",
+   "sig": "def applied(self) -> bool | None"
+  },
+  "vdbc.StatementResult.construct": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "@property def construct(self) -> str"
+  },
+  "vdbc.StatementResult.count": {
+   "kind": "member",
+   "params": [],
+   "returns": "int",
+   "role": "out",
+   "sig": "def count(self) -> int"
+  },
+  "vdbc.StatementResult.counts": {
+   "kind": "member",
+   "params": [],
+   "returns": "Mapping[str, int]",
+   "role": "out",
+   "sig": "def counts(self) -> Mapping[str, int]"
+  },
+  "vdbc.StatementResult.details": {
+   "kind": "member",
+   "params": [],
+   "returns": "Mapping[str, JsonValue]",
+   "role": "out",
+   "sig": "def details(self) -> Mapping[str, JsonValue]"
+  },
+  "vdbc.StatementResult.elapsed_ms": {
+   "kind": "member",
+   "params": [],
+   "returns": "float",
+   "role": "out",
+   "sig": "@property def elapsed_ms(self) -> float"
+  },
+  "vdbc.StatementResult.generated_keys": {
+   "kind": "member",
+   "params": [],
+   "returns": "Sequence[str | int]",
+   "role": "out",
+   "sig": "def generated_keys(self) -> Sequence[str | int]"
+  },
+  "vdbc.StatementResult.index": {
+   "kind": "member",
+   "params": [],
+   "returns": "int",
+   "role": "out",
+   "sig": "@property def index(self) -> int"
+  },
+  "vdbc.StatementResult.items": {
+   "kind": "member",
+   "params": [],
+   "returns": "Sequence[StatementResult]",
+   "role": "out",
+   "sig": "def items(self) -> Sequence[StatementResult]"
+  },
+  "vdbc.StatementResult.kind": {
+   "kind": "member",
+   "params": [],
+   "returns": "ResultKind",
+   "role": "out",
+   "sig": "@property def kind(self) -> ResultKind"
+  },
+  "vdbc.StatementResult.label": {
+   "kind": "member",
+   "params": [],
+   "returns": "str | None",
+   "role": "out",
+   "sig": "@property def label(self) -> str | None"
+  },
+  "vdbc.StatementResult.provenance": {
+   "kind": "member",
+   "params": [],
+   "returns": "Sequence[ProvenanceEntry]",
+   "role": "out",
+   "sig": "@property def provenance(self) -> Sequence[ProvenanceEntry]"
+  },
+  "vdbc.StatementResult.rows": {
+   "kind": "member",
+   "params": [],
+   "returns": "ResultSet",
+   "role": "out",
+   "sig": "def rows(self) -> ResultSet"
+  },
+  "vdbc.StatementResult.skipped_reason": {
+   "kind": "member",
+   "params": [],
+   "returns": "str",
+   "role": "out",
+   "sig": "def skipped_reason(self) -> str"
+  },
+  "vdbc.StatementResult.value": {
+   "kind": "member",
+   "params": [],
+   "returns": "JsonValue",
+   "role": "out",
+   "sig": "def value(self) -> JsonValue"
+  },
+  "vdbc.ToolchainOptions": {
+   "kind": "class",
+   "role": "in",
+   "sig": "class ToolchainOptions"
+  },
+  "vdbc.ToolchainOptions.__init__": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "command=",
+     "optional": true,
+     "type": "Sequence[str] | None"
+    },
+    {
+     "name": "start_timeout_ms=",
+     "optional": true,
+     "type": "int"
+    },
+    {
+     "name": "cache_dir=",
+     "optional": true,
+     "type": "str | None"
+    },
+    {
+     "name": "aot_dir=",
+     "optional": true,
+     "type": "str | None"
+    }
+   ],
+   "returns": "None",
+   "role": "in",
+   "sig": "def __init__(self, *, command: Sequence[str] | None=None, start_timeout_ms: int=..., cache_dir: str | None=None, aot_dir: str | None=None) -> None"
+  },
+  "vdbc.ToolchainOptions.aot_dir": {
+   "kind": "member",
+   "role": "in",
+   "sig": "aot_dir: str | None"
+  },
+  "vdbc.ToolchainOptions.cache_dir": {
+   "kind": "member",
+   "role": "in",
+   "sig": "cache_dir: str | None"
+  },
+  "vdbc.ToolchainOptions.command": {
+   "kind": "member",
+   "role": "in",
+   "sig": "command: Sequence[str] | None"
+  },
+  "vdbc.ToolchainOptions.start_timeout_ms": {
+   "kind": "member",
+   "role": "in",
+   "sig": "start_timeout_ms: int"
+  },
+  "vdbc.VdbcConnectionError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class VdbcConnectionError(OperationalError)"
+  },
+  "vdbc.VdbcTimeoutError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class VdbcTimeoutError(OperationalError)"
+  },
+  "vdbc.VendorConflictError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class VendorConflictError(IntegrityError)"
+  },
+  "vdbc.VendorDetail": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class VendorDetail"
+  },
+  "vdbc.VendorDetail.code": {
+   "kind": "member",
+   "role": "out",
+   "sig": "code: str | None"
+  },
+  "vdbc.VendorDetail.exception_type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "exception_type: str"
+  },
+  "vdbc.VendorDetail.message": {
+   "kind": "member",
+   "role": "out",
+   "sig": "message: str"
+  },
+  "vdbc.VendorError": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class VendorError(DatabaseError)"
+  },
+  "vdbc.Versions": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Versions"
+  },
+  "vdbc.Versions.core": {
+   "kind": "member",
+   "role": "out",
+   "sig": "core: str"
+  },
+  "vdbc.Versions.driver": {
+   "kind": "member",
+   "role": "out",
+   "sig": "driver: str | None"
+  },
+  "vdbc.Versions.host": {
+   "kind": "member",
+   "role": "out",
+   "sig": "host: str"
+  },
+  "vdbc.Versions.ir": {
+   "kind": "member",
+   "role": "out",
+   "sig": "ir: str"
+  },
+  "vdbc.Versions.sdk": {
+   "kind": "member",
+   "role": "out",
+   "sig": "sdk: SdkInfo | None"
+  },
+  "vdbc.Versions.server": {
+   "kind": "member",
+   "role": "out",
+   "sig": "server: str | None"
+  },
+  "vdbc.Versions.toolchain": {
+   "kind": "member",
+   "role": "out",
+   "sig": "toolchain: str"
+  },
+  "vdbc.Versions.vdbc": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vdbc: str"
+  },
+  "vdbc.Versions.vecdsl_range": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vecdsl_range: str"
+  },
+  "vdbc.Warning": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class Warning(Exception)"
+  },
+  "vdbc.add_listener": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "listener",
+     "optional": false,
+     "type": "Listener"
+    }
+   ],
+   "returns": "None",
+   "role": "out",
+   "sig": "def add_listener(listener: Listener) -> None"
+  },
+  "vdbc.capabilities": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "target",
+     "optional": false,
+     "type": "str"
+    }
+   ],
+   "returns": "Capabilities",
+   "role": "out",
+   "sig": "def capabilities(target: str) -> Capabilities"
+  },
+  "vdbc.connect": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "options=",
+     "optional": true,
+     "type": "Mapping[str, Any] | None"
+    },
+    {
+     "name": "env=",
+     "optional": true,
+     "type": "Callable[[str], str | None] | None"
+    },
+    {
+     "name": "toolchain=",
+     "optional": true,
+     "type": "ToolchainOptions | None"
+    }
+   ],
+   "returns": "Connection",
+   "role": "out",
+   "sig": "def connect(url: str, *, options: Mapping[str, Any] | None=None, env: Callable[[str], str | None] | None=None, toolchain: ToolchainOptions | None=None) -> Connection"
+  },
+  "vdbc.driver": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "vendor",
+     "optional": false,
+     "type": "str"
+    }
+   ],
+   "returns": "Driver",
+   "role": "out",
+   "sig": "def driver(vendor: str) -> Driver"
+  },
+  "vdbc.drivers": {
+   "kind": "function",
+   "params": [],
+   "returns": "list[Driver]",
+   "role": "out",
+   "sig": "def drivers() -> list[Driver]"
+  },
+  "vdbc.paramstyle": {
+   "kind": "variable",
+   "literals": [
+    "'named'"
+   ],
+   "role": "out",
+   "sig": "paramstyle: Literal['named']"
+  },
+  "vdbc.prepare": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "text",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "toolchain=",
+     "optional": true,
+     "type": "ToolchainOptions | None"
+    }
+   ],
+   "returns": "PreparedProgram",
+   "role": "out",
+   "sig": "def prepare(text: str, target: str, *, toolchain: ToolchainOptions | None=None) -> PreparedProgram"
+  },
+  "vdbc.prepare_ir": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "document",
+     "optional": false,
+     "type": "Mapping[str, JsonValue]"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "toolchain=",
+     "optional": true,
+     "type": "ToolchainOptions | None"
+    }
+   ],
+   "returns": "PreparedProgram",
+   "role": "out",
+   "sig": "def prepare_ir(document: Mapping[str, JsonValue], target: str, *, toolchain: ToolchainOptions | None=None) -> PreparedProgram"
+  },
+  "vdbc.threadsafety": {
+   "kind": "variable",
+   "literals": [
+    "1"
+   ],
+   "role": "out",
+   "sig": "threadsafety: Literal[1]"
+  },
+  "vdbc.wrap": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "client",
+     "optional": false,
+     "type": "Any"
+    },
+    {
+     "name": "target",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "options=",
+     "optional": true,
+     "type": "Mapping[str, Any] | None"
+    },
+    {
+     "name": "env=",
+     "optional": true,
+     "type": "Callable[[str], str | None] | None"
+    },
+    {
+     "name": "toolchain=",
+     "optional": true,
+     "type": "ToolchainOptions | None"
+    }
+   ],
+   "returns": "Connection",
+   "role": "out",
+   "sig": "def wrap(client: Any, target: str, *, options: Mapping[str, Any] | None=None, env: Callable[[str], str | None] | None=None, toolchain: ToolchainOptions | None=None) -> Connection"
+  }
+ },
+ "format": 1,
+ "marker": "0.1",
+ "title": "VDBC API, Python (vecdsl, vecdsl.vdbc, vecdsl.aio stubs)"
+}

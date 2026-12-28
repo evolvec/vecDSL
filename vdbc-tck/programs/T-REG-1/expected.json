@@ -1,0 +1,20 @@
+{
+  "check": "T-REG-1",
+  "level": "Core",
+  "code": "VC005",
+  "about": "A URL whose vendor segment names no vendor raises VC005.",
+  "program": null,
+  "target": null,
+  "connection": "core",
+  "cases": [
+    {
+      "case": "unknown-vendor",
+      "steps": [
+        {"op": "connect", "url": "vecdsl:novendor:localhost"}
+      ],
+      "expect": [
+        {"step": 0, "raises": "VC005", "statement": null}
+      ]
+    }
+  ]
+}

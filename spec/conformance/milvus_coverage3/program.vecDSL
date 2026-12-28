@@ -1,0 +1,63 @@
+script milvusCoverage3
+targets [ milvus ]
+version "1.0"
+description "The Milvus coverage sample: a collection derived from a Parquet file in the server's bucket, its refresh with and without async, a role with collection privileges, and authentication with a user that holds the role; runs against a fresh server (authorization enabled or not) and leaves it as it found it"
+param queryVector : vector = [0.9, 0.1, 0.0, 0.1]
+
+connectRoot: create connection root uri "http://localhost:19530" token env("VECDSL_MILVUS_TOKEN")
+
+dropShelf: drop shelf if-exists
+
+createShelf: create collection shelf consistency strong derived-from "minio://minio:9000/a-bucket/vecdsl/external/shelf" format parquet {
+    primary sku
+    field sku type varchar max-length 16
+    field title type varchar max-length 128
+    field stock type int
+    vector-field embedding type float_vector dim 4 metric cosine {
+        vector-index embeddingIndex family flat
+    }
+}
+
+loadShelf: load shelf
+
+shelfCount: count in shelf
+
+inStock: count in shelf where stock gt 2
+
+nearest: vector-search in shelf top 3 query vector $queryVector using embedding output [title, stock]
+
+nearestInStock: vector-search in shelf top 3 query vector $queryVector using embedding output [title] where stock gt 2
+
+bySku: get from shelf ids ["b-2", "a-1"] output [title, stock]
+
+shelfScroll: scroll in shelf limit 4 output [title]
+
+refreshLater: refresh shelf async
+
+refreshNow: refresh shelf
+
+countAfterRefresh: count in shelf
+
+describeShelf: describe shelf
+
+dropAccessBefore: drop shelfAccess if-exists
+
+createAccess: create auth shelfAccess type none {
+    role shelfReader "vecdsl_shelf_reader" privileges ["read"] collection shelf
+    role shelfWriter "vecdsl_shelf_writer" privileges ["write", "Search"] collection shelf
+}
+
+dropWriter: drop shelfWriter
+
+createShop: create database shop {
+    connection reader uri "http://localhost:19530" username "vecdsl_reader" password env("VECDSL_MILVUS_READER_PASSWORD")
+    auth readerAuth type username_password {
+        role shelfViewer "vecdsl_shelf_viewer" privileges ["read"] collection shelf
+    }
+}
+
+dropReaderAuth: drop readerAuth
+
+dropAccess: drop shelfAccess if-exists
+
+dropShelfAgain: drop shelf if-exists

@@ -1,0 +1,198 @@
+{
+ "contract": "errors",
+ "elements": {
+  "code:VB001": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VB001 binding transient=no"
+  },
+  "code:VB002": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VB002 binding transient=no"
+  },
+  "code:VB003": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VB003 binding transient=no"
+  },
+  "code:VB004": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VB004 binding transient=no"
+  },
+  "code:VB005": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VB005 binding transient=no"
+  },
+  "code:VC001": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VC001 capability transient=no"
+  },
+  "code:VC002": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VC002 capability transient=no"
+  },
+  "code:VC003": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VC003 capability transient=no"
+  },
+  "code:VC004": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VC004 capability transient=no"
+  },
+  "code:VC005": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VC005 capability transient=no"
+  },
+  "code:VC006": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VC006 capability transient=no"
+  },
+  "code:VC007": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VC007 capability transient=no"
+  },
+  "code:VE000": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VE000 vendor transient=no"
+  },
+  "code:VE001": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VE001 vendor transient=yes"
+  },
+  "code:VE002": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VE002 vendor transient=no"
+  },
+  "code:VE003": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VE003 vendor transient=no"
+  },
+  "code:VI000": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VI000 internal transient=no"
+  },
+  "code:VN000": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VN000 connection transient=yes"
+  },
+  "code:VN001": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VN001 connection transient=yes"
+  },
+  "code:VN002": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VN002 connection transient=no"
+  },
+  "code:VN003": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VN003 connection transient=no"
+  },
+  "code:VN004": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VN004 connection transient=no"
+  },
+  "code:VP000": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VP000 parse transient=no"
+  },
+  "code:VS000": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VS000 state transient=no"
+  },
+  "code:VS001": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VS001 state transient=no"
+  },
+  "code:VT000": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VT000 timeout transient=yes"
+  },
+  "code:VT001": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VT001 timeout transient=yes"
+  },
+  "code:VT002": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VT002 timeout transient=yes"
+  },
+  "code:VV000": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VV000 validation transient=no"
+  },
+  "code:VV001": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VV001 validation transient=no"
+  },
+  "code:VV002": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VV002 validation transient=no"
+  },
+  "detail:vecdsl.core.runtime": {
+   "kind": "detail",
+   "role": "out",
+   "sig": "vecdsl.core.runtime"
+  },
+  "detail:vecdsl.coverage.unsupported": {
+   "kind": "detail",
+   "role": "out",
+   "sig": "vecdsl.coverage.unsupported"
+  },
+  "detail:vecdsl.toolchain.coverage": {
+   "kind": "detail",
+   "role": "out",
+   "sig": "vecdsl.toolchain.coverage"
+  },
+  "detail:vecdsl.toolchain.generation": {
+   "kind": "detail",
+   "role": "out",
+   "sig": "vecdsl.toolchain.generation"
+  },
+  "npm-toolchain-code:VECDSL_TOOLCHAIN_MISSING": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VECDSL_TOOLCHAIN_MISSING (@vecdsl/toolchain, error.code)"
+  },
+  "npm-toolchain-code:VECDSL_TOOLCHAIN_UNSUPPORTED": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VECDSL_TOOLCHAIN_UNSUPPORTED (@vecdsl/toolchain, error.code)"
+  },
+  "npm-toolchain-code:VECDSL_TOOLCHAIN_VERSION": {
+   "kind": "code",
+   "role": "out",
+   "sig": "VECDSL_TOOLCHAIN_VERSION (@vecdsl/toolchain, error.code)"
+  }
+ },
+ "format": 1,
+ "marker": "0.1",
+ "title": "Error codes and diagnostic details (SPEC 8.2)"
+}

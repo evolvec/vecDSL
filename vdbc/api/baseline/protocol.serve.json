@@ -1,0 +1,226 @@
+{
+ "contract": "protocol.serve",
+ "elements": {
+  "method:coverage": {
+   "kind": "method",
+   "role": "out",
+   "sig": "method coverage"
+  },
+  "method:coverage.parameter:target": {
+   "kind": "member",
+   "role": "in",
+   "sig": "target: string"
+  },
+  "method:initialize": {
+   "kind": "method",
+   "role": "out",
+   "sig": "method initialize"
+  },
+  "method:initialize.field:build": {
+   "kind": "member",
+   "role": "out",
+   "sig": "build: string"
+  },
+  "method:initialize.field:hosts": {
+   "kind": "member",
+   "role": "out",
+   "sig": "hosts: string[]"
+  },
+  "method:initialize.field:ir.reads": {
+   "kind": "member",
+   "role": "out",
+   "sig": "ir.reads: string[]"
+  },
+  "method:initialize.field:ir.writes": {
+   "kind": "member",
+   "role": "out",
+   "sig": "ir.writes: string[]"
+  },
+  "method:initialize.field:language": {
+   "kind": "member",
+   "role": "out",
+   "sig": "language: string"
+  },
+  "method:initialize.field:methods": {
+   "kind": "member",
+   "role": "out",
+   "sig": "methods: string[]"
+  },
+  "method:initialize.field:protocol": {
+   "kind": "member",
+   "role": "out",
+   "sig": "protocol: string"
+  },
+  "method:initialize.field:targets": {
+   "kind": "member",
+   "role": "out",
+   "sig": "targets: object[]"
+  },
+  "method:initialize.field:toolchain": {
+   "kind": "member",
+   "role": "out",
+   "sig": "toolchain: string"
+  },
+  "method:prepare": {
+   "kind": "method",
+   "role": "out",
+   "sig": "method prepare"
+  },
+  "method:prepare.field:admitted": {
+   "kind": "member",
+   "role": "out",
+   "sig": "admitted: boolean"
+  },
+  "method:prepare.field:diagnostics": {
+   "kind": "member",
+   "role": "out",
+   "sig": "diagnostics: object[]"
+  },
+  "method:prepare.field:host": {
+   "kind": "member",
+   "role": "out",
+   "sig": "host: string, string or null"
+  },
+  "method:prepare.field:ir": {
+   "kind": "member",
+   "role": "out",
+   "sig": "ir: object or null"
+  },
+  "method:prepare.field:irHash": {
+   "kind": "member",
+   "role": "out",
+   "sig": "irHash: string or null"
+  },
+  "method:prepare.field:module": {
+   "kind": "member",
+   "role": "out",
+   "sig": "module: object, only with generate"
+  },
+  "method:prepare.field:module.files": {
+   "kind": "member",
+   "role": "out",
+   "sig": "module.files: object[]"
+  },
+  "method:prepare.field:module.manifest": {
+   "kind": "member",
+   "role": "out",
+   "sig": "module.manifest: object"
+  },
+  "method:prepare.field:refusals": {
+   "kind": "member",
+   "role": "out",
+   "sig": "refusals: object[] or null"
+  },
+  "method:prepare.field:statements": {
+   "kind": "member",
+   "role": "out",
+   "sig": "statements: object[]"
+  },
+  "method:prepare.field:target": {
+   "kind": "member",
+   "role": "out",
+   "sig": "target: string, string or null"
+  },
+  "method:prepare.field:text": {
+   "kind": "member",
+   "role": "out",
+   "sig": "text: string, only for ir"
+  },
+  "method:prepare.field:uri": {
+   "kind": "member",
+   "role": "out",
+   "sig": "uri: string or null"
+  },
+  "method:prepare.parameter:generate": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "generate: boolean, optional"
+  },
+  "method:prepare.parameter:host": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "host: string, optional"
+  },
+  "method:prepare.parameter:ir": {
+   "kind": "member",
+   "role": "in",
+   "sig": "ir: object"
+  },
+  "method:prepare.parameter:target": {
+   "kind": "member",
+   "role": "in",
+   "sig": "target: string"
+  },
+  "method:prepare.parameter:text": {
+   "kind": "member",
+   "role": "in",
+   "sig": "text: string"
+  },
+  "method:prepare.parameter:uri": {
+   "kind": "member",
+   "optional": true,
+   "role": "in",
+   "sig": "uri: string, optional"
+  },
+  "section:Errors.code:-32000 Toolchain failure": {
+   "kind": "entry",
+   "role": "out",
+   "sig": "-32000 Toolchain failure"
+  },
+  "section:Errors.code:-32600 Invalid Request": {
+   "kind": "entry",
+   "role": "out",
+   "sig": "-32600 Invalid Request"
+  },
+  "section:Errors.code:-32601 Method not found": {
+   "kind": "entry",
+   "role": "out",
+   "sig": "-32601 Method not found"
+  },
+  "section:Errors.code:-32602 Invalid params": {
+   "kind": "entry",
+   "role": "out",
+   "sig": "-32602 Invalid params"
+  },
+  "section:Errors.code:-32700 Parse error": {
+   "kind": "entry",
+   "role": "out",
+   "sig": "-32700 Parse error"
+  },
+  "section:The manifest.field:files": {
+   "kind": "member",
+   "role": "out",
+   "sig": "files"
+  },
+  "section:The manifest.field:irHash": {
+   "kind": "member",
+   "role": "out",
+   "sig": "irHash"
+  },
+  "section:The manifest.field:lang": {
+   "kind": "member",
+   "role": "out",
+   "sig": "lang"
+  },
+  "section:The manifest.field:language": {
+   "kind": "member",
+   "role": "out",
+   "sig": "language"
+  },
+  "section:The manifest.field:target": {
+   "kind": "member",
+   "role": "out",
+   "sig": "target"
+  },
+  "section:The manifest.field:toolchain": {
+   "kind": "member",
+   "role": "out",
+   "sig": "toolchain"
+  }
+ },
+ "format": 1,
+ "marker": "1",
+ "title": "Toolchain protocol, vecdsl serve (vecdsl-cli/PROTOCOL.md)"
+}

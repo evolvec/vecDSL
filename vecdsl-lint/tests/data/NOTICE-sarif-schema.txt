@@ -1,0 +1,6 @@
+sarif-schema-2.1.0.json is the JSON schema of the Static Analysis Results Interchange Format (SARIF) Version 2.1.0,
+copied unchanged (md5 cdfac88acd33dec95625eb0cca4bc571) from
+https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json
+on 22 Nov 2026. Copyright (c) OASIS Open. Distributed under the OASIS IPR Policy and the license terms of the
+oasis-tcs/sarif-spec repository (LICENSE.md there). It is used only by the tests of vecdsl-lint, to validate the
+SARIF logs vecdsl-lint writes; it is not part of the installed package.

@@ -1,0 +1,92 @@
+# vecDSL: the model-driven bundles, the language specification, the toolchain (vecdsl-cli, vecdsl-lsp), the VS Code
+# extension, the Capability Matrix site and CI. Only the files and folders listed below belong to the repository.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/NOTICE
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/docs/
+!/examples/
+!/ARCHITECTURE.md
+!/ruff.toml
+!/.shellcheckrc
+!/org.ftn.vecDSL/
+!/org.ftn.vecDSL.ide/
+!/org.ftn.vecDSL.ui/
+!/org.ftn.vecDSL.tests/
+!/org.ftn.vecDSL.ui.tests/
+!/spec/
+!/vdbc/
+!/vdbc-tck/
+!/vdbc-python/
+!/vdbc-java/
+!/vdbc-typescript/
+!/vecdsl-cli/
+!/vecdsl-lsp/
+!/vscode-vecdsl/
+!/vecdsl-lint/
+!/vecdsl-mcp/
+!/builders/
+!/coverage-site/
+!/ci/
+!/.github/
+!/tools/
+
+# IDE files, the Eclipse project files of vdbc/ and the local folders of the TCK
+.idea/
+*.iml
+/vdbc/.project
+/vdbc/.classpath
+/vdbc/.settings/
+/vdbc-tck/.venv/
+/vdbc-tck/work/
+
+# Build outputs (Eclipse, Maven, Xtend, Python)
+bin/
+!/vecdsl-cli/bin/
+!/vecdsl-lsp/bin/
+test-bin/
+target/
+/vdbc-java/*/target/
+/vdbc-java/drivers/*/target/
+*._trace
+*.xtendbin
+.antlr-generator-*.jar
+__pycache__/
+*.pyc
+
+# Build outputs of vscode-vecdsl (npm, esbuild, tsc, vsce, the VS Code test)
+node_modules/
+vscode-vecdsl/out/
+vscode-vecdsl/out-test/
+vscode-vecdsl/server/
+vscode-vecdsl/.vscode-test/
+*.vsix
+
+# Build outputs of vdbc-typescript (npm, tsc, the tests, npm pack)
+vdbc-typescript/**/node_modules/
+vdbc-typescript/core/dist/
+vdbc-typescript/core/build/
+vdbc-typescript/drivers/*/dist/
+vdbc-typescript/drivers/*/build/
+vdbc-typescript/toolchain/build/
+vdbc-typescript/tag/dist/
+vdbc-typescript/tag/build/
+
+# Build outputs of vecdsl-mcp (pip install -e, python -m build)
+/vecdsl-mcp/src/*.egg-info/
+/vecdsl-mcp/build/
+/vecdsl-mcp/dist/
+
+# Built by coverage-site/tools/build_site.py and by the ci/ scripts
+coverage-site/site/
+ci/.work/
+
+# Written by the tests and the Eclipse builder
+org.ftn.vecDSL.tests/generated/
+org.ftn.vecDSL.tests/samples/generated/
+org.ftn.vecDSL.tests/scenarios/scenario-results.csv
+org.ftn.vecDSL.tests/scenarios/negative/negative-results.csv

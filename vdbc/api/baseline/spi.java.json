@@ -1,0 +1,554 @@
+{
+ "contract": "spi.java",
+ "elements": {
+  "spi.Descriptor": {
+   "kind": "class",
+   "role": "in",
+   "sig": "public final class spi.Descriptor extends java.lang.Record"
+  },
+  "spi.Descriptor#<init>(java.lang.String, java.lang.String, java.lang.String, java.lang.String, Driver$SdkInfo, Driver$Conformance, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public spi.Descriptor(java.lang.String, java.lang.String, java.lang.String, java.lang.String, Driver$SdkInfo, Driver$Conformance, java.lang.String)"
+  },
+  "spi.Descriptor#conformance()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public Driver$Conformance conformance()"
+  },
+  "spi.Descriptor#driverVersion()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.lang.String driverVersion()"
+  },
+  "spi.Descriptor#javaMin()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.lang.String javaMin()"
+  },
+  "spi.Descriptor#sdk()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public Driver$SdkInfo sdk()"
+  },
+  "spi.Descriptor#vdbcVersion()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.lang.String vdbcVersion()"
+  },
+  "spi.Descriptor#vecdslRange()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.lang.String vecdslRange()"
+  },
+  "spi.Descriptor#vendor()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.lang.String vendor()"
+  },
+  "spi.ExecutionContext": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface spi.ExecutionContext"
+  },
+  "spi.ExecutionContext#cancelled()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract boolean cancelled()"
+  },
+  "spi.ExecutionContext#env()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.function.Function<java.lang.String, java.lang.String> env()"
+  },
+  "spi.ExecutionContext#nativeScore()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract boolean nativeScore()"
+  },
+  "spi.ExecutionContext#timeoutMillis()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract long timeoutMillis()"
+  },
+  "spi.RawResult": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "public interface spi.RawResult"
+  },
+  "spi.RawResult$Batch": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.RawResult$Batch extends java.lang.Record implements spi.RawResult"
+  },
+  "spi.RawResult$Batch#<init>(java.util.List<spi.RawResult>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult$Batch(java.util.List<spi.RawResult>)"
+  },
+  "spi.RawResult$Batch#items()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<spi.RawResult> items()"
+  },
+  "spi.RawResult$CandidateHit": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.RawResult$CandidateHit extends java.lang.Record"
+  },
+  "spi.RawResult$CandidateHit#<init>(java.lang.Object, java.lang.Double, java.lang.Double, java.util.Map<java.lang.String, java.lang.Object>, java.util.Map<java.lang.String, float[]>, java.lang.Object, java.lang.Object)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult$CandidateHit(java.lang.Object, java.lang.Double, java.lang.Double, java.util.Map<java.lang.String, java.lang.Object>, java.util.Map<java.lang.String, float[]>, java.lang.Object, java.lang.Object)"
+  },
+  "spi.RawResult$CandidateHit#explanation()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Object explanation()"
+  },
+  "spi.RawResult$CandidateHit#fields()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<java.lang.String, java.lang.Object> fields()"
+  },
+  "spi.RawResult$CandidateHit#highlight()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Object highlight()"
+  },
+  "spi.RawResult$CandidateHit#key()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Object key()"
+  },
+  "spi.RawResult$CandidateHit#nativeScore()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Double nativeScore()"
+  },
+  "spi.RawResult$CandidateHit#score()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Double score()"
+  },
+  "spi.RawResult$CandidateHit#vectors()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<java.lang.String, float[]> vectors()"
+  },
+  "spi.RawResult$Counts": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.RawResult$Counts extends java.lang.Record implements spi.RawResult"
+  },
+  "spi.RawResult$Counts#<init>(java.util.Map<java.lang.String, java.lang.Long>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult$Counts(java.util.Map<java.lang.String, java.lang.Long>)"
+  },
+  "spi.RawResult$Counts#<init>(java.util.Map<java.lang.String, java.lang.Long>, java.util.List<java.lang.Object>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult$Counts(java.util.Map<java.lang.String, java.lang.Long>, java.util.List<java.lang.Object>)"
+  },
+  "spi.RawResult$Counts#counts()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<java.lang.String, java.lang.Long> counts()"
+  },
+  "spi.RawResult$Counts#generatedKeys()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<java.lang.Object> generatedKeys()"
+  },
+  "spi.RawResult$Groups": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.RawResult$Groups extends java.lang.Record implements spi.RawResult"
+  },
+  "spi.RawResult$Groups#<init>(java.util.List<java.util.Map$Entry<java.lang.Object, java.util.List<spi.RawResult$CandidateHit>>>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult$Groups(java.util.List<java.util.Map$Entry<java.lang.Object, java.util.List<spi.RawResult$CandidateHit>>>)"
+  },
+  "spi.RawResult$Groups#groups()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<java.util.Map$Entry<java.lang.Object, java.util.List<spi.RawResult$CandidateHit>>> groups()"
+  },
+  "spi.RawResult$Hits": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.RawResult$Hits extends java.lang.Record implements spi.RawResult"
+  },
+  "spi.RawResult$Hits#<init>(java.util.List<spi.RawResult$CandidateHit>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult$Hits(java.util.List<spi.RawResult$CandidateHit>)"
+  },
+  "spi.RawResult$Hits#hits()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.List<spi.RawResult$CandidateHit> hits()"
+  },
+  "spi.RawResult$Nothing": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.RawResult$Nothing extends java.lang.Record implements spi.RawResult"
+  },
+  "spi.RawResult$Nothing#<init>()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult$Nothing()"
+  },
+  "spi.RawResult$Value": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.RawResult$Value extends java.lang.Record implements spi.RawResult"
+  },
+  "spi.RawResult$Value#<init>(java.lang.Object)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult$Value(java.lang.Object)"
+  },
+  "spi.RawResult$Value#json()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Object json()"
+  },
+  "spi.RawResult$Windowed": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.RawResult$Windowed extends java.lang.Record implements spi.RawResult"
+  },
+  "spi.RawResult$Windowed#<init>(spi.RawResult, java.lang.Long, java.util.Map<java.lang.String, java.lang.Object>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult$Windowed(spi.RawResult, java.lang.Long, java.util.Map<java.lang.String, java.lang.Object>)"
+  },
+  "spi.RawResult$Windowed#aggregations()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<java.lang.String, java.lang.Object> aggregations()"
+  },
+  "spi.RawResult$Windowed#hits()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RawResult hits()"
+  },
+  "spi.RawResult$Windowed#total()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.Long total()"
+  },
+  "spi.RuntimeRefusal": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public class spi.RuntimeRefusal extends java.lang.RuntimeException"
+  },
+  "spi.RuntimeRefusal#<init>(java.lang.String, java.lang.Throwable)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.RuntimeRefusal(java.lang.String, java.lang.Throwable)"
+  },
+  "spi.Session": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "public interface spi.Session"
+  },
+  "spi.Session#client()": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract java.lang.Object client()"
+  },
+  "spi.Session#owned()": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract boolean owned()"
+  },
+  "spi.Session#runtimeClient()": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract java.lang.Object runtimeClient()"
+  },
+  "spi.Session#settings()": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract java.util.List<java.lang.String> settings()"
+  },
+  "spi.Spi": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.Spi"
+  },
+  "spi.Spi#counts(java.util.Map<?, ?>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public static spi.RawResult$Counts counts(java.util.Map<?, ?>)"
+  },
+  "spi.Spi#driverError(java.lang.String, java.lang.String, java.lang.Throwable)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public static VdbcException driverError(java.lang.String, java.lang.String, java.lang.Throwable)"
+  },
+  "spi.Spi#driverFeatures(boolean, Capabilities$TimeoutEnforcement, boolean, java.util.List<java.lang.String>, boolean)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public static Capabilities$DriverFeatures driverFeatures(boolean, Capabilities$TimeoutEnforcement, boolean, java.util.List<java.lang.String>, boolean)"
+  },
+  "spi.Spi#kindOf(java.util.Map<java.lang.String, java.lang.Object>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public static StatementResult$Kind kindOf(java.util.Map<java.lang.String, java.lang.Object>)"
+  },
+  "spi.Spi#sdkInfo(java.lang.String, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public static Driver$SdkInfo sdkInfo(java.lang.String, java.lang.String)"
+  },
+  "spi.StatementPlan": {
+   "kind": "interface",
+   "role": "out",
+   "sig": "public interface spi.StatementPlan"
+  },
+  "spi.StatementPlan#collections()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Map<java.lang.String, spi.StatementPlan$CollectionInfo> collections()"
+  },
+  "spi.StatementPlan#compiled()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.invoke.MethodHandle compiled()"
+  },
+  "spi.StatementPlan#construct()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String construct()"
+  },
+  "spi.StatementPlan#index()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract int index()"
+  },
+  "spi.StatementPlan#ir()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.Map<java.lang.String, java.lang.Object> ir()"
+  },
+  "spi.StatementPlan#kind()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract StatementResult$Kind kind()"
+  },
+  "spi.StatementPlan#label()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.lang.String label()"
+  },
+  "spi.StatementPlan#parameters()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<java.lang.String> parameters()"
+  },
+  "spi.StatementPlan#provenance()": {
+   "kind": "method",
+   "required": true,
+   "role": "out",
+   "sig": "public abstract java.util.List<ProvenanceEntry> provenance()"
+  },
+  "spi.StatementPlan$CollectionInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "public final class spi.StatementPlan$CollectionInfo extends java.lang.Record"
+  },
+  "spi.StatementPlan$CollectionInfo#<init>(java.lang.String, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.util.Map<java.lang.String, java.lang.Object>>)": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public spi.StatementPlan$CollectionInfo(java.lang.String, java.lang.String, java.lang.String, java.util.Map<java.lang.String, java.util.Map<java.lang.String, java.lang.Object>>)"
+  },
+  "spi.StatementPlan$CollectionInfo#keyField()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String keyField()"
+  },
+  "spi.StatementPlan$CollectionInfo#keyType()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String keyType()"
+  },
+  "spi.StatementPlan$CollectionInfo#name()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.lang.String name()"
+  },
+  "spi.StatementPlan$CollectionInfo#vectorFields()": {
+   "kind": "method",
+   "required": false,
+   "role": "out",
+   "sig": "public java.util.Map<java.lang.String, java.util.Map<java.lang.String, java.lang.Object>> vectorFields()"
+  },
+  "spi.VendorDriver": {
+   "kind": "interface",
+   "role": "in",
+   "sig": "public interface spi.VendorDriver"
+  },
+  "spi.VendorDriver#accepts(java.lang.String)": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract boolean accepts(java.lang.String)"
+  },
+  "spi.VendorDriver#close(spi.Session)": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract void close(spi.Session)"
+  },
+  "spi.VendorDriver#descriptor()": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract spi.Descriptor descriptor()"
+  },
+  "spi.VendorDriver#execute(spi.Session, spi.StatementPlan, java.util.Map<java.lang.String, java.lang.Object>, spi.ExecutionContext)": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract spi.RawResult execute(spi.Session, spi.StatementPlan, java.util.Map<java.lang.String, java.lang.Object>, spi.ExecutionContext)"
+  },
+  "spi.VendorDriver#features()": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract Capabilities$DriverFeatures features()"
+  },
+  "spi.VendorDriver#isValid(spi.Session, java.lang.Integer)": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract boolean isValid(spi.Session, java.lang.Integer)"
+  },
+  "spi.VendorDriver#open(java.lang.String, java.util.Map<java.lang.String, java.lang.Object>, java.util.function.Function<java.lang.String, java.lang.String>)": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract spi.Session open(java.lang.String, java.util.Map<java.lang.String, java.lang.Object>, java.util.function.Function<java.lang.String, java.lang.String>)"
+  },
+  "spi.VendorDriver#serverVersion(spi.Session)": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract java.lang.String serverVersion(spi.Session)"
+  },
+  "spi.VendorDriver#translate(java.lang.Throwable)": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract spi.VendorFailure translate(java.lang.Throwable)"
+  },
+  "spi.VendorDriver#wrap(java.lang.Object, java.util.Map<java.lang.String, java.lang.Object>)": {
+   "kind": "method",
+   "required": true,
+   "role": "in",
+   "sig": "public abstract spi.Session wrap(java.lang.Object, java.util.Map<java.lang.String, java.lang.Object>)"
+  },
+  "spi.VendorFailure": {
+   "kind": "class",
+   "role": "in",
+   "sig": "public final class spi.VendorFailure extends java.lang.Record"
+  },
+  "spi.VendorFailure#<init>(java.lang.String, boolean, java.lang.String, java.lang.String)": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public spi.VendorFailure(java.lang.String, boolean, java.lang.String, java.lang.String)"
+  },
+  "spi.VendorFailure#code()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.lang.String code()"
+  },
+  "spi.VendorFailure#transientFailure()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public boolean transientFailure()"
+  },
+  "spi.VendorFailure#vendorCode()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.lang.String vendorCode()"
+  },
+  "spi.VendorFailure#vendorMessage()": {
+   "kind": "method",
+   "required": false,
+   "role": "in",
+   "sig": "public java.lang.String vendorMessage()"
+  }
+ },
+ "format": 1,
+ "marker": "0.1",
+ "title": "Driver SPI, Java (org.ftn.vecdsl.vdbc.spi)"
+}

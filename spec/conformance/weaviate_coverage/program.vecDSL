@@ -1,0 +1,123 @@
+script weaviateCoverage
+targets [ weaviate ]
+version "1.0"
+description "The Weaviate coverage sample: result shapes, explanations, reranking, scroll order and cursor, removed fields; runs against a fresh server and leaves it empty"
+param queryVector : vector = [0.9, 0.1, 0.0, 0.1]
+param queryText : text = "database"
+
+connectLocal: create connection local uri "http://localhost:8080" grpc-port 50051
+
+writer: create generative-model writer provider "dummy"
+
+judge: create reranker judge provider "dummy" field title
+
+dropShelf: drop shelf if-exists
+
+createShelf: create collection shelf generative-model writer {
+    primary id
+    field id type int
+    field title type varchar max-length 256 full-text
+    field genre type varchar max-length 64
+    field price type float
+    field stock type int
+    vector-field embedding type float_vector dim 4 metric cosine
+}
+
+seed: insert into shelf values [
+    { id: 1, title: "Vector database design", genre: "databases", price: 99.0, stock: 5, embedding: [0.9, 0.1, 0.0, 0.1] },
+    { id: 2, title: "Approximate nearest neighbour search", genre: "databases", price: 52.0, stock: 3, embedding: [0.8, 0.2, 0.1, 0.0] },
+    { id: 3, title: "Espresso at home", genre: "kitchen", price: 249.0, stock: 2, embedding: [0.0, 0.1, 0.9, 0.3] },
+    { id: 4, title: "Graph databases explained", genre: "databases", price: 30.0, stock: 7, embedding: [0.5, 0.5, 0.2, 0.1] },
+    { id: 5, title: "Database internals for the curious", genre: "databases", price: 45.0, stock: 1, embedding: [0.7, 0.3, 0.0, 0.2] },
+    { id: 6, title: "Coffee grinders and the database of beans", genre: "kitchen", price: 19.0, stock: 4, embedding: [0.1, 0.0, 0.8, 0.5] }
+]
+
+vectorTotal: vector-search in shelf top 2 query vector $queryVector using embedding with-total output [title] where genre eq "databases"
+
+vectorAggregates: vector-search in shelf top 2 query vector $queryVector using embedding
+    aggregate { agg terms on genre as genres agg avg on price as meanPrice } output [title]
+
+vectorGroups: vector-search in shelf top 2 query vector $queryVector using embedding group-by genre size 2 output [title]
+
+vectorDiverse: vector-search in shelf top 3 query vector $queryVector using embedding mmr lambda 0.7 candidates 6 output [title]
+
+vectorBoosted: vector-search in shelf top 3 query vector $queryVector using embedding
+    boost { boost-fn kind field_value field price weight 0.01 combine sum apply sum } output [title, price]
+
+keywordExplained: search in shelf top 2 query text $queryText fields [title] explain output [title]
+
+keywordReranked: search in shelf top 3 query text $queryText fields [title] rerank judge output [title]
+
+keywordTotal: search in shelf top 1 query text $queryText fields [title] with-total output [title]
+
+keywordAggregates: search in shelf top 1 query text $queryText fields [title] aggregate { agg max on price as topPrice } output [title]
+
+keywordGroups: search in shelf top 2 query text $queryText fields [title] group-by genre size 1 output [title]
+
+keywordDiverse: search in shelf top 2 query text $queryText fields [title] mmr lambda 0.5 candidates 3 using embedding output [title]
+
+keywordBoosted: search in shelf top 3 query text $queryText fields [title]
+    boost { boost-fn kind condition weight 2.0 when genre eq "kitchen" } output [title, genre]
+
+hybridExplained: hybrid-search in shelf top 2 fusion rrf explain {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridReranked: hybrid-search in shelf top 3 fusion rrf rerank judge {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridTotal: hybrid-search in shelf top 2 fusion rrf with-total {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridAggregates: hybrid-search in shelf top 2 fusion rrf aggregate { agg min on price as lowPrice agg count on genre as counted } {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridGroups: hybrid-search in shelf top 2 fusion rrf group-by genre size 2 {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridDiverse: hybrid-search in shelf top 2 fusion rrf mmr lambda 0.3 candidates 6 {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title]
+
+hybridBoosted: hybrid-search in shelf top 3 fusion rrf
+    boost { boost-fn kind field_value field stock weight 0.5 combine sum apply multiply } {
+    vector { query vector $queryVector using embedding }
+    keyword { query text $queryText fields [title] }
+} output [title, stock]
+
+suggestTotal: recommend in shelf top 2 positive [1] negative [3] using embedding with-total output [title]
+
+suggestAggregates: recommend in shelf top 2 positive [1] negative [3] using embedding aggregate { agg sum on stock as units } output [title]
+
+suggestGroups: recommend in shelf top 2 positive [1] negative [3] using embedding group-by genre size 2 output [title]
+
+suggestDiverse: recommend in shelf top 2 positive [1] negative [3] using embedding mmr lambda 0.5 candidates 4 output [title]
+
+suggestBoosted: recommend in shelf top 2 positive [1] negative [3] using embedding
+    boost { boost-fn kind decay field price decay gauss origin 40 scale 20 } output [title, price]
+
+generateDiverse: generate in shelf top 2 query vector $queryVector using embedding model writer single-prompt "Summarize {title}"
+    mmr lambda 0.7 candidates 6 output [title]
+
+generateBoosted: generate in shelf top 2 query vector $queryVector using embedding model writer grouped-task "List the topics"
+    grouped-fields [title] boost { boost-fn kind field_value field price weight 0.01 combine sum apply sum } output [title]
+
+sortedScroll: scroll in shelf limit 3 offset 1 sort { sort-by price desc } output [title, price]
+
+nextPage: scroll in shelf limit 2 cursor "3" output [title]
+
+clearStock: update shelf ids [2] remove-fields [stock]
+
+stockAfter: get from shelf ids [2] output [title, stock]
+
+dropShelfAfter: drop shelf

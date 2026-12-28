@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/EvolVEC/vecDSL/security/policy
+    about: Please do not report it in an issue.
+  - name: Known issues of the release
+    url: https://github.com/EvolVEC/vecDSL/blob/main/docs/releases/v2.0.0.md#known-issues
+    about: With a way out for each.
+  - name: What an engine supports
+    url: https://evolvec.github.io/vecDSL/
+    about: The Capability Matrix.

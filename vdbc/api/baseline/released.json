@@ -1,0 +1,8 @@
+{
+ "about": "The last published version of each contract (D36, item 6). null: never published, so a breaking change needs an announcement but no version move. Set by RELEASING.md at the first publication of the artifact that carries the contract.",
+ "released": {
+  "api.python": null, "spi.python": null, "api.typescript": null, "spi.typescript": null, "api.java": null,
+  "spi.java": null, "ir.schema": "1.0", "protocol.serve": null, "protocol.tck-adapter": null, "errors": null,
+  "coverage-index": null, "env": null, "cli": null, "mcp": null, "editor": null
+ }
+}

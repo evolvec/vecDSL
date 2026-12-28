@@ -1,0 +1,5 @@
+{"id": 1, "title": "Atlas of vectors", "shelfVector": [1.0, 0.0], "passages": [{"tag": "intro", "lang": "en", "pages": 5}, {"tag": "body", "lang": "de", "pages": 40}]}
+{"id": 2, "title": "Brief guide", "shelfVector": [0.9, 0.1], "passages": [{"tag": "intro", "lang": "de", "pages": 3}, {"tag": "body", "lang": "en", "pages": 12}]}
+{"id": 3, "title": "Codex", "shelfVector": [0.7, 0.3], "passages": []}
+{"id": 4, "title": "Digest", "shelfVector": [0.2, 0.8], "passages": [{"tag": "intro", "lang": "en", "pages": 20}]}
+{"id": 5, "title": "Essay", "shelfVector": [0.0, 1.0]}

@@ -1,0 +1,5 @@
+# Build and test outputs of vecdsl-lint (pip install -e, pytest, mypy)
+*.egg-info/
+build/
+.pytest_cache/
+.mypy_cache/

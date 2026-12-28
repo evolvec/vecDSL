@@ -1,0 +1,216 @@
+script redisShapes
+targets [ redis ]
+version "1.0"
+description "The Redis constructs outside redis_full: result shapes (cursor, boost, mmr, group-by, sort, aggregations, highlight, explain, prefetch, slices) and the clauses of every other class, on a fresh server, leaving it as found"
+param queryVector : vector = [0.9, 0.1, 0.0, 0.1]
+param queryText : text = "vector databases"
+
+connectLocal: create connection local uri "redis://127.0.0.1:6379" password env("VECDSL_REDIS_PASSWORD")
+
+cleanBooks: drop cvbooks if-exists
+
+cleanShelf: drop cvshelf if-exists
+
+createBooks: create collection cvbooks {
+    primary id
+    analyzer english tokenizer standard language "en"
+    field id type int
+    field title type varchar max-length 256 full-text analyzer english
+    field genre type varchar max-length 64
+    field price type float
+    field tags type array element-type varchar
+    field pages type int
+    vector-field embedding type float_vector dim 4 metric cosine
+} if-not-exists
+
+seedBooks: insert into cvbooks values [
+    { id: 1, title: "Vector databases", genre: "databases", price: 35.0, tags: ["vector", "database"], pages: 300, embedding: [0.9, 0.1, 0.0, 0.1] },
+    { id: 2, title: "Approximate nearest neighbour search", genre: "databases", price: 52.0, tags: ["ann"], pages: 410, embedding: [0.8, 0.2, 0.1, 0.0] },
+    { id: 3, title: "Espresso at home", genre: "kitchen", price: 249.0, tags: ["coffee"], pages: 120, embedding: [0.0, 0.1, 0.9, 0.3] },
+    { id: 4, title: "Graph databases explained", genre: "databases", price: 30.0, tags: ["graph", "database"], pages: 250, embedding: [0.5, 0.5, 0.2, 0.1] },
+    { id: 5, title: "Vector search engines in daily practice", genre: "databases", price: 45.0, tags: ["vector"], pages: 320, embedding: [0.7, 0.3, 0.1, 0.1] },
+    { id: 6, title: "Coffee grinders", genre: "kitchen", price: 19.0, tags: ["coffee"], pages: 96, embedding: [0.1, 0.0, 0.8, 0.4] },
+    { id: 7, title: "Transactions and isolation in relational databases", genre: "databases", price: 41.0, tags: ["sql"], pages: 180, embedding: [0.6, 0.4, 0.1, 0.0] }
+] records 7 consistency one wait
+
+vExplain: vector-search in cvbooks top 2 query vector $queryVector using embedding explain output [title]
+
+vAfter: vector-search in cvbooks top 2 query vector $queryVector using embedding cursor "1" output [title]
+
+vDiverse: vector-search in cvbooks top 3 query vector $queryVector using embedding mmr lambda 0.3 candidates 6 output [title]
+
+vBoosted: vector-search in cvbooks top 3 query vector $queryVector using embedding boost {
+    boost-fn cheap kind decay field price decay gauss origin 30.0 scale 20.0
+    boost-fn sqlTag kind condition weight 2.0 when tags contains "sql"
+    boost-fn pages kind field_value field pages weight 0.001
+    combine sum
+    apply sum
+} output [title, price]
+
+vGrouped: vector-search in cvbooks top 2 query vector $queryVector using embedding group-by genre size 2 output [title]
+
+vSorted: vector-search in cvbooks top 3 query vector $queryVector using embedding sort { sort-by price asc } output [title, price]
+
+vAggregated: vector-search in cvbooks top 2 query vector $queryVector using embedding with-total aggregate {
+    agg terms on genre as genres
+    agg avg on price as meanPrice
+    agg stats on price
+    agg terms on tags as tagTerms size 2
+    agg histogram on pages interval "100"
+    agg percentiles on price
+    agg count on tags
+    agg sum on price
+    agg min on price
+    agg max on pages
+    agg distinct_count on genre
+    agg cardinality on tags
+    agg facet on genre
+} output [title] where genre eq "databases"
+
+vStaged: vector-search in cvbooks top 2 query vector $queryVector using embedding prefetch {
+    stage kitchenLike query vector [0.0, 0.1, 0.9, 0.3] limit 3
+} output [title]
+
+vNested: vector-search in cvbooks top 2 query vector $queryVector using embedding prefetch {
+    stage outer limit 2 prefetch {
+        stage inner query vector [0.5, 0.5, 0.2, 0.1] limit 4
+    }
+} output [title]
+
+kExplain: search in cvbooks top 1 query text "transactions" fields [title] explain output [title]
+
+kAfter: search in cvbooks top 2 query text "vector" fields [title] cursor "1" output [title]
+
+kDiverse: search in cvbooks top 2 query text "vector" fields [title] mmr lambda 0.5 output [title]
+
+kBoosted: search in cvbooks top 2 query text "vector" fields [title] boost {
+    boost-fn kind field_value field price weight 0.01
+} output [title, price]
+
+kGrouped: search in cvbooks top 2 query text "databases" fields [title] group-by genre size 3 output [title]
+
+kMarked: search in cvbooks top 2 query text $queryText fields [title] highlight [title] output [title]
+
+kSorted: search in cvbooks top 3 query text "databases" fields [title] sort { sort-by price desc } output [title, price]
+
+kAggregated: search in cvbooks top 1 query text "databases" fields [title] aggregate { agg max on price } output [title]
+
+hExplain: hybrid-search in cvbooks top 2 fusion rrf explain {
+    vector { query vector $queryVector using embedding limit 4 }
+    keyword { query text "transactions" fields [title] limit 4 }
+} output [title]
+
+hAfter: hybrid-search in cvbooks top 2 fusion rrf cursor "1" {
+    vector { query vector $queryVector using embedding limit 4 }
+    keyword { query text "vector" fields [title] limit 4 }
+} output [title]
+
+hDiverse: hybrid-search in cvbooks top 2 fusion rrf mmr lambda 0.5 {
+    vector { query vector $queryVector using embedding limit 4 }
+    keyword { query text "vector" fields [title] limit 4 }
+} output [title]
+
+hBoosted: hybrid-search in cvbooks top 2 fusion rrf boost {
+    boost-fn kind condition weight 1.0 when genre eq "kitchen"
+    apply sum
+} {
+    vector { query vector [0.0, 0.1, 0.9, 0.3] using embedding limit 4 }
+    keyword { query text "vector" fields [title] limit 4 }
+} output [title]
+
+hGrouped: hybrid-search in cvbooks top 2 fusion rrf group-by genre size 1 with-total highlight [title] {
+    vector { query vector $queryVector using embedding limit 6 }
+    keyword { query text $queryText fields [title] limit 6 }
+} output [title]
+
+hSorted: hybrid-search in cvbooks top 3 fusion rrf sort { sort-by price asc } {
+    vector { query vector $queryVector using embedding limit 4 }
+    keyword { query text "vector" fields [title] limit 4 }
+} output [title, price]
+
+hAggregated: hybrid-search in cvbooks top 2 fusion rrf aggregate { agg terms on genre } {
+    vector { query vector $queryVector using embedding limit 4 }
+    keyword { query text "vector" fields [title] limit 4 }
+} output [title]
+
+rAfter: recommend in cvbooks top 2 positive [1] using embedding cursor "2" output [title]
+
+rDiverse: recommend in cvbooks top 2 positive [1] using embedding mmr lambda 0.3 sort { sort-by price desc } output [title, price]
+
+rBoosted: recommend in cvbooks top 2 positive [1] negative [6] using embedding boost {
+    boost-fn kind condition weight 0.5 when genre eq "kitchen"
+    apply sum
+} output [title]
+
+rGrouped: recommend in cvbooks top 2 positive [1] using embedding group-by genre size 1 aggregate { agg count on genre } output [title]
+
+sAfter: scroll in cvbooks limit 2 cursor "5" sort { sort-by price desc } output [title, price]
+
+sFirstSlice: scroll in cvbooks slice 0 of 2 output [title]
+
+sSecondSlice: scroll in cvbooks slice 1 of 2 output [title]
+
+createShelf: create collection cvshelf {
+    primary id
+    field id type int
+    field title type varchar max-length 256 full-text
+    field genre type varchar max-length 64
+    field price type float
+    field tags type array element-type varchar
+    field details type struct {
+        field pageCount type int
+        field lang type varchar
+    }
+    vector-field embedding type float_vector dim 4 metric cosine
+    partition hot
+    namespace teamA key "team-a"
+    tenant north
+} if-not-exists
+
+importShelf: bulk-import into cvshelf from "file://../books.jsonl" format json parallel 2 async namespace "team-a" tenant north partition hot
+
+placeTeam: insert into cvshelf values [
+    { id: 7, title: "Transactions in databases", genre: "databases", price: 41.0, tags: ["sql"], embedding: [0.6, 0.4, 0.1, 0.0] }
+] records 1 namespace "team-a" consistency one wait
+
+placeNorth: upsert into cvshelf values [
+    { id: 8, title: "Vector indexes", genre: "databases", price: 28.0, tags: ["vector"], embedding: [0.85, 0.15, 0.05, 0.1] }
+] records 1 ttl 86400 namespace "team-a" tenant north partition hot consistency quorum wait
+
+repriceShelf: update cvshelf set { price: 39.0 } namespace "team-a" tenant north partition hot consistency all wait where id eq 5
+
+dropGrinders: delete from cvshelf namespace "team-a" partition hot consistency one wait where id eq 6
+
+shelfCount: count in cvshelf exact consistency strong
+
+shelfGet: get from cvshelf ids [5] with-vectors consistency eventual output [title]
+
+shelfPairs: distance-matrix in cvshelf using embedding sample 1 limit 1 namespace "team-a" tenant north partitions [hot] consistency strong
+
+shelfSample: sample in cvshelf size 1 method first namespace "team-a" tenant north partitions [hot] consistency strong output [title]
+
+shelfScroll: scroll in cvshelf limit 5 with-vectors namespace "team-a" tenant north partitions [hot] consistency strong output [title]
+
+shelfNearest: vector-search in cvshelf top 2 query vector $queryVector using embedding metric cosine namespace "team-a" consistency strong exclude [genre, tags, details] output *
+
+shelfKeyword: search in cvshelf top 2 query text "vector" fields [title] offset 0 namespace "team-a" tenant north partitions [hot] consistency strong score native bounds min 0.0 with-vectors exclude [genre, tags, details] params { timeout 5000 } output *
+
+shelfHybrid: hybrid-search in cvshelf top 2 fusion rrf offset 0 namespace "team-a" tenant north partitions [hot] consistency strong score similarity bounds min 0.0 with-vectors exclude [genre, tags, details] params { timeout 5000 } {
+    vector { query vector $queryVector using embedding limit 2 }
+    keyword { query text "vector" fields [title] limit 2 }
+} output *
+
+shelfRecommend: recommend in cvshelf top 2 positive [5] using embedding offset 0 namespace "team-a" tenant north partitions [hot] consistency strong score similarity bounds min -1.0 with-vectors with-total exclude [genre, tags, details] params { candidates 10 } output *
+
+shelfBatch: batch-query {
+    count in cvshelf
+    count in cvbooks where price lt 40
+}
+
+shelfNames: list collections prefix "cv" limit 1
+
+compactShelf: compact cvshelf target-segments 1 async
+
+dropShelf: drop cvshelf
+
+dropBooks: drop cvbooks

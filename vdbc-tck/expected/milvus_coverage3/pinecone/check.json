@@ -1,0 +1,14 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone stores the documents of every index itself", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone stores the documents of every index itself", "line": 37, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone authenticates every request with a project API key; keys, roles and SSO are managed in the console or the Admin API", "line": 46, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone authenticates every request with a project API key; keys, roles and SSO are managed in the console or the Admin API", "line": 47, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone authenticates every request with a project API key; keys, roles and SSO are managed in the console or the Admin API", "line": 55, "column": 9}
+  ]
+}

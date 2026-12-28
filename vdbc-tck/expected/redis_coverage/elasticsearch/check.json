@@ -1,0 +1,11 @@
+{
+  "sample": "redis_coverage",
+  "target": "elasticsearch",
+  "targetsClause": "targets [ elasticsearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: the diversify retriever compares the hits' dense vectors with a query vector, which a text query has not", "line": 84, "column": 74},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: Elasticsearch documents do not expire (index lifecycle management deletes whole indices after rollover, not single documents)", "line": 178, "column": 17}
+  ]
+}

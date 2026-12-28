@@ -1,0 +1,13 @@
+{
+  "sample": "opensearch_coverage",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MAPPING.md note 21: an element condition must hold on one element, and the $vectorSearch pre-filter has no $elemMatch; element scores need a vector inside the elements, which a search cannot name", "line": 25, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MAPPING.md note 21: an element condition must hold on one element, and the $vectorSearch pre-filter has no $elemMatch; element scores need a vector inside the elements, which a search cannot name", "line": 27, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MAPPING.md note 21: an element condition must hold on one element, and the $vectorSearch pre-filter has no $elemMatch; element scores need a vector inside the elements, which a search cannot name", "line": 29, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MAPPING.md note 21: an element condition must hold on one element, and the $vectorSearch pre-filter has no $elemMatch; element scores need a vector inside the elements, which a search cannot name", "line": 31, "column": 74}
+  ]
+}

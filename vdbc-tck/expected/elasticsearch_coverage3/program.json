@@ -1,0 +1,1 @@
+{"name": "elasticsearch_coverage3", "kind": "sample", "program": "spec/conformance/elasticsearch_coverage3/program.vecDSL", "ir": "spec/conformance/elasticsearch_coverage3/ir.json", "diagnostics": "spec/conformance/elasticsearch_coverage3/diagnostics.json", "targets": ["elasticsearch"], "irHash": "85912354a2f3be768f6ebde33df38488fa1b191e62b7315bcbc387efd6e81e25"}

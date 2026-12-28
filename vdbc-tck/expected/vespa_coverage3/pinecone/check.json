@@ -1,0 +1,14 @@
+{
+  "sample": "vespa_coverage3",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 32, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 35, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search returns no total hit count", "line": 37, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone scores each search in one stage (score_by), without prefetch stages", "line": 38, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone indexes cannot be renamed", "line": 63, "column": 36}
+  ]
+}

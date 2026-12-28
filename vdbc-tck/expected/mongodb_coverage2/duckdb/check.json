@@ -1,0 +1,13 @@
+{
+  "sample": "mongodb_coverage2",
+  "target": "duckdb",
+  "targetsClause": "targets [ duckdb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts extension returns scores only and has no highlighting function", "line": 48, "column": 66},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB explains query plans (EXPLAIN), not scores", "line": 53, "column": 58},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: DuckDB explains query plans (EXPLAIN), not scores", "line": 58, "column": 65},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on duckdb: the fts extension returns scores only and has no highlighting function", "line": 58, "column": 95}
+  ]
+}

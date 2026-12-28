@@ -1,0 +1,10 @@
+{
+  "sample": "qdrant_demo",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: Atlas Search scores string fields with BM25 directly and has no sparse vector field for BM25 weights. text_embedding, sparse_encoding: automated embedding (not configured in the Atlas Local image) ...", "line": 26, "column": 5}
+  ]
+}

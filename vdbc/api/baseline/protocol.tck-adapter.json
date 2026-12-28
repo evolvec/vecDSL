@@ -1,0 +1,337 @@
+{
+ "contract": "protocol.tck-adapter",
+ "elements": {
+  "case-input:connection": {
+   "kind": "member",
+   "role": "out",
+   "sig": "connection"
+  },
+  "case-input:hostOptions": {
+   "kind": "member",
+   "role": "out",
+   "sig": "hostOptions"
+  },
+  "case-input:program": {
+   "kind": "member",
+   "role": "out",
+   "sig": "program"
+  },
+  "case-input:steps": {
+   "kind": "member",
+   "role": "out",
+   "sig": "steps"
+  },
+  "case-input:target": {
+   "kind": "member",
+   "role": "out",
+   "sig": "target"
+  },
+  "message:bye(to runner)": {
+   "kind": "message",
+   "role": "out",
+   "sig": "bye adapter to runner"
+  },
+  "message:bye(to runner).type": {
+   "kind": "member",
+   "role": "in",
+   "sig": "type"
+  },
+  "message:case(to adapter)": {
+   "kind": "message",
+   "role": "in",
+   "sig": "case runner to adapter"
+  },
+  "message:case(to adapter).case": {
+   "kind": "member",
+   "role": "out",
+   "sig": "case"
+  },
+  "message:case(to adapter).check": {
+   "kind": "member",
+   "role": "out",
+   "sig": "check"
+  },
+  "message:case(to adapter).host": {
+   "kind": "member",
+   "role": "out",
+   "sig": "host"
+  },
+  "message:case(to adapter).inputs": {
+   "kind": "member",
+   "role": "out",
+   "sig": "inputs"
+  },
+  "message:case(to adapter).kitData": {
+   "kind": "member",
+   "role": "out",
+   "sig": "kitData"
+  },
+  "message:case(to adapter).level": {
+   "kind": "member",
+   "role": "out",
+   "sig": "level"
+  },
+  "message:case(to adapter).observe": {
+   "kind": "member",
+   "role": "out",
+   "sig": "observe"
+  },
+  "message:case(to adapter).type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "type"
+  },
+  "message:hello(to adapter)": {
+   "kind": "message",
+   "role": "in",
+   "sig": "hello runner to adapter"
+  },
+  "message:hello(to adapter).host": {
+   "kind": "member",
+   "role": "out",
+   "sig": "host"
+  },
+  "message:hello(to adapter).hostOptions": {
+   "kind": "member",
+   "role": "out",
+   "sig": "hostOptions"
+  },
+  "message:hello(to adapter).kit": {
+   "kind": "member",
+   "role": "out",
+   "sig": "kit"
+  },
+  "message:hello(to adapter).level": {
+   "kind": "member",
+   "role": "out",
+   "sig": "level"
+  },
+  "message:hello(to adapter).protocol": {
+   "kind": "member",
+   "role": "out",
+   "sig": "protocol"
+  },
+  "message:hello(to adapter).root": {
+   "kind": "member",
+   "role": "out",
+   "sig": "root"
+  },
+  "message:hello(to adapter).type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "type"
+  },
+  "message:hello(to adapter).vdbc": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vdbc"
+  },
+  "message:hello(to runner)": {
+   "kind": "message",
+   "role": "out",
+   "sig": "hello adapter to runner"
+  },
+  "message:hello(to runner).adapter": {
+   "kind": "member",
+   "role": "in",
+   "sig": "adapter"
+  },
+  "message:hello(to runner).host": {
+   "kind": "member",
+   "role": "in",
+   "sig": "host"
+  },
+  "message:hello(to runner).implements": {
+   "kind": "member",
+   "role": "in",
+   "sig": "implements"
+  },
+  "message:hello(to runner).protocol": {
+   "kind": "member",
+   "role": "in",
+   "sig": "protocol"
+  },
+  "message:hello(to runner).type": {
+   "kind": "member",
+   "role": "in",
+   "sig": "type"
+  },
+  "message:hello(to runner).version": {
+   "kind": "member",
+   "role": "in",
+   "sig": "version"
+  },
+  "message:result(to runner)": {
+   "kind": "message",
+   "role": "out",
+   "sig": "result adapter to runner"
+  },
+  "message:result(to runner).case": {
+   "kind": "member",
+   "role": "in",
+   "sig": "case"
+  },
+  "message:result(to runner).check": {
+   "kind": "member",
+   "role": "in",
+   "sig": "check"
+  },
+  "message:result(to runner).observed": {
+   "kind": "member",
+   "role": "in",
+   "sig": "observed"
+  },
+  "message:result(to runner).reason": {
+   "kind": "member",
+   "role": "in",
+   "sig": "reason"
+  },
+  "message:result(to runner).status": {
+   "kind": "member",
+   "role": "in",
+   "sig": "status"
+  },
+  "message:result(to runner).type": {
+   "kind": "member",
+   "role": "in",
+   "sig": "type"
+  },
+  "message:shutdown(to adapter)": {
+   "kind": "message",
+   "role": "in",
+   "sig": "shutdown runner to adapter"
+  },
+  "message:shutdown(to adapter).type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "type"
+  },
+  "step:bind": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step bind"
+  },
+  "step:bind.name": {
+   "kind": "member",
+   "role": "out",
+   "sig": "name"
+  },
+  "step:bind.value": {
+   "kind": "member",
+   "role": "out",
+   "sig": "value"
+  },
+  "step:bindings": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step bindings"
+  },
+  "step:bindings.statement": {
+   "kind": "member",
+   "role": "out",
+   "sig": "statement"
+  },
+  "step:capabilities": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step capabilities"
+  },
+  "step:check": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step check"
+  },
+  "step:commit": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step commit"
+  },
+  "step:connect": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step connect"
+  },
+  "step:connect.options": {
+   "kind": "member",
+   "optional": true,
+   "role": "out",
+   "sig": "options"
+  },
+  "step:connect.url": {
+   "kind": "member",
+   "optional": true,
+   "role": "out",
+   "sig": "url"
+  },
+  "step:execute": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step execute"
+  },
+  "step:execute.options": {
+   "kind": "member",
+   "role": "out",
+   "sig": "options"
+  },
+  "step:execute.statement": {
+   "kind": "member",
+   "role": "out",
+   "sig": "statement"
+  },
+  "step:fixture": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step fixture"
+  },
+  "step:fixture.cwd": {
+   "kind": "member",
+   "role": "out",
+   "sig": "cwd"
+  },
+  "step:fixture.files": {
+   "kind": "member",
+   "role": "out",
+   "sig": "files"
+  },
+  "step:prepare": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step prepare"
+  },
+  "step:prepare.options": {
+   "kind": "member",
+   "optional": true,
+   "role": "out",
+   "sig": "options"
+  },
+  "step:prepare.targets": {
+   "kind": "member",
+   "optional": true,
+   "role": "out",
+   "sig": "targets"
+  },
+  "step:prepareIr": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step prepareIr"
+  },
+  "step:prepareIr.ir": {
+   "kind": "member",
+   "role": "out",
+   "sig": "ir"
+  },
+  "step:prepareIr.options": {
+   "kind": "member",
+   "role": "out",
+   "sig": "options"
+  },
+  "step:rollback": {
+   "kind": "op",
+   "role": "in",
+   "sig": "step rollback"
+  }
+ },
+ "format": 1,
+ "marker": "1",
+ "title": "TCK runner-to-adapter protocol (vdbc-tck/ADAPTER.md)"
+}

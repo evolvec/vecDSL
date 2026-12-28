@@ -1,0 +1,49 @@
+{
+  "check": "T-PREP-4",
+  "level": "Core",
+  "code": "VC002",
+  "about": "A construct whose coverage row is pending gives a VC002 warning on its statement at prepare, and execution of that statement is refused in the pre-flight check. No shipped row is pending, so run_tck.py runs this check (and T-ERR-2) with the synthetic coverage index of vdbc-tck/tools/pending_fixture.py (VECDSL_COVERAGE_INDEX_OVERLAY), which marks Qdrant's Snapshot.scope pending.",
+  "program": "vdbc-tck/programs/T-PREP-4/program.vecDSL",
+  "target": "qdrant",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "warning",
+      "steps": [
+        {"op": "prepare"}
+      ],
+      "expect": [
+        {
+          "step": 0,
+          "ok": true,
+          "diagnosticsInclude": [
+            {"code": "VC002", "severity": "warning", "statement": "grouped", "construct": "Snapshot.scope"}
+          ],
+          "diagnosticsExclude": [
+            {"code": "VC002", "statement": "similar"}
+          ]
+        }
+      ]
+    },
+    {
+      "case": "refused",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "execute", "statement": "grouped"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VC002", "statement": "grouped"}
+      ]
+    },
+    {
+      "case": "other-statement",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "execute", "statement": "similar"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VC005", "statement": null}
+      ]
+    }
+  ]
+}

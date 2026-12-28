@@ -1,0 +1,233 @@
+{
+  "check": "T-BIND-2",
+  "level": "Core",
+  "code": "VB002",
+  "about": "For each EParamType, a value of another type raises VB002 at bind, and a value of the type is accepted. The json case uses the marker {\"$host\": \"non-json\"} (ADAPTER.md, \"Values\"), because every JSON value is a valid json binding.",
+  "program": "vdbc-tck/programs/T-BIND-2/program.vecDSL",
+  "target": "duckdb",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "vector-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "v", "value": "abc"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "v"}
+      ]
+    },
+    {
+      "case": "sparse_vector-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "sv", "value": [1.0, 2.0]}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "sv"}
+      ]
+    },
+    {
+      "case": "multi_vector-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "mv", "value": [0.1, 0.2, 0.3, 0.4]}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "mv"}
+      ]
+    },
+    {
+      "case": "text-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "q", "value": 42}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "q"}
+      ]
+    },
+    {
+      "case": "int-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "n", "value": 1.5}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "n"}
+      ]
+    },
+    {
+      "case": "float-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "p", "value": "cheap"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "p"}
+      ]
+    },
+    {
+      "case": "bool-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "flag", "value": "yes"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "flag"}
+      ]
+    },
+    {
+      "case": "string_list-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "cats", "value": "books"}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "cats"}
+      ]
+    },
+    {
+      "case": "records-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {
+          "op": "bind",
+          "name": "rows",
+          "value": {"id": 1}
+        }
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "rows"}
+      ]
+    },
+    {
+      "case": "json-wrong",
+      "steps": [
+        {"op": "prepare"},
+        {
+          "op": "bind",
+          "name": "doc",
+          "value": {"$host": "non-json"}
+        }
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB002", "statement": null, "parameter": "doc"}
+      ]
+    },
+    {
+      "case": "vector-right",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "v", "value": [0.9, 0.1, 0.0, 0.1]}
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    },
+    {
+      "case": "sparse_vector-right",
+      "steps": [
+        {"op": "prepare"},
+        {
+          "op": "bind",
+          "name": "sv",
+          "value": {"indices": [0, 3], "values": [1.0, 0.5]}
+        }
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    },
+    {
+      "case": "multi_vector-right",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "mv", "value": [[0.1, 0.2, 0.3, 0.4], [0.4, 0.3, 0.2, 0.1]]}
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    },
+    {
+      "case": "text-right",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "q", "value": "vector database"}
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    },
+    {
+      "case": "int-right",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "n", "value": 3}
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    },
+    {
+      "case": "float-right",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "p", "value": 60.5}
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    },
+    {
+      "case": "bool-right",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "flag", "value": true}
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    },
+    {
+      "case": "string_list-right",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "cats", "value": ["books", "kitchen"]}
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    },
+    {
+      "case": "records-right",
+      "steps": [
+        {"op": "prepare"},
+        {
+          "op": "bind",
+          "name": "rows",
+          "value": [
+            {"id": 1, "title": "One", "category": "books", "price": 9.5, "inStock": true, "meta": null, "embedding": [0.9, 0.1, 0.0, 0.1]}
+          ]
+        }
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    },
+    {
+      "case": "json-right",
+      "steps": [
+        {"op": "prepare"},
+        {
+          "op": "bind",
+          "name": "doc",
+          "value": {"edition": 2, "tags": ["a", "b"]}
+        }
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    }
+  ]
+}

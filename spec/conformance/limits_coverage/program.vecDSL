@@ -1,0 +1,40 @@
+script limitsCoverage
+targets [ weaviate, chroma, pinecone, elasticsearch, opensearch, mongodb ]
+version "1.0"
+description "Field limits on the six targets whose runtime checks them: values at max_size in UTF-8 bytes (ASCII and multi-byte), at max-length in characters, at array_len, and vector_dim equal to the dimension, written by insert, upsert, update with set and update from records, then read back and found by an exact filter through a parameter; on a fresh server, which the program leaves as found. The values one byte, one character or one item over each limit are refused before the write"
+param wanted : text = "abcdef"
+param wantedTitles : string_list = ["abcdef", "none"]
+
+dropOld: drop notes if-exists
+
+createNotes: create collection notes {
+    primary id
+    field id type int
+    field body type varchar field-limit bodySize max_size = 8
+    field title type varchar max-length 6
+    field tags type array element-type varchar field-limit tagLimit array_len = 2
+    vector-field embedding type float_vector dim 4 metric cosine field-limit dimLimit vector_dim = 4
+}
+
+atLimit: insert into notes values [
+    { id: 1, body: "abcdefgh", title: "abcdef", tags: ["a", "b"], embedding: [0.9, 0.1, 0.0, 0.1] },
+    { id: 2, body: "éééé", title: "éééééé", tags: ["c"], embedding: [0.1, 0.9, 0.1, 0.0] }
+] wait
+
+upsertAtLimit: upsert into notes values [
+    { id: 3, body: "ab€def", title: "日本語のメモ", tags: ["d", "e"], embedding: [0.0, 0.1, 0.9, 0.1] }
+] wait
+
+setAtLimit: update notes set { body: "日本ab" } ids [1] wait
+
+recordsAtLimit: update notes values [ { id: 2, tags: ["x", "y"] } ] ids [2] wait
+
+countAll: count in notes
+
+byTitle: count in notes where title eq $wanted
+
+byTitles: count in notes where title in $wantedTitles
+
+readBack: get from notes ids [1, 2, 3] output [body, title, tags]
+
+dropAgain: drop notes

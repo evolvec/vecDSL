@@ -1,0 +1,108 @@
+{
+ "decision": "D38",
+ "about": "Constructs the rule checks report and D38 permits, or that are open items with a reason. Each entry names its rule, the drivers it covers (an explicit list: a new driver is never covered by an old entry), a regular expression of the finding's symbol, the reason, and, for an open item, its id (vdbc/DECISIONS.md, D38). An entry no finding uses fails the check, so a fixed item must leave the register.",
+ "exceptions": [
+  {
+   "rule": "ARCH-CACHE",
+   "drivers": ["typescript/chroma", "typescript/duckdb", "typescript/elasticsearch", "typescript/lancedb", "typescript/milvus", "typescript/mongodb", "typescript/opensearch", "typescript/oracledb", "typescript/pgvector", "typescript/pinecone", "typescript/qdrant", "typescript/redis", "typescript/vespa", "typescript/weaviate"],
+   "symbol": "module let (runtimeModule|runtimeSource|shapesModule)",
+   "reason": "D38, permitted memo: the runtime library the driver loaded once per process and its source text (what VendorDriver.runtime() hands the core for the identity check of SPEC 9.1). Derived from the installed package only, never from a statement, a plan, a binding or a result."
+  },
+  {
+   "rule": "ARCH-CACHE",
+   "drivers": ["typescript/chroma", "typescript/elasticsearch", "typescript/mongodb", "typescript/opensearch", "typescript/pinecone", "typescript/qdrant"],
+   "symbol": "module let clientClasses",
+   "reason": "D38, permitted memo: the SDK's client classes (its CommonJS and ES module builds are two classes of one version) that wrap() accepts. Derived from the installed SDK only."
+  },
+  {
+   "rule": "ARCH-CACHE",
+   "drivers": ["typescript/chroma"],
+   "symbol": "module WeakMap HEADER_CLASSES",
+   "reason": "D38, permitted memo: one subclass of the runtime's Client per loaded runtime module (the headers the connection sends), keyed weakly by the module."
+  },
+  {
+   "rule": "ARCH-CACHE",
+   "drivers": ["python/chroma"],
+   "symbol": "module state _SUBCLASSES",
+   "reason": "D38, permitted memo: one subclass of the runtime's Client per loaded runtime module, as HEADER_CLASSES in TypeScript."
+  },
+  {
+   "rule": "ARCH-CACHE",
+   "drivers": ["typescript/qdrant"],
+   "symbol": "module WeakSet ENRICHED",
+   "reason": "D38, permitted: a mark on an error object so that the server's text is appended to its message once; it holds no value of a statement and is weak."
+  },
+  {
+   "rule": "ARCH-CACHE",
+   "drivers": ["typescript/pgvector"],
+   "symbol": "module WeakMap (TRACKED|POOLED)",
+   "reason": "D38, permitted: per-connection state, keyed weakly by the connection object: TRACKED, the statement a connection runs, for the cancellation watch (SPEC 6.4, Execution, item 6); POOLED, the client a wrapped application pg.Pool lent, returned at close. Neither holds a result or pools connections of the driver's own."
+  },
+  {
+   "rule": "ARCH-CACHE",
+   "drivers": ["java/chroma", "java/duckdb", "java/elasticsearch", "java/lancedb", "java/mongodb", "java/opensearch", "java/pgvector", "java/qdrant", "java/redis", "java/vespa", "java/oracledb", "java/pinecone"],
+   "symbol": "computeIfAbsent",
+   "reason": "D38, permitted memo: per session, the runtime client adopted for each generated runtime class (each generated module is loaded by its own class loader, so its Client is a distinct class); the map lives and dies with the session and holds no result."
+  },
+  {
+   "rule": "ARCH-RETRY",
+   "drivers": ["python/duckdb", "typescript/duckdb", "java/duckdb"],
+   "symbol": "loop in (_end_aborted|endAborted)|name attempt",
+   "reason": "D38, permitted as session recovery: after a statement was stopped at its deadline or by cancel, the driver sends ROLLBACK at most three times, because an interrupt still pending on the DuckDB connection fails the first one. No statement is repeated. The ROLLBACK is a vendor operation the driver issues of its own."
+  },
+  {
+   "rule": "ARCH-SLEEP",
+   "drivers": ["java/duckdb", "java/pgvector", "java/oracledb"],
+   "symbol": "Thread\\.sleep",
+   "reason": "D38, permitted: the tick (5 ms) of the cancellation watch thread that honors the context's deadline and cancel (SPEC 9.1, execute; SPEC 6.4, Execution, item 6). Not a visibility wait. The Java core offers no watch, so each driver writes its own."
+  },
+  {
+   "rule": "ARCH-SLEEP",
+   "drivers": ["typescript/duckdb", "typescript/oracledb", "typescript/pgvector"],
+   "symbol": "setTimeout|setInterval",
+   "reason": "D38, permitted: the deadline timer and the repeated interrupt of the cancellation watch (SPEC 6.4, Execution, item 6), and in pgvector the wait for an interrupt being sent to finish before the watch ends. Not a visibility wait. The TypeScript core offers no watch."
+  },
+  {
+   "rule": "ARCH-SPI",
+   "drivers": ["java/chroma"],
+   "symbol": "method ChromaDriver\\.isClosed",
+   "reason": "Open item BH-OI-3: the Java TCK calls it reflectively (vdbc-java/tck/src/org/ftn/vecdsl/vdbc/tck/ChromaWeaviate.java, getMethod(\"isClosed\")), which needs it public. The probe belongs in a test-support surface, not in the driver's API.",
+   "open": "BH-OI-3"
+  },
+  {
+   "rule": "ARCH-SPI",
+   "drivers": ["java/weaviate"],
+   "symbol": "method WeaviateDriver\\.grpcAnswers",
+   "reason": "Open item BH-OI-3: the Java TCK calls it reflectively (ChromaWeaviate.java, getMethod(\"grpcAnswers\")).",
+   "open": "BH-OI-3"
+  },
+  {
+   "rule": "ARCH-SPI",
+   "drivers": ["typescript/chroma", "typescript/duckdb", "typescript/elasticsearch", "typescript/lancedb", "typescript/milvus", "typescript/mongodb", "typescript/opensearch", "typescript/pgvector", "typescript/qdrant", "typescript/redis", "typescript/vespa", "typescript/weaviate"],
+   "symbol": "export (adapt|runtime|installedVersion|inTildeRange|inTilde)",
+   "reason": "Open item BH-OI-2: the package entry exports helpers its unit tests import (test/driver.test.ts imports them from the package name). installedVersion and the tilde-range check are the same code in eleven packages and belong in @vecdsl/driver; adapt and runtime are test seams. Frozen by this entry: a new export, or an export in a new driver, fails the check.",
+   "open": "BH-OI-2"
+  },
+  {
+   "rule": "ARCH-SPI",
+   "drivers": ["typescript/chroma", "typescript/qdrant", "typescript/weaviate"],
+   "symbol": "export CLOSED",
+   "reason": "Open item BH-OI-2: the symbol (Symbol.for) that marks an owned client closed, exported for the unit tests.",
+   "open": "BH-OI-2"
+  },
+  {
+   "rule": "ARCH-SPI",
+   "drivers": ["typescript/chroma", "typescript/duckdb", "typescript/lancedb", "typescript/milvus", "typescript/mongodb", "typescript/qdrant", "typescript/vespa", "typescript/weaviate"],
+   "symbol": "export (STATUS_OF|uriOf|endAborted|liteMessage|CODE_NAMES|endpoint|localModeMessage|withServerText|base|baseOf|port)",
+   "reason": "Open item BH-OI-2: vendor-specific helpers exported for the unit tests.",
+   "open": "BH-OI-2"
+  },
+  {
+   "rule": "ARCH-SPI",
+   "drivers": ["typescript/elasticsearch", "typescript/milvus", "typescript/mongodb", "typescript/opensearch", "typescript/redis", "typescript/vespa"],
+   "symbol": "export (EsClientLike|MilvusClientLike|MongoClientLike|OsClientLike|RedisLike|VespaClientLike)",
+   "reason": "Open item BH-OI-2: a structural type of the vendor client exported from the entry point (compile-time API).",
+   "open": "BH-OI-2"
+  }
+ ]
+}

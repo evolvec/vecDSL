@@ -1,0 +1,11 @@
+**
+!out/extension.js
+!server/vecdsl-lsp.jar
+!syntaxes/vecdsl.tmLanguage.json
+!syntaxes/vecdsl.injection.*.json
+!language-configuration.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!NOTICE
+!THIRD-PARTY-NOTICES.txt

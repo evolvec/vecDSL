@@ -1,0 +1,21 @@
+{
+  "sample": "milvus_full",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 33, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone isolates data by namespace only (vecDSL tenants and namespaces are Pinecone namespaces)", "line": 43, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: an API key reaches one Pinecone project, and projects are created through the Admin API with service-account credentials", "line": 51, "column": 21},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 66, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 66, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone maintains its indexes with every write and has no rebuild call", "line": 92, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone maintains its indexes with every write and has no rebuild call", "line": 94, "column": 17},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone search has no grouping", "line": 128, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: see group-by", "line": 128, "column": 90},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone serverless indexes have no memory residency to release", "line": 166, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 180, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone indexes cannot be renamed", "line": 212, "column": 36}
+  ]
+}

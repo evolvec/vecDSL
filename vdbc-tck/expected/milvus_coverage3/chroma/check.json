@@ -1,0 +1,14 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "chroma",
+  "targetsClause": "targets [ chroma ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma stores the records of every collection itself", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma stores the records of every collection itself", "line": 37, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the open-source Chroma server has no authentication (chroma run allows every request)", "line": 46, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the open-source Chroma server has no authentication (chroma run allows every request)", "line": 47, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the open-source Chroma server has no authentication (chroma run allows every request)", "line": 55, "column": 9}
+  ]
+}

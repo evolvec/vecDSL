@@ -1,0 +1,1 @@
+{"name": "lancedb_demo", "kind": "sample", "program": "spec/conformance/lancedb_demo/program.vecDSL", "ir": "spec/conformance/lancedb_demo/ir.json", "diagnostics": "spec/conformance/lancedb_demo/diagnostics.json", "targets": ["lancedb"], "irHash": "cd18973e880888d40e608a63c3f38dc445800f6c6be6647f1faa316fbb53f81e"}

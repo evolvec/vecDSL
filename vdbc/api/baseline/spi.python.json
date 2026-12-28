@@ -1,0 +1,505 @@
+{
+ "contract": "spi.python",
+ "elements": {
+  "spi.CandidateHit": {
+   "kind": "class",
+   "role": "in",
+   "sig": "class CandidateHit(Protocol)"
+  },
+  "spi.CandidateHit.explanation": {
+   "kind": "member",
+   "role": "in",
+   "sig": "explanation: JsonValue"
+  },
+  "spi.CandidateHit.fields": {
+   "kind": "member",
+   "role": "in",
+   "sig": "fields: Mapping[str, JsonValue]"
+  },
+  "spi.CandidateHit.highlight": {
+   "kind": "member",
+   "role": "in",
+   "sig": "highlight: JsonValue"
+  },
+  "spi.CandidateHit.key": {
+   "kind": "member",
+   "role": "in",
+   "sig": "key: str | int"
+  },
+  "spi.CandidateHit.native_score": {
+   "kind": "member",
+   "role": "in",
+   "sig": "native_score: float | None"
+  },
+  "spi.CandidateHit.score": {
+   "kind": "member",
+   "role": "in",
+   "sig": "score: float | None"
+  },
+  "spi.CandidateHit.vectors": {
+   "kind": "member",
+   "role": "in",
+   "sig": "vectors: Mapping[str, Sequence[float]] | None"
+  },
+  "spi.CollectionInfo": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class CollectionInfo(Protocol)"
+  },
+  "spi.CollectionInfo.key_field": {
+   "kind": "member",
+   "role": "out",
+   "sig": "key_field: str"
+  },
+  "spi.CollectionInfo.key_type": {
+   "kind": "member",
+   "role": "out",
+   "sig": "key_type: str"
+  },
+  "spi.CollectionInfo.name": {
+   "kind": "member",
+   "role": "out",
+   "sig": "name: str"
+  },
+  "spi.CollectionInfo.vector_fields": {
+   "kind": "member",
+   "role": "out",
+   "sig": "vector_fields: Mapping[str, Mapping[str, JsonValue]]"
+  },
+  "spi.Descriptor": {
+   "kind": "class",
+   "role": "in",
+   "sig": "class Descriptor(Protocol)"
+  },
+  "spi.Descriptor.conformance": {
+   "kind": "member",
+   "role": "in",
+   "sig": "conformance: Conformance"
+  },
+  "spi.Descriptor.driver_version": {
+   "kind": "member",
+   "role": "in",
+   "sig": "driver_version: str"
+  },
+  "spi.Descriptor.python_min": {
+   "kind": "member",
+   "role": "in",
+   "sig": "python_min: str | None"
+  },
+  "spi.Descriptor.sdk": {
+   "kind": "member",
+   "role": "in",
+   "sig": "sdk: SdkInfo"
+  },
+  "spi.Descriptor.vdbc_version": {
+   "kind": "member",
+   "role": "in",
+   "sig": "vdbc_version: str"
+  },
+  "spi.Descriptor.vecdsl_range": {
+   "kind": "member",
+   "role": "in",
+   "sig": "vecdsl_range: str"
+  },
+  "spi.Descriptor.vendor": {
+   "kind": "member",
+   "role": "in",
+   "sig": "vendor: str"
+  },
+  "spi.ExecutionContext": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class ExecutionContext(Protocol)"
+  },
+  "spi.ExecutionContext.cancelled": {
+   "kind": "member",
+   "params": [],
+   "returns": "bool",
+   "role": "out",
+   "sig": "def cancelled(self) -> bool"
+  },
+  "spi.ExecutionContext.env": {
+   "kind": "member",
+   "role": "out",
+   "sig": "env: Callable[[str], str | None]"
+  },
+  "spi.ExecutionContext.native_score": {
+   "kind": "member",
+   "role": "out",
+   "sig": "native_score: bool"
+  },
+  "spi.ExecutionContext.timeout_ms": {
+   "kind": "member",
+   "role": "out",
+   "sig": "timeout_ms: int | None"
+  },
+  "spi.RawResult": {
+   "kind": "alias",
+   "role": "in",
+   "sig": "RawResult = Sequence[CandidateHit] | Mapping[Literal['hits', 'total', 'aggregations', 'groups'], JsonValue] | Mapping[str, int] | JsonValue | None"
+  },
+  "spi.RuntimeRefusal": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class RuntimeRefusal(Exception)"
+  },
+  "spi.Session": {
+   "kind": "class",
+   "role": "in",
+   "sig": "class Session(Protocol)"
+  },
+  "spi.Session.client": {
+   "kind": "member",
+   "role": "in",
+   "sig": "client: Any"
+  },
+  "spi.Session.owned": {
+   "kind": "member",
+   "role": "in",
+   "sig": "owned: bool"
+  },
+  "spi.Session.runtime_client": {
+   "kind": "member",
+   "role": "in",
+   "sig": "runtime_client: Any"
+  },
+  "spi.Session.settings": {
+   "kind": "member",
+   "role": "in",
+   "sig": "settings: list[str]"
+  },
+  "spi.StatementPlan": {
+   "kind": "class",
+   "role": "out",
+   "sig": "class StatementPlan(Protocol)"
+  },
+  "spi.StatementPlan.collections": {
+   "kind": "member",
+   "role": "out",
+   "sig": "collections: Mapping[str, CollectionInfo]"
+  },
+  "spi.StatementPlan.compiled": {
+   "kind": "member",
+   "role": "out",
+   "sig": "compiled: Callable[..., Any]"
+  },
+  "spi.StatementPlan.construct": {
+   "kind": "member",
+   "role": "out",
+   "sig": "construct: str"
+  },
+  "spi.StatementPlan.index": {
+   "kind": "member",
+   "role": "out",
+   "sig": "index: int"
+  },
+  "spi.StatementPlan.ir": {
+   "kind": "member",
+   "role": "out",
+   "sig": "ir: Mapping[str, JsonValue]"
+  },
+  "spi.StatementPlan.kind": {
+   "kind": "member",
+   "role": "out",
+   "sig": "kind: ResultKind"
+  },
+  "spi.StatementPlan.label": {
+   "kind": "member",
+   "role": "out",
+   "sig": "label: str | None"
+  },
+  "spi.StatementPlan.parameters": {
+   "kind": "member",
+   "role": "out",
+   "sig": "parameters: Sequence[str]"
+  },
+  "spi.StatementPlan.provenance": {
+   "kind": "member",
+   "role": "out",
+   "sig": "provenance: Sequence[ProvenanceEntry]"
+  },
+  "spi.VendorDriver": {
+   "kind": "class",
+   "role": "in",
+   "sig": "class VendorDriver(Protocol)"
+  },
+  "spi.VendorDriver.accepts": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "str"
+    }
+   ],
+   "returns": "bool",
+   "role": "in",
+   "sig": "def accepts(self, url: str) -> bool"
+  },
+  "spi.VendorDriver.close": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "session",
+     "optional": false,
+     "type": "Session"
+    }
+   ],
+   "returns": "None",
+   "role": "in",
+   "sig": "def close(self, session: Session) -> None"
+  },
+  "spi.VendorDriver.descriptor": {
+   "kind": "member",
+   "params": [],
+   "returns": "Descriptor",
+   "role": "in",
+   "sig": "def descriptor(self) -> Descriptor"
+  },
+  "spi.VendorDriver.execute": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "session",
+     "optional": false,
+     "type": "Session"
+    },
+    {
+     "name": "plan",
+     "optional": false,
+     "type": "StatementPlan"
+    },
+    {
+     "name": "bindings",
+     "optional": false,
+     "type": "Mapping[str, Any]"
+    },
+    {
+     "name": "context",
+     "optional": false,
+     "type": "ExecutionContext"
+    }
+   ],
+   "returns": "RawResult",
+   "role": "in",
+   "sig": "def execute(self, session: Session, plan: StatementPlan, bindings: Mapping[str, Any], context: ExecutionContext) -> RawResult"
+  },
+  "spi.VendorDriver.features": {
+   "kind": "member",
+   "params": [],
+   "returns": "DriverFeatures",
+   "role": "in",
+   "sig": "def features(self) -> DriverFeatures"
+  },
+  "spi.VendorDriver.is_valid": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "session",
+     "optional": false,
+     "type": "Session"
+    },
+    {
+     "name": "timeout_ms",
+     "optional": true,
+     "type": "int | None"
+    }
+   ],
+   "returns": "bool",
+   "role": "in",
+   "sig": "def is_valid(self, session: Session, timeout_ms: int | None=None) -> bool"
+  },
+  "spi.VendorDriver.open": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "url",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "options",
+     "optional": false,
+     "type": "Mapping[str, Any]"
+    },
+    {
+     "name": "env",
+     "optional": false,
+     "type": "Callable[[str], str | None]"
+    }
+   ],
+   "returns": "Session",
+   "role": "in",
+   "sig": "def open(self, url: str, options: Mapping[str, Any], env: Callable[[str], str | None]) -> Session"
+  },
+  "spi.VendorDriver.server_version": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "session",
+     "optional": false,
+     "type": "Session"
+    }
+   ],
+   "returns": "str | None",
+   "role": "in",
+   "sig": "def server_version(self, session: Session) -> str | None"
+  },
+  "spi.VendorDriver.translate": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "error",
+     "optional": false,
+     "type": "BaseException"
+    }
+   ],
+   "returns": "VendorFailure",
+   "role": "in",
+   "sig": "def translate(self, error: BaseException) -> VendorFailure"
+  },
+  "spi.VendorDriver.wrap": {
+   "kind": "member",
+   "params": [
+    {
+     "name": "client",
+     "optional": false,
+     "type": "Any"
+    },
+    {
+     "name": "options",
+     "optional": false,
+     "type": "Mapping[str, Any]"
+    }
+   ],
+   "returns": "Session",
+   "role": "in",
+   "sig": "def wrap(self, client: Any, options: Mapping[str, Any]) -> Session"
+  },
+  "spi.VendorFailure": {
+   "kind": "class",
+   "role": "in",
+   "sig": "class VendorFailure(Protocol)"
+  },
+  "spi.VendorFailure.code": {
+   "kind": "member",
+   "literals": [
+    "'VE000'",
+    "'VE001'",
+    "'VE002'",
+    "'VE003'",
+    "'VN000'",
+    "'VN001'",
+    "'VT000'",
+    "'VT001'"
+   ],
+   "role": "in",
+   "sig": "code: Literal['VE000', 'VE001', 'VE002', 'VE003', 'VN000', 'VN001', 'VT000', 'VT001']"
+  },
+  "spi.VendorFailure.transient": {
+   "kind": "member",
+   "role": "in",
+   "sig": "transient: bool"
+  },
+  "spi.VendorFailure.vendor_code": {
+   "kind": "member",
+   "role": "in",
+   "sig": "vendor_code: str | None"
+  },
+  "spi.VendorFailure.vendor_message": {
+   "kind": "member",
+   "role": "in",
+   "sig": "vendor_message: str"
+  },
+  "spi.driver_error": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "code",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "message",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "cause",
+     "optional": true,
+     "type": "BaseException | None"
+    }
+   ],
+   "returns": "Error",
+   "role": "out",
+   "sig": "def driver_error(code: str, message: str, cause: BaseException | None=None) -> Error"
+  },
+  "spi.driver_features": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "cancel=",
+     "optional": false,
+     "type": "bool"
+    },
+    {
+     "name": "timeout=",
+     "optional": false,
+     "type": "Literal['vendor', 'core']"
+    },
+    {
+     "name": "windowed_totals=",
+     "optional": false,
+     "type": "bool"
+    },
+    {
+     "name": "session_settings=",
+     "optional": true,
+     "type": "Sequence[str]"
+    },
+    {
+     "name": "native_score=",
+     "optional": true,
+     "type": "bool"
+    }
+   ],
+   "returns": "DriverFeatures",
+   "role": "out",
+   "sig": "def driver_features(*, cancel: bool, timeout: Literal['vendor', 'core'], windowed_totals: bool, session_settings: Sequence[str]=(), native_score: bool=False) -> DriverFeatures"
+  },
+  "spi.kind_of": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "node",
+     "optional": false,
+     "type": "Mapping[str, JsonValue]"
+    }
+   ],
+   "returns": "ResultKind",
+   "role": "out",
+   "sig": "def kind_of(node: Mapping[str, JsonValue]) -> ResultKind"
+  },
+  "spi.sdk_info": {
+   "kind": "function",
+   "params": [
+    {
+     "name": "package",
+     "optional": false,
+     "type": "str"
+    },
+    {
+     "name": "supported",
+     "optional": false,
+     "type": "str"
+    }
+   ],
+   "returns": "SdkInfo",
+   "role": "out",
+   "sig": "def sdk_info(package: str, supported: str) -> SdkInfo"
+  }
+ },
+ "format": 1,
+ "marker": "0.1",
+ "title": "Driver SPI, Python (vecdsl.spi stub)"
+}

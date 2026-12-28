@@ -1,0 +1,41 @@
+script bindTypes
+version "1.0"
+description "One parameter of every EParamType, each read by a statement"
+param v : vector
+param sv : sparse_vector
+param mv : multi_vector
+param q : text
+param n : int
+param p : float
+param flag : bool
+param cats : string_list
+param rows : records
+param doc : json
+
+createItems: create collection items {
+    primary id
+    field id type int
+    field title type varchar max-length 256 full-text
+    field category type varchar max-length 64
+    field price type float
+    field inStock type bool
+    field meta type json nullable
+    vector-field embedding type float_vector dim 4 metric cosine
+    vector-field sparseTerms type sparse_float_vector
+    vector-field tokens type float_vector dim 4 metric cosine multivector
+} if-not-exists
+
+loadRows: insert into items from-param $rows wait
+
+annotated: insert into items values [
+    { id: 9, title: "Annotated", category: "books", price: 1.0, inStock: true, meta: $doc, embedding: [0.1, 0.2, 0.3, 0.4] }
+] wait
+
+dense: vector-search in items top 3 query vector $v using embedding output [title]
+    where price lte $p and inStock eq $flag and category in $cats and id gt $n
+
+sparseQuery: vector-search in items top 3 query sparse_vector $sv using sparseTerms output [title]
+
+multiQuery: vector-search in items top 3 query multi_vector $mv using tokens output [title]
+
+words: search in items top 3 query text $q fields [title] output [title]

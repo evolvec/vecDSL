@@ -1,0 +1,26 @@
+{
+  "sample": "pgvector_full",
+  "target": "qdrant",
+  "targetsClause": "targets [ qdrant ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant keeps all collections of a server in one namespace (it has no database API).", "line": 20, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant 1.20 has no server-side roles. Access is scoped by JWT tokens signed with the API key (jwt_rbac). Sign a token outside the program and pass it as the connection's api-key. Qdrant has no server- ...", "line": 57, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant applies each write on its own (a batch update is ordered, not atomic).", "line": 105, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant serves every collection and has no release (memory placement is set per component: cold, cached or pinned)", "line": 183, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant pages queries by offset and scrolls by point id, not by an opaque cursor", "line": 255, "column": 90},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant pages queries by offset and scrolls by point id, not by an opaque cursor", "line": 257, "column": 82},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant pages queries by offset and scrolls by point id, not by an opaque cursor", "line": 259, "column": 45},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant returns no total hit count with query results", "line": 265, "column": 81},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 265, "column": 104},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant orders query results by score (order_by replaces the query)", "line": 267, "column": 88},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant returns no total hit count with query results", "line": 271, "column": 73},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant aggregates only as facet counts over a filter, not over search results", "line": 272, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant returns no highlighted fragments", "line": 280, "column": 79},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant returns no total hit count with query results", "line": 294, "column": 78},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant returns no highlighted fragments", "line": 294, "column": 100},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant applies MMR to nearest-vector queries only", "line": 299, "column": 75},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on qdrant: Qdrant orders query results by score (order_by replaces the query)", "line": 299, "column": 93}
+  ]
+}

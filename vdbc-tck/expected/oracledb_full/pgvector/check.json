@@ -1,0 +1,12 @@
+{
+  "sample": "oracledb_full",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: full-text search matches normalized lexemes exactly (pg_trgm similarity is a separate operator without ts_rank scores)", "line": 316, "column": 88},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: a tsquery phrase fixes the distance between terms (<N>) and has no slop", "line": 318, "column": 99},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL rows carry no version number (xmin is the id of the inserting transaction), and the generator adds no version column", "line": 320, "column": 67}
+  ]
+}

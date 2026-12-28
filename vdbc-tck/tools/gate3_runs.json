@@ -1,0 +1,173 @@
+{
+  "about": "Gate 3, Python host, level VDBC Execute: the run of record per vendor (Windows laptop unless noted). cases, passed, failed, skipped are the TCK totals of the run of record; runs is how many consecutive runs gave the same totals (a note says when later runs were narrowed); version is the image digest of the server, or the engine or SDK version for embedded and hosted targets. Filled from the project's run records; gate3_table.py --fill replaces a row from report-python-execute.json files.",
+  "rows": [
+    {
+      "vendor": "duckdb",
+      "engine": "embedded (vecdsl:duckdb::memory:)",
+      "cases": 373,
+      "passed": 367,
+      "failed": 0,
+      "skipped": 6,
+      "runs": 1,
+      "date": "2026-11-24",
+      "version": "duckdb 2.0.1 with duckdb-core-ext-vss and -fts",
+      "note": "also with Python 3.11 and 3.12 on Linux on 25 Nov, same totals"
+    },
+    {
+      "vendor": "lancedb",
+      "engine": "embedded (vecdsl:lancedb:<folder>)",
+      "cases": 327,
+      "passed": 321,
+      "failed": 0,
+      "skipped": 6,
+      "runs": 1,
+      "date": "2026-11-24",
+      "version": "lancedb 0.41.0",
+      "note": "also with Python 3.11 and 3.12 on Linux on 25 Nov, same totals"
+    },
+    {
+      "vendor": "qdrant",
+      "engine": "server",
+      "cases": 341,
+      "passed": 338,
+      "failed": 0,
+      "skipped": 3,
+      "runs": 1,
+      "date": "2026-11-23",
+      "version": "qdrant/qdrant:v1.20.0 (digest not recorded)",
+      "note": ""
+    },
+    {
+      "vendor": "pgvector",
+      "engine": "server",
+      "cases": 329,
+      "passed": 326,
+      "failed": 0,
+      "skipped": 3,
+      "runs": 1,
+      "date": "2026-11-23",
+      "version": "pgvector/pgvector:0.8.7-pg18-trixie sha256:9d9c930220cb9bf2f956d10a8f909cf9973d9672ca0278aef2c1e6facccad2e0",
+      "note": ""
+    },
+    {
+      "vendor": "milvus",
+      "engine": "server (standalone, etcd, MinIO)",
+      "cases": 320,
+      "passed": 317,
+      "failed": 0,
+      "skipped": 3,
+      "runs": 1,
+      "date": "2026-11-24",
+      "version": "milvusdb/milvus:v3.0.4 (digest not recorded)",
+      "note": "and 10 of 10 runs of chroma_demo T-EXEC-1 and T-RS-1 after the text-match wait"
+    },
+    {
+      "vendor": "elasticsearch",
+      "engine": "server",
+      "cases": 324,
+      "passed": 318,
+      "failed": 0,
+      "skipped": 6,
+      "runs": 3,
+      "date": "2026-11-24",
+      "version": "elasticsearch:9.5.6 sha256:79b4f1de4c15e6eca824723086a51e5934406d614d410cc11be77748cafac537",
+      "note": "after the refresh that follows a synchronous force merge"
+    },
+    {
+      "vendor": "chroma",
+      "engine": "server",
+      "cases": 311,
+      "passed": 308,
+      "failed": 0,
+      "skipped": 3,
+      "runs": 1,
+      "date": "2026-11-23",
+      "version": "chromadb/chroma:1.5.9 (digest not recorded)",
+      "note": ""
+    },
+    {
+      "vendor": "weaviate",
+      "engine": "server",
+      "cases": 335,
+      "passed": 331,
+      "failed": 0,
+      "skipped": 4,
+      "runs": 1,
+      "date": "2026-11-23",
+      "version": "cr.weaviate.io/semitechnologies/weaviate:1.40.4 (digest not recorded)",
+      "note": ""
+    },
+    {
+      "vendor": "opensearch",
+      "engine": "server",
+      "cases": 321,
+      "passed": 318,
+      "failed": 0,
+      "skipped": 3,
+      "runs": 5,
+      "date": "2026-11-24",
+      "version": "opensearchproject/opensearch:3.9.0 sha256:3bf4fe26aeb9f7b03c0ebcb1302bb24e855ee6b89fd926d26a71a83ef6f7e076",
+      "note": "five consecutive runs after the refresh of server finding 8"
+    },
+    {
+      "vendor": "redis",
+      "engine": "server",
+      "cases": 321,
+      "passed": 318,
+      "failed": 0,
+      "skipped": 3,
+      "runs": 3,
+      "date": "2026-11-24",
+      "version": "redis:8.10.3-trixie sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53",
+      "note": ""
+    },
+    {
+      "vendor": "mongodb",
+      "engine": "server (Atlas Local, mongot)",
+      "cases": 332,
+      "passed": 326,
+      "failed": 0,
+      "skipped": 6,
+      "runs": 3,
+      "date": "2026-11-25",
+      "version": "mongodb/mongodb-atlas-local:9.0.4 sha256:3dd8f07f2d468370985ed54becda0e0c3a87e54a81d0dc8f29577e82f081c27f",
+      "note": "three statements of mongodb_full marked scoreVolatile (D28)"
+    },
+    {
+      "vendor": "vespa",
+      "engine": "server",
+      "cases": 324,
+      "passed": 316,
+      "failed": 1,
+      "skipped": 7,
+      "runs": 1,
+      "date": "2026-11-25",
+      "version": "vespaengine/vespa:8.781.11 sha256:93268edd995b4e671be33babf7ebac55155fd0f330bb0b02123d1fbf3a9d1df0",
+      "note": "the failure is T-SEC-3 literal@vespa, which passed 3 of 3 on a fresh node (a 404 right after the previous case's application was removed); runs 2 and 3 narrowed to T-EXEC-1 and T-RS-1: 14 of 14 each"
+    },
+    {
+      "vendor": "oracledb",
+      "engine": "server",
+      "cases": 332,
+      "passed": 326,
+      "failed": 0,
+      "skipped": 6,
+      "runs": 1,
+      "date": "2026-11-28",
+      "version": "23.26.3.0 f988b0c04c4c sha256:f988b0c04c4c386cd306a2a914c0d7a9702d83acc31b064a28ad8eb6278a8fba container-registry.oracle.com/database/free@sha256:f988b0c04c4c386cd306a2a914c0d7a9702d83acc31b064a28ad8eb6278a8fba created 2026-07-05T22:08:53.656424127Z",
+      "note": ""
+    },
+    {
+      "vendor": "pinecone",
+      "engine": "hosted (Starter project)",
+      "cases": 314,
+      "passed": 308,
+      "failed": 0,
+      "skipped": 6,
+      "runs": 1,
+      "date": "2026-11-27",
+      "version": "pinecone 10.3.0, API 2026-07",
+      "note": "two further runs: 310 cases, 304 passed, 0 failed, 6 skipped (65 checks) each"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"name": "qdrant_coverage3", "kind": "sample", "program": "spec/conformance/qdrant_coverage3/program.vecDSL", "ir": "spec/conformance/qdrant_coverage3/ir.json", "diagnostics": "spec/conformance/qdrant_coverage3/diagnostics.json", "targets": ["qdrant"], "irHash": "21c985273dc5d09b0858571749aed79025ee6e371971b7d853cbb19b1c9160d4"}

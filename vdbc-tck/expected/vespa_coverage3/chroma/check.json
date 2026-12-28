@@ -1,0 +1,13 @@
+{
+  "sample": "vespa_coverage3",
+  "target": "chroma",
+  "targetsClause": "targets [ chroma ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma runs one nearest-neighbour query per request, without stages", "line": 32, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma runs one nearest-neighbour query per request, without stages", "line": 35, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma returns no total hit count with query results", "line": 37, "column": 85},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma runs one nearest-neighbour query per request, without stages", "line": 38, "column": 16}
+  ]
+}

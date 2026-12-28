@@ -1,0 +1,1 @@
+{"sample": "qdrant_coverage2", "target": "lancedb", "targetsClause": "targets [ lancedb ]", "status": 0, "errors": [], "warnings": []}

@@ -1,0 +1,12 @@
+{
+  "sample": "qdrant_coverage3",
+  "target": "chroma",
+  "targetsClause": "targets [ chroma ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: the open-source Chroma server is a single node without replicas or shards", "line": 18, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no snapshot or backup API (a server keeps its data in its persist path)", "line": 29, "column": 10},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on chroma: Chroma has no snapshot or backup API (a server keeps its data in its persist path)", "line": 33, "column": 12}
+  ]
+}

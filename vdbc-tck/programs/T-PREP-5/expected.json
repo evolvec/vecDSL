@@ -1,0 +1,87 @@
+{
+  "check": "T-PREP-5",
+  "level": "Core",
+  "code": "VC006",
+  "about": "Score bounds are concealed on DuckDB (row VectorSearch.bounds). Under concealed: deny the construct is a VC006 finding and execution of its statement is refused; under warn a VC006 warning; under allow (the default) it appears in the provenance only.",
+  "program": "vdbc-tck/programs/T-PREP-5/program.vecDSL",
+  "target": "duckdb",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "deny",
+      "steps": [
+        {
+          "op": "prepare",
+          "options": {"concealed": "deny"}
+        },
+        {"op": "execute", "statement": "similar"}
+      ],
+      "expect": [
+        {
+          "step": 0,
+          "ok": true,
+          "diagnosticsInclude": [
+            {"code": "VC006", "statement": "similar", "construct": "VectorSearch.bounds"}
+          ]
+        },
+        {"step": 1, "raises": "VC006", "statement": "similar"}
+      ]
+    },
+    {
+      "case": "warn",
+      "steps": [
+        {
+          "op": "prepare",
+          "options": {"concealed": "warn"}
+        },
+        {"op": "execute", "statement": "similar"}
+      ],
+      "expect": [
+        {
+          "step": 0,
+          "ok": true,
+          "diagnosticsInclude": [
+            {"code": "VC006", "severity": "warning", "statement": "similar", "construct": "VectorSearch.bounds"}
+          ]
+        },
+        {"step": 1, "raises": "VC005", "statement": null}
+      ]
+    },
+    {
+      "case": "allow",
+      "steps": [
+        {
+          "op": "prepare",
+          "options": {"concealed": "allow"}
+        }
+      ],
+      "expect": [
+        {
+          "step": 0,
+          "ok": true,
+          "diagnosticsExclude": [
+            {"code": "VC006"}
+          ],
+          "provenanceInclude": [
+            {"statement": "similar", "construct": "VectorSearch.bounds", "status": "concealed"}
+          ]
+        }
+      ]
+    },
+    {
+      "case": "default",
+      "steps": [
+        {"op": "prepare"}
+      ],
+      "expect": [
+        {
+          "step": 0,
+          "ok": true,
+          "diagnosticsExclude": [
+            {"code": "VC006"}
+          ]
+        }
+      ]
+    }
+  ]
+}

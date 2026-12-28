@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage",
+  "target": "elasticsearch",
+  "targetsClause": "targets [ elasticsearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: Elasticsearch scores text fields with BM25 directly ...", "line": 24, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: the diversify retriever compares the hits' dense vectors with a query vector, which a text query has not", "line": 55, "column": 80}
+  ]
+}

@@ -1,0 +1,3040 @@
+{
+  "vecdsl-ir": "1.1",
+  "program": {
+    "$type": "Script",
+    "name": "mongodbCoverage2",
+    "targets": ["mongodb"],
+    "version": "1.0",
+    "hostLanguage": null,
+    "description": "The MongoDB coverage sample (prefetch stages, highlight and explain on a hybrid search), on a fresh server, which the program leaves as found",
+    "createdAt": null,
+    "lastModifiedAt": null,
+    "hints": [],
+    "provenance": null,
+    "parameters": [
+      {
+        "$type": "Parameter",
+        "name": "queryVector",
+        "type": "vector",
+        "defaultValue": {
+          "$type": "ListLit",
+          "items": [
+            {
+              "$type": "NumberLit",
+              "value": 0.9
+            },
+            {
+              "$type": "NumberLit",
+              "value": 0.1
+            },
+            {
+              "$type": "NumberLit",
+              "value": 0
+            },
+            {
+              "$type": "NumberLit",
+              "value": 0.1
+            }
+          ]
+        }
+      },
+      {
+        "$type": "Parameter",
+        "name": "queryText",
+        "type": "text",
+        "defaultValue": {
+          "$type": "StringLit",
+          "value": "database"
+        }
+      }
+    ],
+    "methods": [
+      {
+        "$type": "Create",
+        "name": "connectLocal",
+        "target": null,
+        "definition": {
+          "$type": "Connection",
+          "name": "local",
+          "description": null,
+          "host": null,
+          "port": null,
+          "uri": "mongodb://127.0.0.1:27017/?directConnection=true",
+          "localPath": null,
+          "inMemory": false,
+          "grpcPort": null,
+          "apiKey": null,
+          "username": null,
+          "password": {
+            "$type": "EnvRef",
+            "variable": "VECDSL_MONGODB_PASSWORD",
+            "$norm": {
+              "slot": {
+                "kind": "env",
+                "name": "VECDSL_MONGODB_PASSWORD",
+                "type": "text",
+                "hasDefault": false
+              }
+            }
+          },
+          "token": null,
+          "tls": false,
+          "cloud": null,
+          "region": null,
+          "project": null,
+          "databaseName": null,
+          "deployment": null,
+          "timeoutMillis": 30000,
+          "extensions": {}
+        },
+        "ifNotExists": false,
+        "nested": []
+      },
+      {
+        "$type": "Drop",
+        "name": "dropShelf",
+        "target": "shelf",
+        "ifExists": true
+      },
+      {
+        "$type": "Create",
+        "name": "createShelf",
+        "target": null,
+        "definition": {
+          "$type": "VectorCollection",
+          "name": "shelf",
+          "description": null,
+          "cluster": null,
+          "dynamic": false,
+          "autoId": false,
+          "idType": null,
+          "ttlSeconds": null,
+          "ttlField": null,
+          "consistency": null,
+          "embeddingModel": null,
+          "generativeModel": null,
+          "tags": [],
+          "deletionProtection": false,
+          "external": null,
+          "primaryKey": "shelf.id",
+          "defaultPartition": null,
+          "extensions": {},
+          "analyzers": [],
+          "fields": [
+            {
+              "$type": "PayloadField",
+              "name": "id",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "int",
+              "maxLength": null,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "PayloadField",
+              "name": "title",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "varchar",
+              "maxLength": 256,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": true,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "PayloadField",
+              "name": "genre",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "varchar",
+              "maxLength": 64,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "PayloadField",
+              "name": "price",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "float",
+              "maxLength": null,
+              "elementType": null,
+              "nested": false,
+              "defaultValue": null,
+              "partitionKey": false,
+              "documentBody": false,
+              "fullText": false,
+              "analyzer": null,
+              "subFields": []
+            },
+            {
+              "$type": "VectorField",
+              "name": "embedding",
+              "description": null,
+              "nullable": false,
+              "limits": [],
+              "extensions": {},
+              "type": "float_vector",
+              "dimension": 4,
+              "metric": "cosine",
+              "normalized": false,
+              "multiVector": false,
+              "comparator": null,
+              "modifier": null,
+              "model": null,
+              "sourceFields": [],
+              "onDisk": false,
+              "index": null,
+              "$norm": {
+                "name": "embedding",
+                "index": null
+              }
+            }
+          ],
+          "indexes": [],
+          "partitions": [],
+          "functions": [],
+          "namespaces": [],
+          "tenants": [],
+          "aliases": [],
+          "limits": [],
+          "generativeModels": [],
+          "storage": null,
+          "storedSourceFields": [],
+          "crossReferences": []
+        },
+        "ifNotExists": false,
+        "nested": []
+      },
+      {
+        "$type": "Insert",
+        "name": "seed",
+        "collection": "shelf",
+        "namespace": null,
+        "tenant": null,
+        "partition": null,
+        "extensions": {},
+        "source": {
+          "$type": "InlineRecords",
+          "records": [
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 1
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.title",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "Vector database design"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.genre",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "databases"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.price",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 99
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.9
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 2
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.title",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "Approximate nearest neighbour search"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.genre",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "databases"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.price",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 52
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.8
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.2
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 3
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.title",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "Espresso at home"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.genre",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "kitchen"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.price",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 249
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.9
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.3
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 4
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.title",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "Graph databases explained"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.genre",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "databases"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.price",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 30
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.5
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.5
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.2
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 5
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.title",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "Database internals for the curious"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.genre",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "databases"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.price",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 45
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.7
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.3
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.2
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "RecordLiteral",
+              "entries": [
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.id",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 6
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.title",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "Coffee grinders and the database of beans"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.genre",
+                  "value": {
+                    "$type": "StringLit",
+                    "value": "kitchen"
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.price",
+                  "value": {
+                    "$type": "NumberLit",
+                    "value": 19
+                  }
+                },
+                {
+                  "$type": "RecordEntry",
+                  "field": "shelf.embedding",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.8
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.5
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "recordCountHint": null,
+        "ttlSeconds": null,
+        "onConflict": null,
+        "writeConsistency": null,
+        "waitForPersistence": true
+      },
+      {
+        "$type": "VectorSearch",
+        "name": "vectorStaged",
+        "collection": "shelf",
+        "topK": 2,
+        "input": {
+          "$type": "QueryInput",
+          "kind": "vector",
+          "value": {
+            "$type": "ParamRef",
+            "param": "queryVector",
+            "$norm": {
+              "slot": {
+                "kind": "param",
+                "name": "queryVector",
+                "type": "vector",
+                "hasDefault": true
+              }
+            }
+          },
+          "lookupCollection": null
+        },
+        "vectorField": "shelf.embedding",
+        "metric": null,
+        "queryModel": null,
+        "exact": false,
+        "explain": false,
+        "elementScope": null,
+        "offset": null,
+        "cursor": null,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "scoreForm": null,
+        "bounds": null,
+        "mmr": null,
+        "boost": null,
+        "reranker": null,
+        "groupBy": null,
+        "groupSize": null,
+        "withVectors": false,
+        "withTotal": false,
+        "excluded": [],
+        "highlighted": [],
+        "sortClauses": [],
+        "aggregations": [],
+        "params": null,
+        "prefetches": [
+          {
+            "$type": "Prefetch",
+            "name": null,
+            "input": {
+              "$type": "QueryInput",
+              "kind": "vector",
+              "value": {
+                "$type": "ListLit",
+                "items": [
+                  {
+                    "$type": "NumberLit",
+                    "value": 0
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.1
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.9
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.3
+                  }
+                ]
+              },
+              "lookupCollection": null
+            },
+            "vectorField": "shelf.embedding",
+            "weight": null,
+            "stageLimit": 3,
+            "metric": null,
+            "params": null,
+            "nested": [],
+            "filter": null
+          }
+        ],
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["shelf.title"]
+        },
+        "filter": null,
+        "extensions": {},
+        "$norm": {
+          "score": {
+            "form": "similarity",
+            "higherIsBetter": true,
+            "range": [-1, 1]
+          },
+          "field": "shelf.embedding",
+          "metric": "cosine"
+        }
+      },
+      {
+        "$type": "VectorSearch",
+        "name": "vectorNested",
+        "collection": "shelf",
+        "topK": 2,
+        "input": {
+          "$type": "QueryInput",
+          "kind": "vector",
+          "value": {
+            "$type": "ParamRef",
+            "param": "queryVector",
+            "$norm": {
+              "slot": {
+                "kind": "param",
+                "name": "queryVector",
+                "type": "vector",
+                "hasDefault": true
+              }
+            }
+          },
+          "lookupCollection": null
+        },
+        "vectorField": "shelf.embedding",
+        "metric": null,
+        "queryModel": null,
+        "exact": false,
+        "explain": false,
+        "elementScope": null,
+        "offset": null,
+        "cursor": null,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "scoreForm": null,
+        "bounds": null,
+        "mmr": null,
+        "boost": null,
+        "reranker": null,
+        "groupBy": null,
+        "groupSize": null,
+        "withVectors": false,
+        "withTotal": false,
+        "excluded": [],
+        "highlighted": [],
+        "sortClauses": [],
+        "aggregations": [],
+        "params": null,
+        "prefetches": [
+          {
+            "$type": "Prefetch",
+            "name": null,
+            "input": null,
+            "vectorField": null,
+            "weight": null,
+            "stageLimit": 3,
+            "metric": null,
+            "params": null,
+            "nested": [
+              {
+                "$type": "Prefetch",
+                "name": null,
+                "input": {
+                  "$type": "QueryInput",
+                  "kind": "vector",
+                  "value": {
+                    "$type": "ListLit",
+                    "items": [
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.5
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.5
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.2
+                      },
+                      {
+                        "$type": "NumberLit",
+                        "value": 0.1
+                      }
+                    ]
+                  },
+                  "lookupCollection": null
+                },
+                "vectorField": "shelf.embedding",
+                "weight": null,
+                "stageLimit": 5,
+                "metric": null,
+                "params": null,
+                "nested": [],
+                "filter": {
+                  "$type": "FilterBlock",
+                  "condition": {
+                    "$type": "Predicate",
+                    "target": {
+                      "$type": "FieldPath",
+                      "field": "shelf.genre",
+                      "subFields": [],
+                      "rawPath": null
+                    },
+                    "op": "eq",
+                    "value": {
+                      "$type": "StringLit",
+                      "value": "databases"
+                    },
+                    "unaryOp": null,
+                    "textOp": null,
+                    "text": null,
+                    "lower": null,
+                    "upper": null,
+                    "lengthOp": null,
+                    "length": null
+                  }
+                }
+              }
+            ],
+            "filter": null
+          }
+        ],
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["shelf.title"]
+        },
+        "filter": null,
+        "extensions": {},
+        "$norm": {
+          "score": {
+            "form": "similarity",
+            "higherIsBetter": true,
+            "range": [-1, 1]
+          },
+          "field": "shelf.embedding",
+          "metric": "cosine"
+        }
+      },
+      {
+        "$type": "VectorSearch",
+        "name": "vectorTwoStages",
+        "collection": "shelf",
+        "topK": 3,
+        "input": {
+          "$type": "QueryInput",
+          "kind": "vector",
+          "value": {
+            "$type": "ParamRef",
+            "param": "queryVector",
+            "$norm": {
+              "slot": {
+                "kind": "param",
+                "name": "queryVector",
+                "type": "vector",
+                "hasDefault": true
+              }
+            }
+          },
+          "lookupCollection": null
+        },
+        "vectorField": "shelf.embedding",
+        "metric": null,
+        "queryModel": null,
+        "exact": false,
+        "explain": false,
+        "elementScope": null,
+        "offset": null,
+        "cursor": null,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "scoreForm": null,
+        "bounds": null,
+        "mmr": null,
+        "boost": null,
+        "reranker": null,
+        "groupBy": null,
+        "groupSize": null,
+        "withVectors": false,
+        "withTotal": false,
+        "excluded": [],
+        "highlighted": [],
+        "sortClauses": [],
+        "aggregations": [],
+        "params": null,
+        "prefetches": [
+          {
+            "$type": "Prefetch",
+            "name": null,
+            "input": {
+              "$type": "QueryInput",
+              "kind": "vector",
+              "value": {
+                "$type": "ListLit",
+                "items": [
+                  {
+                    "$type": "NumberLit",
+                    "value": 0
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.1
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.9
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.3
+                  }
+                ]
+              },
+              "lookupCollection": null
+            },
+            "vectorField": null,
+            "weight": null,
+            "stageLimit": 2,
+            "metric": null,
+            "params": null,
+            "nested": [],
+            "filter": null
+          },
+          {
+            "$type": "Prefetch",
+            "name": null,
+            "input": {
+              "$type": "QueryInput",
+              "kind": "vector",
+              "value": {
+                "$type": "ListLit",
+                "items": [
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.5
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.5
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.2
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.1
+                  }
+                ]
+              },
+              "lookupCollection": null
+            },
+            "vectorField": null,
+            "weight": null,
+            "stageLimit": 2,
+            "metric": null,
+            "params": null,
+            "nested": [],
+            "filter": null
+          }
+        ],
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["shelf.title"]
+        },
+        "filter": null,
+        "extensions": {},
+        "$norm": {
+          "score": {
+            "form": "similarity",
+            "higherIsBetter": true,
+            "range": [-1, 1]
+          },
+          "field": "shelf.embedding",
+          "metric": "cosine"
+        }
+      },
+      {
+        "$type": "VectorSearch",
+        "name": "vectorNoStageRow",
+        "collection": "shelf",
+        "topK": 3,
+        "input": {
+          "$type": "QueryInput",
+          "kind": "vector",
+          "value": {
+            "$type": "ParamRef",
+            "param": "queryVector",
+            "$norm": {
+              "slot": {
+                "kind": "param",
+                "name": "queryVector",
+                "type": "vector",
+                "hasDefault": true
+              }
+            }
+          },
+          "lookupCollection": null
+        },
+        "vectorField": "shelf.embedding",
+        "metric": null,
+        "queryModel": null,
+        "exact": false,
+        "explain": false,
+        "elementScope": null,
+        "offset": null,
+        "cursor": null,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "scoreForm": null,
+        "bounds": null,
+        "mmr": null,
+        "boost": null,
+        "reranker": null,
+        "groupBy": null,
+        "groupSize": null,
+        "withVectors": false,
+        "withTotal": false,
+        "excluded": [],
+        "highlighted": [],
+        "sortClauses": [],
+        "aggregations": [],
+        "params": null,
+        "prefetches": [
+          {
+            "$type": "Prefetch",
+            "name": null,
+            "input": null,
+            "vectorField": null,
+            "weight": null,
+            "stageLimit": 3,
+            "metric": null,
+            "params": null,
+            "nested": [],
+            "filter": {
+              "$type": "FilterBlock",
+              "condition": {
+                "$type": "Predicate",
+                "target": {
+                  "$type": "FieldPath",
+                  "field": "shelf.genre",
+                  "subFields": [],
+                  "rawPath": null
+                },
+                "op": "eq",
+                "value": {
+                  "$type": "StringLit",
+                  "value": "garden"
+                },
+                "unaryOp": null,
+                "textOp": null,
+                "text": null,
+                "lower": null,
+                "upper": null,
+                "lengthOp": null,
+                "length": null
+              }
+            }
+          }
+        ],
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["shelf.title"]
+        },
+        "filter": null,
+        "extensions": {},
+        "$norm": {
+          "score": {
+            "form": "similarity",
+            "higherIsBetter": true,
+            "range": [-1, 1]
+          },
+          "field": "shelf.embedding",
+          "metric": "cosine"
+        }
+      },
+      {
+        "$type": "VectorSearch",
+        "name": "vectorStagedDiverse",
+        "collection": "shelf",
+        "topK": 2,
+        "input": {
+          "$type": "QueryInput",
+          "kind": "vector",
+          "value": {
+            "$type": "ParamRef",
+            "param": "queryVector",
+            "$norm": {
+              "slot": {
+                "kind": "param",
+                "name": "queryVector",
+                "type": "vector",
+                "hasDefault": true
+              }
+            }
+          },
+          "lookupCollection": null
+        },
+        "vectorField": "shelf.embedding",
+        "metric": null,
+        "queryModel": null,
+        "exact": false,
+        "explain": false,
+        "elementScope": null,
+        "offset": null,
+        "cursor": null,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "scoreForm": null,
+        "bounds": null,
+        "mmr": {
+          "$type": "MmrConfig",
+          "diversityLambda": 0.5,
+          "candidates": 4,
+          "vectorField": null
+        },
+        "boost": null,
+        "reranker": null,
+        "groupBy": null,
+        "groupSize": null,
+        "withVectors": false,
+        "withTotal": false,
+        "excluded": [],
+        "highlighted": [],
+        "sortClauses": [],
+        "aggregations": [],
+        "params": null,
+        "prefetches": [
+          {
+            "$type": "Prefetch",
+            "name": null,
+            "input": {
+              "$type": "QueryInput",
+              "kind": "vector",
+              "value": {
+                "$type": "ListLit",
+                "items": [
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.5
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.5
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.2
+                  },
+                  {
+                    "$type": "NumberLit",
+                    "value": 0.1
+                  }
+                ]
+              },
+              "lookupCollection": null
+            },
+            "vectorField": null,
+            "weight": null,
+            "stageLimit": 4,
+            "metric": null,
+            "params": null,
+            "nested": [],
+            "filter": null
+          }
+        ],
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["shelf.title"]
+        },
+        "filter": null,
+        "extensions": {},
+        "$norm": {
+          "score": {
+            "form": "similarity",
+            "higherIsBetter": true,
+            "range": [-1, 1]
+          },
+          "field": "shelf.embedding",
+          "metric": "cosine"
+        }
+      },
+      {
+        "$type": "HybridSearch",
+        "name": "hybridMarked",
+        "collection": "shelf",
+        "topK": 3,
+        "input": null,
+        "fusion": "rrf",
+        "fusionConstant": null,
+        "alpha": null,
+        "explain": false,
+        "offset": null,
+        "cursor": null,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "scoreForm": null,
+        "bounds": null,
+        "mmr": null,
+        "boost": null,
+        "reranker": null,
+        "groupBy": null,
+        "groupSize": null,
+        "withVectors": false,
+        "withTotal": false,
+        "excluded": [],
+        "highlighted": ["shelf.title"],
+        "sortClauses": [],
+        "aggregations": [],
+        "params": null,
+        "legs": [
+          {
+            "$type": "VectorLeg",
+            "input": {
+              "$type": "QueryInput",
+              "kind": "vector",
+              "value": {
+                "$type": "ParamRef",
+                "param": "queryVector",
+                "$norm": {
+                  "slot": {
+                    "kind": "param",
+                    "name": "queryVector",
+                    "type": "vector",
+                    "hasDefault": true
+                  }
+                }
+              },
+              "lookupCollection": null
+            },
+            "weight": null,
+            "legLimit": 6,
+            "filter": null,
+            "extensions": {},
+            "vectorField": "shelf.embedding",
+            "metric": null,
+            "bounds": null,
+            "params": null,
+            "exact": false,
+            "$norm": {
+              "field": "shelf.embedding",
+              "metric": "cosine",
+              "input": "own"
+            }
+          },
+          {
+            "$type": "KeywordLeg",
+            "input": {
+              "$type": "QueryInput",
+              "kind": "text",
+              "value": {
+                "$type": "ParamRef",
+                "param": "queryText",
+                "$norm": {
+                  "slot": {
+                    "kind": "param",
+                    "name": "queryText",
+                    "type": "text",
+                    "hasDefault": true
+                  }
+                }
+              },
+              "lookupCollection": null
+            },
+            "weight": null,
+            "legLimit": null,
+            "filter": null,
+            "extensions": {},
+            "textQueryType": null,
+            "searchFields": [
+              {
+                "$type": "SearchFieldRef",
+                "field": "shelf.title",
+                "boost": null
+              }
+            ],
+            "matchOperator": null,
+            "minShouldMatch": null,
+            "$norm": {
+              "input": "own"
+            }
+          }
+        ],
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["shelf.title"]
+        },
+        "filter": null,
+        "extensions": {},
+        "$norm": {
+          "score": {
+            "form": "similarity",
+            "higherIsBetter": true,
+            "range": null
+          }
+        }
+      },
+      {
+        "$type": "HybridSearch",
+        "name": "hybridExplained",
+        "collection": "shelf",
+        "topK": 3,
+        "input": null,
+        "fusion": "rrf",
+        "fusionConstant": null,
+        "alpha": null,
+        "explain": true,
+        "offset": null,
+        "cursor": null,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "scoreForm": null,
+        "bounds": null,
+        "mmr": null,
+        "boost": null,
+        "reranker": null,
+        "groupBy": null,
+        "groupSize": null,
+        "withVectors": false,
+        "withTotal": false,
+        "excluded": [],
+        "highlighted": [],
+        "sortClauses": [],
+        "aggregations": [],
+        "params": null,
+        "legs": [
+          {
+            "$type": "KeywordLeg",
+            "input": {
+              "$type": "QueryInput",
+              "kind": "text",
+              "value": {
+                "$type": "ParamRef",
+                "param": "queryText",
+                "$norm": {
+                  "slot": {
+                    "kind": "param",
+                    "name": "queryText",
+                    "type": "text",
+                    "hasDefault": true
+                  }
+                }
+              },
+              "lookupCollection": null
+            },
+            "weight": null,
+            "legLimit": null,
+            "filter": null,
+            "extensions": {},
+            "textQueryType": null,
+            "searchFields": [
+              {
+                "$type": "SearchFieldRef",
+                "field": "shelf.title",
+                "boost": null
+              }
+            ],
+            "matchOperator": null,
+            "minShouldMatch": null,
+            "$norm": {
+              "input": "own"
+            }
+          },
+          {
+            "$type": "VectorLeg",
+            "input": {
+              "$type": "QueryInput",
+              "kind": "vector",
+              "value": {
+                "$type": "ParamRef",
+                "param": "queryVector",
+                "$norm": {
+                  "slot": {
+                    "kind": "param",
+                    "name": "queryVector",
+                    "type": "vector",
+                    "hasDefault": true
+                  }
+                }
+              },
+              "lookupCollection": null
+            },
+            "weight": null,
+            "legLimit": 6,
+            "filter": null,
+            "extensions": {},
+            "vectorField": "shelf.embedding",
+            "metric": null,
+            "bounds": null,
+            "params": null,
+            "exact": false,
+            "$norm": {
+              "field": "shelf.embedding",
+              "metric": "cosine",
+              "input": "own"
+            }
+          }
+        ],
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["shelf.title"]
+        },
+        "filter": null,
+        "extensions": {},
+        "$norm": {
+          "score": {
+            "form": "similarity",
+            "higherIsBetter": true,
+            "range": null
+          }
+        }
+      },
+      {
+        "$type": "HybridSearch",
+        "name": "hybridMarkedTotal",
+        "collection": "shelf",
+        "topK": 2,
+        "input": null,
+        "fusion": "weighted",
+        "fusionConstant": null,
+        "alpha": null,
+        "explain": true,
+        "offset": null,
+        "cursor": null,
+        "namespace": null,
+        "tenant": null,
+        "partitions": [],
+        "consistency": null,
+        "asOf": null,
+        "scoreForm": null,
+        "bounds": null,
+        "mmr": null,
+        "boost": null,
+        "reranker": null,
+        "groupBy": null,
+        "groupSize": null,
+        "withVectors": false,
+        "withTotal": true,
+        "excluded": [],
+        "highlighted": ["shelf.title"],
+        "sortClauses": [],
+        "aggregations": [],
+        "params": null,
+        "legs": [
+          {
+            "$type": "VectorLeg",
+            "input": {
+              "$type": "QueryInput",
+              "kind": "vector",
+              "value": {
+                "$type": "ParamRef",
+                "param": "queryVector",
+                "$norm": {
+                  "slot": {
+                    "kind": "param",
+                    "name": "queryVector",
+                    "type": "vector",
+                    "hasDefault": true
+                  }
+                }
+              },
+              "lookupCollection": null
+            },
+            "weight": 0.5,
+            "legLimit": 6,
+            "filter": null,
+            "extensions": {},
+            "vectorField": "shelf.embedding",
+            "metric": null,
+            "bounds": null,
+            "params": null,
+            "exact": false,
+            "$norm": {
+              "field": "shelf.embedding",
+              "metric": "cosine",
+              "input": "own"
+            }
+          },
+          {
+            "$type": "KeywordLeg",
+            "input": {
+              "$type": "QueryInput",
+              "kind": "text",
+              "value": {
+                "$type": "ParamRef",
+                "param": "queryText",
+                "$norm": {
+                  "slot": {
+                    "kind": "param",
+                    "name": "queryText",
+                    "type": "text",
+                    "hasDefault": true
+                  }
+                }
+              },
+              "lookupCollection": null
+            },
+            "weight": 0.5,
+            "legLimit": null,
+            "filter": null,
+            "extensions": {},
+            "textQueryType": null,
+            "searchFields": [
+              {
+                "$type": "SearchFieldRef",
+                "field": "shelf.title",
+                "boost": null
+              }
+            ],
+            "matchOperator": null,
+            "minShouldMatch": null,
+            "$norm": {
+              "input": "own"
+            }
+          }
+        ],
+        "output": {
+          "$type": "OutputSpec",
+          "allFields": false,
+          "fields": ["shelf.title"]
+        },
+        "filter": null,
+        "extensions": {},
+        "$norm": {
+          "score": {
+            "form": "similarity",
+            "higherIsBetter": true,
+            "range": null
+          }
+        }
+      },
+      {
+        "$type": "Drop",
+        "name": "dropShelfAfter",
+        "target": "shelf",
+        "ifExists": false
+      }
+    ],
+    "$norm": {
+      "restricted": true
+    }
+  },
+  "spans": {
+    "/": {
+      "offset": 0,
+      "length": 3229,
+      "line": 1,
+      "column": 1,
+      "endLine": 63
+    },
+    "/parameters/0": {
+      "offset": 214,
+      "length": 49,
+      "line": 5,
+      "column": 1,
+      "endLine": 5
+    },
+    "/parameters/0/defaultValue": {
+      "offset": 243,
+      "length": 20,
+      "line": 5,
+      "column": 30,
+      "endLine": 5
+    },
+    "/parameters/0/defaultValue/items/0": {
+      "offset": 244,
+      "length": 3,
+      "line": 5,
+      "column": 31,
+      "endLine": 5
+    },
+    "/parameters/0/defaultValue/items/1": {
+      "offset": 249,
+      "length": 3,
+      "line": 5,
+      "column": 36,
+      "endLine": 5
+    },
+    "/parameters/0/defaultValue/items/2": {
+      "offset": 254,
+      "length": 3,
+      "line": 5,
+      "column": 41,
+      "endLine": 5
+    },
+    "/parameters/0/defaultValue/items/3": {
+      "offset": 259,
+      "length": 3,
+      "line": 5,
+      "column": 46,
+      "endLine": 5
+    },
+    "/parameters/1": {
+      "offset": 264,
+      "length": 35,
+      "line": 6,
+      "column": 1,
+      "endLine": 6
+    },
+    "/parameters/1/defaultValue": {
+      "offset": 289,
+      "length": 10,
+      "line": 6,
+      "column": 26,
+      "endLine": 6
+    },
+    "/methods/0": {
+      "offset": 301,
+      "length": 146,
+      "line": 8,
+      "column": 1,
+      "endLine": 8
+    },
+    "/methods/0/definition": {
+      "offset": 322,
+      "length": 125,
+      "line": 8,
+      "column": 22,
+      "endLine": 8
+    },
+    "/methods/0/definition/password": {
+      "offset": 403,
+      "length": 30,
+      "line": 8,
+      "column": 103,
+      "endLine": 8
+    },
+    "/methods/1": {
+      "offset": 449,
+      "length": 31,
+      "line": 10,
+      "column": 1,
+      "endLine": 10
+    },
+    "/methods/2": {
+      "offset": 482,
+      "length": 266,
+      "line": 12,
+      "column": 1,
+      "endLine": 19
+    },
+    "/methods/2/definition": {
+      "offset": 502,
+      "length": 246,
+      "line": 12,
+      "column": 21,
+      "endLine": 19
+    },
+    "/methods/2/definition/fields/0": {
+      "offset": 540,
+      "length": 17,
+      "line": 14,
+      "column": 5,
+      "endLine": 14
+    },
+    "/methods/2/definition/fields/1": {
+      "offset": 562,
+      "length": 49,
+      "line": 15,
+      "column": 5,
+      "endLine": 15
+    },
+    "/methods/2/definition/fields/2": {
+      "offset": 616,
+      "length": 38,
+      "line": 16,
+      "column": 5,
+      "endLine": 16
+    },
+    "/methods/2/definition/fields/3": {
+      "offset": 659,
+      "length": 22,
+      "line": 17,
+      "column": 5,
+      "endLine": 17
+    },
+    "/methods/2/definition/fields/4": {
+      "offset": 686,
+      "length": 60,
+      "line": 18,
+      "column": 5,
+      "endLine": 18
+    },
+    "/methods/3": {
+      "offset": 750,
+      "length": 761,
+      "line": 21,
+      "column": 1,
+      "endLine": 28
+    },
+    "/methods/3/source": {
+      "offset": 774,
+      "length": 732,
+      "line": 21,
+      "column": 25,
+      "endLine": 28
+    },
+    "/methods/3/source/records/0": {
+      "offset": 787,
+      "length": 108,
+      "line": 22,
+      "column": 5,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/0": {
+      "offset": 789,
+      "length": 5,
+      "line": 22,
+      "column": 7,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/0/value": {
+      "offset": 793,
+      "length": 1,
+      "line": 22,
+      "column": 11,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/1": {
+      "offset": 796,
+      "length": 31,
+      "line": 22,
+      "column": 14,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/1/value": {
+      "offset": 803,
+      "length": 24,
+      "line": 22,
+      "column": 21,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/2": {
+      "offset": 829,
+      "length": 18,
+      "line": 22,
+      "column": 47,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/2/value": {
+      "offset": 836,
+      "length": 11,
+      "line": 22,
+      "column": 54,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/3": {
+      "offset": 849,
+      "length": 11,
+      "line": 22,
+      "column": 67,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/3/value": {
+      "offset": 856,
+      "length": 4,
+      "line": 22,
+      "column": 74,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/4": {
+      "offset": 862,
+      "length": 31,
+      "line": 22,
+      "column": 80,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/4/value": {
+      "offset": 873,
+      "length": 20,
+      "line": 22,
+      "column": 91,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/4/value/items/0": {
+      "offset": 874,
+      "length": 3,
+      "line": 22,
+      "column": 92,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/4/value/items/1": {
+      "offset": 879,
+      "length": 3,
+      "line": 22,
+      "column": 97,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/4/value/items/2": {
+      "offset": 884,
+      "length": 3,
+      "line": 22,
+      "column": 102,
+      "endLine": 22
+    },
+    "/methods/3/source/records/0/entries/4/value/items/3": {
+      "offset": 889,
+      "length": 3,
+      "line": 22,
+      "column": 107,
+      "endLine": 22
+    },
+    "/methods/3/source/records/1": {
+      "offset": 901,
+      "length": 122,
+      "line": 23,
+      "column": 5,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/0": {
+      "offset": 903,
+      "length": 5,
+      "line": 23,
+      "column": 7,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/0/value": {
+      "offset": 907,
+      "length": 1,
+      "line": 23,
+      "column": 11,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/1": {
+      "offset": 910,
+      "length": 45,
+      "line": 23,
+      "column": 14,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/1/value": {
+      "offset": 917,
+      "length": 38,
+      "line": 23,
+      "column": 21,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/2": {
+      "offset": 957,
+      "length": 18,
+      "line": 23,
+      "column": 61,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/2/value": {
+      "offset": 964,
+      "length": 11,
+      "line": 23,
+      "column": 68,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/3": {
+      "offset": 977,
+      "length": 11,
+      "line": 23,
+      "column": 81,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/3/value": {
+      "offset": 984,
+      "length": 4,
+      "line": 23,
+      "column": 88,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/4": {
+      "offset": 990,
+      "length": 31,
+      "line": 23,
+      "column": 94,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/4/value": {
+      "offset": 1001,
+      "length": 20,
+      "line": 23,
+      "column": 105,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/4/value/items/0": {
+      "offset": 1002,
+      "length": 3,
+      "line": 23,
+      "column": 106,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/4/value/items/1": {
+      "offset": 1007,
+      "length": 3,
+      "line": 23,
+      "column": 111,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/4/value/items/2": {
+      "offset": 1012,
+      "length": 3,
+      "line": 23,
+      "column": 116,
+      "endLine": 23
+    },
+    "/methods/3/source/records/1/entries/4/value/items/3": {
+      "offset": 1017,
+      "length": 3,
+      "line": 23,
+      "column": 121,
+      "endLine": 23
+    },
+    "/methods/3/source/records/2": {
+      "offset": 1029,
+      "length": 101,
+      "line": 24,
+      "column": 5,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/0": {
+      "offset": 1031,
+      "length": 5,
+      "line": 24,
+      "column": 7,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/0/value": {
+      "offset": 1035,
+      "length": 1,
+      "line": 24,
+      "column": 11,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/1": {
+      "offset": 1038,
+      "length": 25,
+      "line": 24,
+      "column": 14,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/1/value": {
+      "offset": 1045,
+      "length": 18,
+      "line": 24,
+      "column": 21,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/2": {
+      "offset": 1065,
+      "length": 16,
+      "line": 24,
+      "column": 41,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/2/value": {
+      "offset": 1072,
+      "length": 9,
+      "line": 24,
+      "column": 48,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/3": {
+      "offset": 1083,
+      "length": 12,
+      "line": 24,
+      "column": 59,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/3/value": {
+      "offset": 1090,
+      "length": 5,
+      "line": 24,
+      "column": 66,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/4": {
+      "offset": 1097,
+      "length": 31,
+      "line": 24,
+      "column": 73,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/4/value": {
+      "offset": 1108,
+      "length": 20,
+      "line": 24,
+      "column": 84,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/4/value/items/0": {
+      "offset": 1109,
+      "length": 3,
+      "line": 24,
+      "column": 85,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/4/value/items/1": {
+      "offset": 1114,
+      "length": 3,
+      "line": 24,
+      "column": 90,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/4/value/items/2": {
+      "offset": 1119,
+      "length": 3,
+      "line": 24,
+      "column": 95,
+      "endLine": 24
+    },
+    "/methods/3/source/records/2/entries/4/value/items/3": {
+      "offset": 1124,
+      "length": 3,
+      "line": 24,
+      "column": 100,
+      "endLine": 24
+    },
+    "/methods/3/source/records/3": {
+      "offset": 1136,
+      "length": 111,
+      "line": 25,
+      "column": 5,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/0": {
+      "offset": 1138,
+      "length": 5,
+      "line": 25,
+      "column": 7,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/0/value": {
+      "offset": 1142,
+      "length": 1,
+      "line": 25,
+      "column": 11,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/1": {
+      "offset": 1145,
+      "length": 34,
+      "line": 25,
+      "column": 14,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/1/value": {
+      "offset": 1152,
+      "length": 27,
+      "line": 25,
+      "column": 21,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/2": {
+      "offset": 1181,
+      "length": 18,
+      "line": 25,
+      "column": 50,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/2/value": {
+      "offset": 1188,
+      "length": 11,
+      "line": 25,
+      "column": 57,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/3": {
+      "offset": 1201,
+      "length": 11,
+      "line": 25,
+      "column": 70,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/3/value": {
+      "offset": 1208,
+      "length": 4,
+      "line": 25,
+      "column": 77,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/4": {
+      "offset": 1214,
+      "length": 31,
+      "line": 25,
+      "column": 83,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/4/value": {
+      "offset": 1225,
+      "length": 20,
+      "line": 25,
+      "column": 94,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/4/value/items/0": {
+      "offset": 1226,
+      "length": 3,
+      "line": 25,
+      "column": 95,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/4/value/items/1": {
+      "offset": 1231,
+      "length": 3,
+      "line": 25,
+      "column": 100,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/4/value/items/2": {
+      "offset": 1236,
+      "length": 3,
+      "line": 25,
+      "column": 105,
+      "endLine": 25
+    },
+    "/methods/3/source/records/3/entries/4/value/items/3": {
+      "offset": 1241,
+      "length": 3,
+      "line": 25,
+      "column": 110,
+      "endLine": 25
+    },
+    "/methods/3/source/records/4": {
+      "offset": 1253,
+      "length": 120,
+      "line": 26,
+      "column": 5,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/0": {
+      "offset": 1255,
+      "length": 5,
+      "line": 26,
+      "column": 7,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/0/value": {
+      "offset": 1259,
+      "length": 1,
+      "line": 26,
+      "column": 11,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/1": {
+      "offset": 1262,
+      "length": 43,
+      "line": 26,
+      "column": 14,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/1/value": {
+      "offset": 1269,
+      "length": 36,
+      "line": 26,
+      "column": 21,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/2": {
+      "offset": 1307,
+      "length": 18,
+      "line": 26,
+      "column": 59,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/2/value": {
+      "offset": 1314,
+      "length": 11,
+      "line": 26,
+      "column": 66,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/3": {
+      "offset": 1327,
+      "length": 11,
+      "line": 26,
+      "column": 79,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/3/value": {
+      "offset": 1334,
+      "length": 4,
+      "line": 26,
+      "column": 86,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/4": {
+      "offset": 1340,
+      "length": 31,
+      "line": 26,
+      "column": 92,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/4/value": {
+      "offset": 1351,
+      "length": 20,
+      "line": 26,
+      "column": 103,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/4/value/items/0": {
+      "offset": 1352,
+      "length": 3,
+      "line": 26,
+      "column": 104,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/4/value/items/1": {
+      "offset": 1357,
+      "length": 3,
+      "line": 26,
+      "column": 109,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/4/value/items/2": {
+      "offset": 1362,
+      "length": 3,
+      "line": 26,
+      "column": 114,
+      "endLine": 26
+    },
+    "/methods/3/source/records/4/entries/4/value/items/3": {
+      "offset": 1367,
+      "length": 3,
+      "line": 26,
+      "column": 119,
+      "endLine": 26
+    },
+    "/methods/3/source/records/5": {
+      "offset": 1379,
+      "length": 125,
+      "line": 27,
+      "column": 5,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/0": {
+      "offset": 1381,
+      "length": 5,
+      "line": 27,
+      "column": 7,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/0/value": {
+      "offset": 1385,
+      "length": 1,
+      "line": 27,
+      "column": 11,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/1": {
+      "offset": 1388,
+      "length": 50,
+      "line": 27,
+      "column": 14,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/1/value": {
+      "offset": 1395,
+      "length": 43,
+      "line": 27,
+      "column": 21,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/2": {
+      "offset": 1440,
+      "length": 16,
+      "line": 27,
+      "column": 66,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/2/value": {
+      "offset": 1447,
+      "length": 9,
+      "line": 27,
+      "column": 73,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/3": {
+      "offset": 1458,
+      "length": 11,
+      "line": 27,
+      "column": 84,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/3/value": {
+      "offset": 1465,
+      "length": 4,
+      "line": 27,
+      "column": 91,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/4": {
+      "offset": 1471,
+      "length": 31,
+      "line": 27,
+      "column": 97,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/4/value": {
+      "offset": 1482,
+      "length": 20,
+      "line": 27,
+      "column": 108,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/4/value/items/0": {
+      "offset": 1483,
+      "length": 3,
+      "line": 27,
+      "column": 109,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/4/value/items/1": {
+      "offset": 1488,
+      "length": 3,
+      "line": 27,
+      "column": 114,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/4/value/items/2": {
+      "offset": 1493,
+      "length": 3,
+      "line": 27,
+      "column": 119,
+      "endLine": 27
+    },
+    "/methods/3/source/records/5/entries/4/value/items/3": {
+      "offset": 1498,
+      "length": 3,
+      "line": 27,
+      "column": 124,
+      "endLine": 27
+    },
+    "/methods/4": {
+      "offset": 1513,
+      "length": 180,
+      "line": 30,
+      "column": 1,
+      "endLine": 31
+    },
+    "/methods/4/input": {
+      "offset": 1556,
+      "length": 25,
+      "line": 30,
+      "column": 44,
+      "endLine": 30
+    },
+    "/methods/4/input/value": {
+      "offset": 1569,
+      "length": 12,
+      "line": 30,
+      "column": 57,
+      "endLine": 30
+    },
+    "/methods/4/prefetches/0": {
+      "offset": 1613,
+      "length": 63,
+      "line": 31,
+      "column": 16,
+      "endLine": 31
+    },
+    "/methods/4/prefetches/0/input": {
+      "offset": 1619,
+      "length": 33,
+      "line": 31,
+      "column": 22,
+      "endLine": 31
+    },
+    "/methods/4/prefetches/0/input/value": {
+      "offset": 1632,
+      "length": 20,
+      "line": 31,
+      "column": 35,
+      "endLine": 31
+    },
+    "/methods/4/prefetches/0/input/value/items/0": {
+      "offset": 1633,
+      "length": 3,
+      "line": 31,
+      "column": 36,
+      "endLine": 31
+    },
+    "/methods/4/prefetches/0/input/value/items/1": {
+      "offset": 1638,
+      "length": 3,
+      "line": 31,
+      "column": 41,
+      "endLine": 31
+    },
+    "/methods/4/prefetches/0/input/value/items/2": {
+      "offset": 1643,
+      "length": 3,
+      "line": 31,
+      "column": 46,
+      "endLine": 31
+    },
+    "/methods/4/prefetches/0/input/value/items/3": {
+      "offset": 1648,
+      "length": 3,
+      "line": 31,
+      "column": 51,
+      "endLine": 31
+    },
+    "/methods/4/output": {
+      "offset": 1679,
+      "length": 14,
+      "line": 31,
+      "column": 82,
+      "endLine": 31
+    },
+    "/methods/5": {
+      "offset": 1695,
+      "length": 234,
+      "line": 33,
+      "column": 1,
+      "endLine": 34
+    },
+    "/methods/5/input": {
+      "offset": 1738,
+      "length": 25,
+      "line": 33,
+      "column": 44,
+      "endLine": 33
+    },
+    "/methods/5/input/value": {
+      "offset": 1751,
+      "length": 12,
+      "line": 33,
+      "column": 57,
+      "endLine": 33
+    },
+    "/methods/5/prefetches/0": {
+      "offset": 1795,
+      "length": 117,
+      "line": 34,
+      "column": 16,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0": {
+      "offset": 1820,
+      "length": 90,
+      "line": 34,
+      "column": 41,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/input": {
+      "offset": 1826,
+      "length": 33,
+      "line": 34,
+      "column": 47,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/input/value": {
+      "offset": 1839,
+      "length": 20,
+      "line": 34,
+      "column": 60,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/input/value/items/0": {
+      "offset": 1840,
+      "length": 3,
+      "line": 34,
+      "column": 61,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/input/value/items/1": {
+      "offset": 1845,
+      "length": 3,
+      "line": 34,
+      "column": 66,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/input/value/items/2": {
+      "offset": 1850,
+      "length": 3,
+      "line": 34,
+      "column": 71,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/input/value/items/3": {
+      "offset": 1855,
+      "length": 3,
+      "line": 34,
+      "column": 76,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/filter": {
+      "offset": 1884,
+      "length": 26,
+      "line": 34,
+      "column": 105,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/filter/condition": {
+      "offset": 1890,
+      "length": 20,
+      "line": 34,
+      "column": 111,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/filter/condition/target": {
+      "offset": 1890,
+      "length": 5,
+      "line": 34,
+      "column": 111,
+      "endLine": 34
+    },
+    "/methods/5/prefetches/0/nested/0/filter/condition/value": {
+      "offset": 1899,
+      "length": 11,
+      "line": 34,
+      "column": 120,
+      "endLine": 34
+    },
+    "/methods/5/output": {
+      "offset": 1915,
+      "length": 14,
+      "line": 34,
+      "column": 136,
+      "endLine": 34
+    },
+    "/methods/6": {
+      "offset": 1931,
+      "length": 235,
+      "line": 36,
+      "column": 1,
+      "endLine": 40
+    },
+    "/methods/6/input": {
+      "offset": 1977,
+      "length": 25,
+      "line": 36,
+      "column": 47,
+      "endLine": 36
+    },
+    "/methods/6/input/value": {
+      "offset": 1990,
+      "length": 12,
+      "line": 36,
+      "column": 60,
+      "endLine": 36
+    },
+    "/methods/6/prefetches/0": {
+      "offset": 2042,
+      "length": 47,
+      "line": 38,
+      "column": 9,
+      "endLine": 38
+    },
+    "/methods/6/prefetches/0/input": {
+      "offset": 2048,
+      "length": 33,
+      "line": 38,
+      "column": 15,
+      "endLine": 38
+    },
+    "/methods/6/prefetches/0/input/value": {
+      "offset": 2061,
+      "length": 20,
+      "line": 38,
+      "column": 28,
+      "endLine": 38
+    },
+    "/methods/6/prefetches/0/input/value/items/0": {
+      "offset": 2062,
+      "length": 3,
+      "line": 38,
+      "column": 29,
+      "endLine": 38
+    },
+    "/methods/6/prefetches/0/input/value/items/1": {
+      "offset": 2067,
+      "length": 3,
+      "line": 38,
+      "column": 34,
+      "endLine": 38
+    },
+    "/methods/6/prefetches/0/input/value/items/2": {
+      "offset": 2072,
+      "length": 3,
+      "line": 38,
+      "column": 39,
+      "endLine": 38
+    },
+    "/methods/6/prefetches/0/input/value/items/3": {
+      "offset": 2077,
+      "length": 3,
+      "line": 38,
+      "column": 44,
+      "endLine": 38
+    },
+    "/methods/6/prefetches/1": {
+      "offset": 2098,
+      "length": 47,
+      "line": 39,
+      "column": 9,
+      "endLine": 39
+    },
+    "/methods/6/prefetches/1/input": {
+      "offset": 2104,
+      "length": 33,
+      "line": 39,
+      "column": 15,
+      "endLine": 39
+    },
+    "/methods/6/prefetches/1/input/value": {
+      "offset": 2117,
+      "length": 20,
+      "line": 39,
+      "column": 28,
+      "endLine": 39
+    },
+    "/methods/6/prefetches/1/input/value/items/0": {
+      "offset": 2118,
+      "length": 3,
+      "line": 39,
+      "column": 29,
+      "endLine": 39
+    },
+    "/methods/6/prefetches/1/input/value/items/1": {
+      "offset": 2123,
+      "length": 3,
+      "line": 39,
+      "column": 34,
+      "endLine": 39
+    },
+    "/methods/6/prefetches/1/input/value/items/2": {
+      "offset": 2128,
+      "length": 3,
+      "line": 39,
+      "column": 39,
+      "endLine": 39
+    },
+    "/methods/6/prefetches/1/input/value/items/3": {
+      "offset": 2133,
+      "length": 3,
+      "line": 39,
+      "column": 44,
+      "endLine": 39
+    },
+    "/methods/6/output": {
+      "offset": 2152,
+      "length": 14,
+      "line": 40,
+      "column": 7,
+      "endLine": 40
+    },
+    "/methods/7": {
+      "offset": 2168,
+      "length": 158,
+      "line": 42,
+      "column": 1,
+      "endLine": 43
+    },
+    "/methods/7/input": {
+      "offset": 2215,
+      "length": 25,
+      "line": 42,
+      "column": 48,
+      "endLine": 42
+    },
+    "/methods/7/input/value": {
+      "offset": 2228,
+      "length": 12,
+      "line": 42,
+      "column": 61,
+      "endLine": 42
+    },
+    "/methods/7/prefetches/0": {
+      "offset": 2272,
+      "length": 37,
+      "line": 43,
+      "column": 16,
+      "endLine": 43
+    },
+    "/methods/7/prefetches/0/filter": {
+      "offset": 2286,
+      "length": 23,
+      "line": 43,
+      "column": 30,
+      "endLine": 43
+    },
+    "/methods/7/prefetches/0/filter/condition": {
+      "offset": 2292,
+      "length": 17,
+      "line": 43,
+      "column": 36,
+      "endLine": 43
+    },
+    "/methods/7/prefetches/0/filter/condition/target": {
+      "offset": 2292,
+      "length": 5,
+      "line": 43,
+      "column": 36,
+      "endLine": 43
+    },
+    "/methods/7/prefetches/0/filter/condition/value": {
+      "offset": 2301,
+      "length": 8,
+      "line": 43,
+      "column": 45,
+      "endLine": 43
+    },
+    "/methods/7/output": {
+      "offset": 2312,
+      "length": 14,
+      "line": 43,
+      "column": 56,
+      "endLine": 43
+    },
+    "/methods/8": {
+      "offset": 2328,
+      "length": 199,
+      "line": 45,
+      "column": 1,
+      "endLine": 46
+    },
+    "/methods/8/input": {
+      "offset": 2378,
+      "length": 25,
+      "line": 45,
+      "column": 51,
+      "endLine": 45
+    },
+    "/methods/8/input/value": {
+      "offset": 2391,
+      "length": 12,
+      "line": 45,
+      "column": 64,
+      "endLine": 45
+    },
+    "/methods/8/mmr": {
+      "offset": 2424,
+      "length": 23,
+      "line": 45,
+      "column": 97,
+      "endLine": 45
+    },
+    "/methods/8/prefetches/0": {
+      "offset": 2463,
+      "length": 47,
+      "line": 46,
+      "column": 16,
+      "endLine": 46
+    },
+    "/methods/8/prefetches/0/input": {
+      "offset": 2469,
+      "length": 33,
+      "line": 46,
+      "column": 22,
+      "endLine": 46
+    },
+    "/methods/8/prefetches/0/input/value": {
+      "offset": 2482,
+      "length": 20,
+      "line": 46,
+      "column": 35,
+      "endLine": 46
+    },
+    "/methods/8/prefetches/0/input/value/items/0": {
+      "offset": 2483,
+      "length": 3,
+      "line": 46,
+      "column": 36,
+      "endLine": 46
+    },
+    "/methods/8/prefetches/0/input/value/items/1": {
+      "offset": 2488,
+      "length": 3,
+      "line": 46,
+      "column": 41,
+      "endLine": 46
+    },
+    "/methods/8/prefetches/0/input/value/items/2": {
+      "offset": 2493,
+      "length": 3,
+      "line": 46,
+      "column": 46,
+      "endLine": 46
+    },
+    "/methods/8/prefetches/0/input/value/items/3": {
+      "offset": 2498,
+      "length": 3,
+      "line": 46,
+      "column": 51,
+      "endLine": 46
+    },
+    "/methods/8/output": {
+      "offset": 2513,
+      "length": 14,
+      "line": 46,
+      "column": 66,
+      "endLine": 46
+    },
+    "/methods/9": {
+      "offset": 2529,
+      "length": 208,
+      "line": 48,
+      "column": 1,
+      "endLine": 51
+    },
+    "/methods/9/legs/0": {
+      "offset": 2607,
+      "length": 60,
+      "line": 49,
+      "column": 5,
+      "endLine": 49
+    },
+    "/methods/9/legs/0/input": {
+      "offset": 2616,
+      "length": 25,
+      "line": 49,
+      "column": 14,
+      "endLine": 49
+    },
+    "/methods/9/legs/0/input/value": {
+      "offset": 2629,
+      "length": 12,
+      "line": 49,
+      "column": 27,
+      "endLine": 49
+    },
+    "/methods/9/legs/1": {
+      "offset": 2672,
+      "length": 48,
+      "line": 50,
+      "column": 5,
+      "endLine": 50
+    },
+    "/methods/9/legs/1/input": {
+      "offset": 2682,
+      "length": 21,
+      "line": 50,
+      "column": 15,
+      "endLine": 50
+    },
+    "/methods/9/legs/1/input/value": {
+      "offset": 2693,
+      "length": 10,
+      "line": 50,
+      "column": 26,
+      "endLine": 50
+    },
+    "/methods/9/legs/1/searchFields/0": {
+      "offset": 2712,
+      "length": 5,
+      "line": 50,
+      "column": 45,
+      "endLine": 50
+    },
+    "/methods/9/output": {
+      "offset": 2723,
+      "length": 14,
+      "line": 51,
+      "column": 3,
+      "endLine": 51
+    },
+    "/methods/10": {
+      "offset": 2739,
+      "length": 201,
+      "line": 53,
+      "column": 1,
+      "endLine": 56
+    },
+    "/methods/10/legs/0": {
+      "offset": 2810,
+      "length": 48,
+      "line": 54,
+      "column": 5,
+      "endLine": 54
+    },
+    "/methods/10/legs/0/input": {
+      "offset": 2820,
+      "length": 21,
+      "line": 54,
+      "column": 15,
+      "endLine": 54
+    },
+    "/methods/10/legs/0/input/value": {
+      "offset": 2831,
+      "length": 10,
+      "line": 54,
+      "column": 26,
+      "endLine": 54
+    },
+    "/methods/10/legs/0/searchFields/0": {
+      "offset": 2850,
+      "length": 5,
+      "line": 54,
+      "column": 45,
+      "endLine": 54
+    },
+    "/methods/10/legs/1": {
+      "offset": 2863,
+      "length": 60,
+      "line": 55,
+      "column": 5,
+      "endLine": 55
+    },
+    "/methods/10/legs/1/input": {
+      "offset": 2872,
+      "length": 25,
+      "line": 55,
+      "column": 14,
+      "endLine": 55
+    },
+    "/methods/10/legs/1/input/value": {
+      "offset": 2885,
+      "length": 12,
+      "line": 55,
+      "column": 27,
+      "endLine": 55
+    },
+    "/methods/10/output": {
+      "offset": 2926,
+      "length": 14,
+      "line": 56,
+      "column": 3,
+      "endLine": 56
+    },
+    "/methods/11": {
+      "offset": 2942,
+      "length": 259,
+      "line": 58,
+      "column": 1,
+      "endLine": 61
+    },
+    "/methods/11/legs/0": {
+      "offset": 3049,
+      "length": 71,
+      "line": 59,
+      "column": 5,
+      "endLine": 59
+    },
+    "/methods/11/legs/0/input": {
+      "offset": 3058,
+      "length": 25,
+      "line": 59,
+      "column": 14,
+      "endLine": 59
+    },
+    "/methods/11/legs/0/input/value": {
+      "offset": 3071,
+      "length": 12,
+      "line": 59,
+      "column": 27,
+      "endLine": 59
+    },
+    "/methods/11/legs/1": {
+      "offset": 3125,
+      "length": 59,
+      "line": 60,
+      "column": 5,
+      "endLine": 60
+    },
+    "/methods/11/legs/1/input": {
+      "offset": 3135,
+      "length": 21,
+      "line": 60,
+      "column": 15,
+      "endLine": 60
+    },
+    "/methods/11/legs/1/input/value": {
+      "offset": 3146,
+      "length": 10,
+      "line": 60,
+      "column": 26,
+      "endLine": 60
+    },
+    "/methods/11/legs/1/searchFields/0": {
+      "offset": 3165,
+      "length": 5,
+      "line": 60,
+      "column": 45,
+      "endLine": 60
+    },
+    "/methods/11/output": {
+      "offset": 3187,
+      "length": 14,
+      "line": 61,
+      "column": 3,
+      "endLine": 61
+    },
+    "/methods/12": {
+      "offset": 3203,
+      "length": 26,
+      "line": 63,
+      "column": 1,
+      "endLine": 63
+    }
+  },
+  "literals": {}
+}

@@ -1,0 +1,14 @@
+{
+  "sample": "milvus_full",
+  "target": "weaviate",
+  "targetsClause": "targets [ weaviate ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: shards are placed by object id and cannot be named; a multi-tenant request names one tenant", "line": 43, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate namespaces need a license key and NAMESPACES_ENABLED, and no client SDK manages them", "line": 51, "column": 21},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate compacts its storage in the background and has no API to start it", "line": 98, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: Weaviate has no API that deletes a backup (DELETE /backups cancels a running one)", "line": 202, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on weaviate: collection names are immutable", "line": 212, "column": 36}
+  ]
+}

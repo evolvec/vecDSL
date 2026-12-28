@@ -1,0 +1,157 @@
+{
+  "vecdsl-lint": "0.2.0",
+  "embedding": 2,
+  "target": null,
+  "files": [
+    {
+      "path": "examples/Catalog.java",
+      "host": "java",
+      "fragments": [
+        {
+          "form": "marker",
+          "start": [
+            13,
+            35
+          ],
+          "end": [
+            27,
+            11
+          ],
+          "checked": true,
+          "suppressed": false
+        },
+        {
+          "form": "call",
+          "start": [
+            32,
+            62
+          ],
+          "end": [
+            41,
+            19
+          ],
+          "checked": true,
+          "suppressed": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "error",
+          "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "message": "Couldn't resolve reference to VectorField 'embeding'.",
+          "line": 40,
+          "column": 90,
+          "source": "toolchain",
+          "fragment": 1
+        }
+      ]
+    },
+    {
+      "path": "examples/catalog.py",
+      "host": "python",
+      "fragments": [
+        {
+          "form": "marker",
+          "start": [
+            10,
+            11
+          ],
+          "end": [
+            23,
+            3
+          ],
+          "checked": true,
+          "suppressed": false
+        },
+        {
+          "form": "call",
+          "start": [
+            30,
+            40
+          ],
+          "end": [
+            38,
+            3
+          ],
+          "checked": true,
+          "suppressed": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "error",
+          "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "message": "Couldn't resolve reference to VectorField 'embeding'.",
+          "line": 37,
+          "column": 74,
+          "source": "toolchain",
+          "fragment": 1
+        }
+      ]
+    },
+    {
+      "path": "examples/catalog.ts",
+      "host": "typescript",
+      "fragments": [
+        {
+          "form": "marker",
+          "start": [
+            11,
+            17
+          ],
+          "end": [
+            24,
+            1
+          ],
+          "checked": true,
+          "suppressed": false
+        },
+        {
+          "form": "tag",
+          "start": [
+            26,
+            25
+          ],
+          "end": [
+            27,
+            24
+          ],
+          "checked": true,
+          "suppressed": false
+        },
+        {
+          "form": "call",
+          "start": [
+            33,
+            46
+          ],
+          "end": [
+            41,
+            1
+          ],
+          "checked": true,
+          "suppressed": false
+        }
+      ],
+      "findings": [
+        {
+          "severity": "error",
+          "code": "org.eclipse.xtext.diagnostics.Diagnostic.Linking",
+          "message": "Couldn't resolve reference to VectorField 'embeding'.",
+          "line": 40,
+          "column": 74,
+          "source": "toolchain",
+          "fragment": 2
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "files": 3,
+    "fragments": 7,
+    "errors": 3,
+    "warnings": 0,
+    "information": 0,
+    "suppressed": 0
+  }
+}

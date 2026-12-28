@@ -1,0 +1,54 @@
+{"rule": "SC2034", "path": ".github/governance/hooks/pre-push", "line_text": "while read -r local_ref local_sha remote_ref remote_sha; do"}
+{"rule": "SC2015", "path": ".github/governance/protect_main.sh", "line_text": "gh api --method PATCH \"repos/$repo\" --input \"$W/security.json\" --jq '\"secret scanning \" + .security_and_analysis.secret_scanning.status + \", push protection \" + .security_and_analysis.secret_scanning_push_protection.status' > \"$W/security.txt\" 2>&1 &&"}
+{"rule": "SC2015", "path": ".github/governance/protect_main.sh", "line_text": "gh api --method PUT \"repos/$repo/private-vulnerability-reporting\" > \"$W/pvr.txt\" 2>&1 &&"}
+{"rule": "SC2164", "path": "builders/java/check.sh", "line_text": "cd \"$(dirname \"$0\")\""}
+{"rule": "SC2015", "path": "builders/spikes/check.sh", "line_text": "( cd ts && { [ -f node_modules/typescript/bin/tsc ] || npm install --no-audit --no-fund --silent; } && node node_modules/typescript/bin/tsc --version && node node_modules/typescript/bin/tsc -p tsconfig.json ) && echo \"tsc --strict: ok (nodes.ts, usage.ts, usage-errors.ts with 4 expected errors)\" || { echo \"tsc: FAILED\"; fail=1; }"}
+{"rule": "SC2164", "path": "builders/spikes/check.sh", "line_text": "cd \"$(dirname \"$0\")\""}
+{"rule": "SC2164", "path": "builders/typescript/check.sh", "line_text": "cd \"$(dirname \"$0\")\""}
+{"rule": "SC2016", "path": "ci/builders.sh", "line_text": "expect \"builders generator coverage\" \"$(grep -o '\\$defs covered: [0-9]* of [0-9]*; gaps: [0-9]*' <<< \"$generated\")\" \\"}
+{"rule": "SC1087", "path": "ci/drivers.sh", "line_text": "args=(-e \"$core[dev]\")"}
+{"rule": "SC2046", "path": "ci/drivers.sh", "line_text": "(unset $(env | sed -n 's/^\\(VECDSL_TEST_[A-Z_]*\\)=.*/\\1/p'); VECDSL_CLI_JAR=$jar \"$py\" -m pytest -q -p no:warnings \\"}
+{"rule": "SC2153", "path": "ci/drivers.sh", "line_text": "for d in $DRIVERS; do"}
+{"rule": "SC2155", "path": "ci/embedded.sh", "line_text": "export VECDSL_JAVA_JARS=\"$(native \"$jars\")\""}
+{"rule": "SC2155", "path": "ci/java-core.sh", "line_text": "export GSON_JAR=\"$(native \"$gson\")\""}
+{"rule": "SC2034", "path": "ci/java-drivers-chroma-weaviate.sh", "line_text": "for attempt in $(seq 1 45); do"}
+{"rule": "SC2155", "path": "ci/java-drivers-chroma-weaviate.sh", "line_text": "export VECDSL_JAVA_JARS=\"$(native \"$jars\")\""}
+{"rule": "SC2155", "path": "ci/java-drivers-milvus-elasticsearch.sh", "line_text": "export VECDSL_JAVA_JARS=\"$(native \"$jars\")\""}
+{"rule": "SC2155", "path": "ci/java-drivers-milvus-elasticsearch.sh", "line_text": "export VECDSL_TCK_OLD_SDK=\"$(native \"$old\")\""}
+{"rule": "SC2155", "path": "ci/java-drivers-mongodb-vespa.sh", "line_text": "export VECDSL_JAVA_JARS=\"$(native \"$jars\")\""}
+{"rule": "SC2155", "path": "ci/java-drivers-mongodb-vespa.sh", "line_text": "export VECDSL_TCK_OLD_SDK=\"$(native \"$old\")\""}
+{"rule": "SC2155", "path": "ci/java-drivers-opensearch-redis.sh", "line_text": "export VECDSL_JAVA_JARS=\"$(native \"$jars\")\""}
+{"rule": "SC2155", "path": "ci/java-drivers-opensearch-redis.sh", "line_text": "export VECDSL_TCK_OLD_SDK=\"$(native \"$old\")\""}
+{"rule": "SC2155", "path": "ci/java-drivers-pinecone-oracledb.sh", "line_text": "export VECDSL_JAVA_JARS=\"$(native \"$jars\")\""}
+{"rule": "SC2155", "path": "ci/java-drivers-pinecone-oracledb.sh", "line_text": "export VECDSL_TCK_OLD_SDK=\"$(native \"$old\")\""}
+{"rule": "SC2034", "path": "ci/java-drivers-servers.sh", "line_text": "for attempt in $(seq 1 30); do"}
+{"rule": "SC2155", "path": "ci/java-drivers-servers.sh", "line_text": "export VECDSL_JAVA_JARS=\"$(native \"$jars\")\""}
+{"rule": "SC2155", "path": "ci/java-drivers.sh", "line_text": "export VECDSL_JAVA_JARS=\"$(native \"$jars\")\""}
+{"rule": "SC2148", "path": "ci/lib.sh", "line_text": "# Sourced by every ci/ script: strict mode, the workspace root, the expected numbers, the tools and the checks."}
+{"rule": "SC1087", "path": "ci/mcp.sh", "line_text": "\"$py\" -m pip install -q -e \"$core\" -e \"$duckdb\" -e \"$mcp[dev]\" build twine"}
+{"rule": "SC2046", "path": "ci/mcp.sh", "line_text": "(cd \"$WORK\" && unset $(env | sed -n 's/^\\(VECDSL_MCP_[A-Z_]*\\)=.*/\\1/p') && VECDSL_CLI_JAR=$jar \"$py\" -m pytest -q \\"}
+{"rule": "SC1087", "path": "ci/platform-core.sh", "line_text": "\"$py\" -m pip install -q -e \"$core[dev]\" -e \"$drivers/duckdb\" -e \"$drivers/lancedb\""}
+{"rule": "SC2046", "path": "ci/platform-core.sh", "line_text": "(cd \"$WORK\" && unset $(no_servers) && \"$py\" -m pytest -q -p no:warnings -p no:cacheprovider \"$core/tests\") \\"}
+{"rule": "SC2046", "path": "ci/platform-core.sh", "line_text": "(cd \"$WORK\" && unset $(no_servers) && \"$py\" -m pytest -q -p no:warnings -p no:cacheprovider \"$drivers/$d\") \\"}
+{"rule": "SC2016", "path": "ci/platform-smoke.sh", "line_text": "printf '%s\\n' 'echo \"${PLATFORM_SMOKE_UNSET:?export the password used by the script}\"' > \"$smoke/message-ok.sh\""}
+{"rule": "SC2153", "path": "ci/samples.sh", "line_text": "expect \"sample programs\" \"${#samples[@]}\" \"$SAMPLES\""}
+{"rule": "SC2155", "path": "ci/typescript-opensearch-redis.sh", "line_text": "export VECDSL_TCK_PYTHON=\"$(native \"$reset_python\")\""}
+{"rule": "SC2295", "path": "ci/typescript-opensearch-redis.sh", "line_text": "(cd \"$folder\" && env \"VECDSL_TEST_${upper}_URL=${url#vecdsl:$vendor:}\" node --test --test-reporter=tap \"build/test/**/*.test.js\" \\"}
+{"rule": "SC2016", "path": "ci/typescript-release-drivers-mongodb-vespa.sh", "line_text": "node -e '", "count": 2}
+{"rule": "SC2155", "path": "ci/typescript-release-drivers-mongodb-vespa.sh", "line_text": "export VECDSL_TCK_PYTHON=\"$(native \"$reset_python\")\""}
+{"rule": "SC2295", "path": "ci/typescript-release-drivers-mongodb-vespa.sh", "line_text": "server_env=(\"VECDSL_TEST_${upper}_URL=${url#vecdsl:$vendor:}\")"}
+{"rule": "SC2016", "path": "ci/typescript-release-drivers-oracledb-pinecone.sh", "line_text": "node -e '", "count": 2}
+{"rule": "SC2155", "path": "ci/typescript-release-drivers-oracledb-pinecone.sh", "line_text": "export VECDSL_TCK_PYTHON=\"$(native \"$reset_python\")\""}
+{"rule": "SC2155", "path": "ci/typescript-release-drivers.sh", "line_text": "export VECDSL_TCK_PYTHON=\"$(native \"$reset_python\")\""}
+{"rule": "SC2295", "path": "ci/typescript-release-drivers.sh", "line_text": "(cd \"$folder\" && env \"VECDSL_TEST_${upper}_URL=${url#vecdsl:$vendor:}\" node --test --test-reporter=tap \"build/test/**/*.test.js\" \\"}
+{"rule": "SC2155", "path": "ci/typescript-server-drivers.sh", "line_text": "export VECDSL_TCK_PYTHON=\"$(native \"$reset_python\")\""}
+{"rule": "SC2295", "path": "ci/typescript-server-drivers.sh", "line_text": "(cd \"$folder\" && env \"VECDSL_TEST_${upper}_URL=${url#vecdsl:$vendor:}\" node --test --test-reporter=tap \"build/test/**/*.test.js\" \\"}
+{"rule": "SC2034", "path": "vdbc-java/core/check.sh", "line_text": "api=\"$root/vdbc/api/java\""}
+{"rule": "SC2035", "path": "vdbc-java/core/check.sh", "line_text": "(cd target/jar-index/org/ftn/vecDSL/coverage/index && sha256sum *.json) > target/jar-index.sha256"}
+{"rule": "SC2164", "path": "vdbc-java/core/check.sh", "line_text": "cd \"$(dirname \"$0\")\""}
+{"rule": "SC2336", "path": "vdbc-java/core/check.sh", "line_text": "cp -r src/main/resources/. target/classes/"}
+{"rule": "SC2018", "path": "vdbc-java/drivers/check.sh", "line_text": "Vendor=\"$(echo \"${vendor:0:1}\" | tr a-z A-Z)${vendor:1}\""}
+{"rule": "SC2019", "path": "vdbc-java/drivers/check.sh", "line_text": "Vendor=\"$(echo \"${vendor:0:1}\" | tr a-z A-Z)${vendor:1}\""}
+{"rule": "SC2336", "path": "vdbc-java/drivers/check.sh", "line_text": "cp -r \"$d/src/main/resources/.\" \"$d/target/classes/\""}
+{"rule": "SC2336", "path": "vdbc-java/drivers/check.sh", "line_text": "cp -r \"$d/target/runtime-classes/.\" \"$d/target/classes/\""}
+{"rule": "SC2164", "path": "vdbc-java/embedded/check.sh", "line_text": "cd \"$(dirname \"$0\")\""}

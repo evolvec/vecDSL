@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecdsl-mcp"
+version = "0.1.0"
+description = "The vecDSL MCP server: validate, explain, generate and execute vecDSL programs for 14 vector databases through VDBC"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Elena Akik" }]
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["vecdsl>=0.2.0,<0.3", "mcp>=2.3,<3", "pydantic>=2.11,<3"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.13", "pytest>=8", "anyio>=4"]
+toolchain = ["vecdsl-toolchain>=0.1.0,<0.2"]
+chroma = ["vecdsl[chroma]>=0.2.0,<0.3"]
+duckdb = ["vecdsl[duckdb]>=0.2.0,<0.3"]
+elasticsearch = ["vecdsl[elasticsearch]>=0.2.0,<0.3"]
+lancedb = ["vecdsl[lancedb]>=0.2.0,<0.3"]
+milvus = ["vecdsl[milvus]>=0.2.0,<0.3"]
+mongodb = ["vecdsl[mongodb]>=0.2.0,<0.3"]
+opensearch = ["vecdsl[opensearch]>=0.2.0,<0.3"]
+oracledb = ["vecdsl[oracledb]>=0.2.0,<0.3"]
+pgvector = ["vecdsl[pgvector]>=0.2.0,<0.3"]
+pinecone = ["vecdsl[pinecone]>=0.2.0,<0.3"]
+qdrant = ["vecdsl[qdrant]>=0.2.0,<0.3"]
+redis = ["vecdsl[redis]>=0.2.0,<0.3"]
+vespa = ["vecdsl[vespa]>=0.2.0,<0.3"]
+weaviate = ["vecdsl[weaviate]>=0.2.0,<0.3"]
+
+[project.scripts]
+vecdsl-mcp = "vecdsl_mcp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vecdsl_mcp = ["py.typed", "data/*.xtext", "data/*.md", "data/*.json", "data/samples/*.vecDSL"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

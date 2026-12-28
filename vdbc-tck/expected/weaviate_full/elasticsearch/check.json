@@ -1,0 +1,12 @@
+{
+  "sample": "weaviate_full",
+  "target": "elasticsearch",
+  "targetsClause": "targets [ elasticsearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: generative models run through the inference API, which needs an enterprise license (InferencePlugin, INFERENCE_API_FEATURE)", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: generative models run through the inference API, which needs an enterprise license (InferencePlugin, INFERENCE_API_FEATURE)", "line": 93, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: generative models run through the inference API, which needs an enterprise license (InferencePlugin, INFERENCE_API_FEATURE)", "line": 95, "column": 11}
+  ]
+}

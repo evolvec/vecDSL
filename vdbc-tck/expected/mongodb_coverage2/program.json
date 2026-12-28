@@ -1,0 +1,1 @@
+{"name": "mongodb_coverage2", "kind": "sample", "program": "spec/conformance/mongodb_coverage2/program.vecDSL", "ir": "spec/conformance/mongodb_coverage2/ir.json", "diagnostics": "spec/conformance/mongodb_coverage2/diagnostics.json", "targets": ["mongodb"], "irHash": "49c788e414cb01f0abf99ff4e2b97706ad5a90a9d42732a069196d0fbd58676c"}

@@ -1,0 +1,1 @@
+{"sample": "lancedb_demo", "target": "weaviate", "targetsClause": "targets [ weaviate ]", "status": 0, "errors": [], "warnings": []}

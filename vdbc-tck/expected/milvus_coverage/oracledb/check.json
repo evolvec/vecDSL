@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage",
+  "target": "oracledb",
+  "targetsClause": "targets [ oracledb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: Oracle Text indexes text columns directly (CONTEXT indexes) and has no BM25 function producing sparse vectors. text_embedding, sparse_encoding, rerank: no model in the database ...", "line": 24, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on oracledb: generated programs create tables in the user's default tablespace (tablespaces are created by a DBA)", "line": 25, "column": 5}
+  ]
+}

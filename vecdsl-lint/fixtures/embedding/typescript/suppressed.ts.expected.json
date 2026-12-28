@@ -1,0 +1,161 @@
+{
+ "host": "typescript",
+ "fragments": [
+  {
+   "form": "call",
+   "start": [
+    5,
+    14
+   ],
+   "end": [
+    5,
+    39
+   ],
+   "text": "script broken\nx: drop\n",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     5,
+     15,
+     14
+    ],
+    [
+     14,
+     5,
+     30,
+     8
+    ]
+   ],
+   "suppressed": true
+  },
+  {
+   "form": "call",
+   "start": [
+    7,
+    14
+   ],
+   "end": [
+    7,
+    34
+   ],
+   "text": "script lineBefore\n",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     7,
+     15,
+     18
+    ]
+   ]
+  },
+  {
+   "form": "call",
+   "start": [
+    8,
+    14
+   ],
+   "end": [
+    8,
+    34
+   ],
+   "text": "script notIgnored\n",
+   "checked": true,
+   "interpolations": [],
+   "runs": [
+    [
+     0,
+     8,
+     15,
+     18
+    ]
+   ]
+  },
+  {
+   "form": "tag",
+   "start": [
+    9,
+    48
+   ],
+   "end": [
+    10,
+    1
+   ],
+   "text": "script tagged $_interp1\n",
+   "checked": true,
+   "interpolations": [
+    [
+     9,
+     63
+    ]
+   ],
+   "runs": [
+    [
+     0,
+     9,
+     49,
+     15
+    ],
+    [
+     15,
+     9,
+     63,
+     1
+    ],
+    [
+     16,
+     9,
+     63,
+     1
+    ],
+    [
+     17,
+     9,
+     63,
+     1
+    ],
+    [
+     18,
+     9,
+     63,
+     1
+    ],
+    [
+     19,
+     9,
+     63,
+     1
+    ],
+    [
+     20,
+     9,
+     63,
+     1
+    ],
+    [
+     21,
+     9,
+     63,
+     1
+    ],
+    [
+     22,
+     9,
+     63,
+     1
+    ],
+    [
+     23,
+     9,
+     70,
+     1
+    ]
+   ],
+   "suppressed": true
+  }
+ ],
+ "findings": []
+}

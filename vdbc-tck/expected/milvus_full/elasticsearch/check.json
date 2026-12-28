@@ -1,0 +1,10 @@
+{
+  "sample": "milvus_full",
+  "target": "elasticsearch",
+  "targetsClause": "targets [ elasticsearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on elasticsearch: Elasticsearch scores text fields with BM25 directly ...", "line": 32, "column": 5}
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "name": "vscode-vecdsl",
+  "displayName": "vecDSL",
+  "description": "vecDSL language support from the vecDSL Language Server (vecdsl-lsp), with a preview of the code vecdsl gen writes for each statement, and vecDSL inside Python, TypeScript, JavaScript and Java strings",
+  "version": "0.2.0",
+  "publisher": "vecdsl",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EvolVEC/vecDSL.git",
+    "directory": "vscode-vecdsl"
+  },
+  "homepage": "https://github.com/EvolVEC/vecDSL#readme",
+  "bugs": {
+    "url": "https://github.com/EvolVEC/vecDSL/issues"
+  },
+  "author": "Elena Akik",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "vscode": "^1.91.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:vecdsl",
+    "onLanguage:python",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:java"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "vecdsl",
+        "aliases": [
+          "vecDSL"
+        ],
+        "extensions": [
+          ".vecDSL"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "vecdsl",
+        "scopeName": "source.vecdsl",
+        "path": "./syntaxes/vecdsl.tmLanguage.json"
+      },
+      {
+        "scopeName": "inline.vecdsl.python",
+        "path": "./syntaxes/vecdsl.injection.python.json",
+        "injectTo": [
+          "source.python"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.vecdsl": "vecdsl"
+        },
+        "tokenTypes": {
+          "meta.embedded.block.vecdsl": "other"
+        }
+      },
+      {
+        "scopeName": "inline.vecdsl.python.marker",
+        "path": "./syntaxes/vecdsl.injection.python.marker.json",
+        "injectTo": [
+          "source.python"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.vecdsl": "vecdsl"
+        },
+        "tokenTypes": {
+          "meta.embedded.block.vecdsl": "other"
+        }
+      },
+      {
+        "scopeName": "inline.vecdsl.typescript",
+        "path": "./syntaxes/vecdsl.injection.typescript.json",
+        "injectTo": [
+          "source.ts",
+          "source.tsx"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.vecdsl": "vecdsl"
+        },
+        "tokenTypes": {
+          "meta.embedded.block.vecdsl": "other"
+        }
+      },
+      {
+        "scopeName": "inline.vecdsl.typescript.marker",
+        "path": "./syntaxes/vecdsl.injection.typescript.marker.json",
+        "injectTo": [
+          "source.ts",
+          "source.tsx"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.vecdsl": "vecdsl"
+        },
+        "tokenTypes": {
+          "meta.embedded.block.vecdsl": "other"
+        }
+      },
+      {
+        "scopeName": "inline.vecdsl.javascript",
+        "path": "./syntaxes/vecdsl.injection.javascript.json",
+        "injectTo": [
+          "source.js",
+          "source.js.jsx"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.vecdsl": "vecdsl"
+        },
+        "tokenTypes": {
+          "meta.embedded.block.vecdsl": "other"
+        }
+      },
+      {
+        "scopeName": "inline.vecdsl.javascript.marker",
+        "path": "./syntaxes/vecdsl.injection.javascript.marker.json",
+        "injectTo": [
+          "source.js",
+          "source.js.jsx"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.vecdsl": "vecdsl"
+        },
+        "tokenTypes": {
+          "meta.embedded.block.vecdsl": "other"
+        }
+      },
+      {
+        "scopeName": "inline.vecdsl.java",
+        "path": "./syntaxes/vecdsl.injection.java.json",
+        "injectTo": [
+          "source.java"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.vecdsl": "vecdsl"
+        },
+        "tokenTypes": {
+          "meta.embedded.block.vecdsl": "other"
+        }
+      },
+      {
+        "scopeName": "inline.vecdsl.java.marker",
+        "path": "./syntaxes/vecdsl.injection.java.marker.json",
+        "injectTo": [
+          "source.java"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.vecdsl": "vecdsl"
+        },
+        "tokenTypes": {
+          "meta.embedded.block.vecdsl": "other"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "vecDSL",
+      "properties": {
+        "vecdsl.java.home": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Java home (21 or later) whose `bin/java` starts the language server. Empty: `JAVA_HOME`, else the `java.home` of the `java` on the PATH. Read when the server starts."
+        },
+        "vecdsl.lsp.jar": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Path of `vecdsl-lsp.jar`. Empty: the jar in the extension's `server` folder. Read when the server starts."
+        },
+        "vecdsl.lsp.log": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "Log file of the language server (`--log`); a relative path is taken from the first workspace folder. Empty: the server logs to the output channel \"vecDSL Language Server\". Read when the server starts."
+        },
+        "vecdsl.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "scope": "window",
+          "description": "Traces the protocol between VS Code and the language server in the output channel."
+        },
+        "vecdsl.preview.codeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Shows a code lens above each statement that opens the generated-code preview."
+        },
+        "vecdsl.preview.target": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Target of the code lens. Empty: the first of the program's `targets [...]`, else the first target the server lists."
+        },
+        "vecdsl.preview.language": {
+          "type": "string",
+          "enum": [
+            "python",
+            "typescript",
+            "java"
+          ],
+          "default": "python",
+          "description": "Host language of the code lens."
+        },
+        "vecdsl.embedded.enabled": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Checks vecDSL programs inside Python, TypeScript, JavaScript and Java string literals (the forms of `vecdsl-lint/EMBEDDING.md`: a `language=vecdsl` comment, the `vecdsl` tagged template, the first argument of `prepare(` in a file that imports VDBC) with the language server, and shows its diagnostics, hovers and completions there. Highlighting inside the strings comes from the grammars and stays on. Documents without such strings never start the server."
+        },
+        "vecdsl.embedded.delay": {
+          "type": "number",
+          "default": 300,
+          "minimum": 0,
+          "maximum": 5000,
+          "markdownDescription": "Milliseconds after the last edit of a host document before its vecDSL strings are checked again."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "vecdsl.restartServer",
+        "title": "Restart Language Server",
+        "category": "vecDSL"
+      },
+      {
+        "command": "vecdsl.showServerLog",
+        "title": "Show Server Log",
+        "category": "vecDSL"
+      },
+      {
+        "command": "vecdsl.previewGeneratedCode",
+        "title": "Preview Generated Code",
+        "category": "vecDSL"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "vecdsl.previewGeneratedCode",
+          "when": "editorLangId == vecdsl"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "grammar": "python tools/tmgrammar.py",
+    "check-grammar": "python tools/tmgrammar.py --check",
+    "compile": "tsc -p . && node esbuild.mjs",
+    "lint": "eslint .",
+    "test": "tsc -p tsconfig.test.json && node --test out-test/test/*.test.js",
+    "test:integration": "tsc -p tsconfig.test.json && node out-test/integration/run.js",
+    "server": "node tools/copy-server.mjs",
+    "notices": "python tools/notices.py",
+    "check-notices": "python tools/notices.py --check",
+    "vscode:prepublish": "npm run check-grammar && npm run check-injections && npm run compile && npm run check-notices && npm run server",
+    "injections": "python tools/injections.py",
+    "check-injections": "python tools/injections.py --check"
+  },
+  "dependencies": {
+    "vscode-languageclient": "11.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "20.19.43",
+    "@types/vscode": "1.91.0",
+    "@vscode/test-electron": "3.1.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.15.0",
+    "tm-grammars": "1.32.22",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vscode-oniguruma": "2.0.1",
+    "vscode-textmate": "9.3.2"
+  },
+  "vsce": {
+    "dependencies": false,
+    "allowMissingRepository": true
+  }
+}

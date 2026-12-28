@@ -1,0 +1,10 @@
+{
+  "sample": "lancedb_coverage",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: MMR reranking supports only a knn or neural query as the top-level query of a search", "line": 51, "column": 80}
+  ]
+}

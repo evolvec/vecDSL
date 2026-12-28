@@ -1,0 +1,4 @@
+# Workflow jobs that run on pull_request but are NOT required checks of main (D37). One per line:
+#   <check name>: <reason, date, decision or issue that excludes it>
+# Every job is required unless it is listed here. Excluding a job is a gated change (docs/PROCESS.md, "The review
+# gate"): the reason names the flake or the cost, the date, and when the job comes back.

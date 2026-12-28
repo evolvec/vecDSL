@@ -1,0 +1,6 @@
+Answer the question from these passages only.
+
+- Employees have 25 days of paid vacation per year.
+- Vacation requests go to the team lead at least two weeks in advance.
+
+Question: How many days of vacation do employees have?

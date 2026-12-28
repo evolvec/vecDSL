@@ -1,0 +1,17 @@
+{
+  "sample": "pinecone_full",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: Lance tables have no constraints. limits inside a field declaration are listed as ignored", "line": 32, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: generated programs supply their own vectors (the SDK embedding-function and reranker registries call model libraries or remote services)", "line": 51, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: the reranker classes of the SDKs call model libraries or remote services", "line": 53, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: generated programs supply their own vectors (the SDK embedding-function and reranker registries call model libraries or remote services)", "line": 55, "column": 26},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: the reranker classes of the SDKs call model libraries or remote services", "line": 190, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: the reranker classes of the SDKs call model libraries or remote services", "line": 192, "column": 64},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: generated LanceDB programs embed no query text", "line": 232, "column": 132},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: the reranker classes of the SDKs call model libraries or remote services", "line": 234, "column": 108}
+  ]
+}

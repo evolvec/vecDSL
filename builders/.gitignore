@@ -1,0 +1,12 @@
+spikes/ts/node_modules/
+__pycache__/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+# The TypeScript builder: dependencies, the compiled package, the test build and npm pack's tarball
+typescript/node_modules/
+typescript/dist/
+typescript/build/
+typescript/*.tgz
+# The Java builder: javac output, the jar and the TCK's classes
+java/target/

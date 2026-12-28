@@ -1,0 +1,41 @@
+{
+  "sample": "milvus_coverage2",
+  "target": "duckdb",
+  "statements": [
+    {"label": "connectLocal", "statement": "Method Create", "line": 8, "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"label": "dropStacks", "statement": "Method Drop", "line": 10, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {
+      "label": "createStacks",
+      "statement": "Method Create",
+      "line": 12,
+      "constructs": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept FieldLimit", "native"], ["Concept VectorField", "native"], ["Concept VectorIndex", "native"], ["Concept Function", "unsupported"]]
+    },
+    {"label": "seed", "statement": "Method BulkImport", "line": 30, "constructs": [["Method BulkImport", "concealed"], ["BulkImport.name", "not-applicable"], ["BulkImport.collection", "native"], ["BulkImport.location", "concealed"], ["BulkImport.format", "concealed"]]},
+    {"label": "persist", "statement": "Method Flush", "line": 32, "constructs": [["Method Flush", "native"], ["Flush.name", "not-applicable"], ["Flush.collection", "native"]]},
+    {"label": "loadStacks", "statement": "Method Load", "line": 34, "constructs": [["Method Load", "not-applicable"], ["Load.name", "not-applicable"], ["Load.collection", "unsupported"]]},
+    {"label": "keywordMarked", "statement": "Method KeywordSearch", "line": 36, "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.highlighted", "unsupported"], ["KeywordSearch.output", "native"]]},
+    {
+      "label": "keywordMarkedSorted",
+      "statement": "Method KeywordSearch",
+      "line": 38,
+      "constructs": [["Method KeywordSearch", "native"], ["KeywordSearch.name", "not-applicable"], ["KeywordSearch.collection", "native"], ["KeywordSearch.topK", "native"], ["KeywordSearch.input", "native"], ["KeywordSearch.searchFields", "native"], ["KeywordSearch.highlighted", "unsupported"], ["KeywordSearch.sortClauses", "native"], ["KeywordSearch.output", "native"]]
+    },
+    {"label": "hybridMarked", "statement": "Method HybridSearch", "line": 40, "constructs": [["Method HybridSearch", "concealed"], ["HybridSearch.name", "not-applicable"], ["HybridSearch.collection", "native"], ["HybridSearch.topK", "native"], ["HybridSearch.fusion", "concealed"], ["HybridSearch.highlighted", "unsupported"], ["HybridSearch.legs", "concealed"], ["HybridSearch.output", "native"]]},
+    {"label": "introInEnglish", "statement": "Method VectorSearch", "line": 45, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"]]},
+    {"label": "anyPassage", "statement": "Method VectorSearch", "line": 47, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"]]},
+    {
+      "label": "longPassage",
+      "statement": "Method VectorSearch",
+      "line": 49,
+      "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {"label": "notGerman", "statement": "Method VectorSearch", "line": 51, "constructs": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"]]},
+    {"label": "anyIntroInEnglish", "statement": "Method Count", "line": 53, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"label": "noIntroInEnglish", "statement": "Method Count", "line": 55, "constructs": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"label": "stockById", "statement": "Method GetById", "line": 57, "constructs": [["Method GetById", "native"], ["GetById.name", "not-applicable"], ["GetById.collection", "native"], ["GetById.ids", "native"], ["GetById.output", "native"]]},
+    {"label": "stockScroll", "statement": "Method Scroll", "line": 59, "constructs": [["Method Scroll", "native"], ["Scroll.name", "not-applicable"], ["Scroll.collection", "native"], ["Scroll.scrollLimit", "native"], ["Scroll.output", "native"]]},
+    {"label": "exported", "statement": "Method Snapshot", "line": 61, "constructs": [["Method Snapshot", "concealed"], ["Snapshot.name", "not-applicable"], ["Snapshot.collection", "native"], ["Snapshot.snapshotName", "concealed"], ["Snapshot.location", "unsupported"]]},
+    {"label": "dropExported", "statement": "Method DropSnapshot", "line": 63, "constructs": [["Method DropSnapshot", "concealed"], ["DropSnapshot.name", "not-applicable"], ["DropSnapshot.snapshotName", "concealed"]]},
+    {"label": "dropAgain", "statement": "Method Drop", "line": 65, "constructs": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]}
+  ]
+}

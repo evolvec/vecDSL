@@ -1,0 +1,50 @@
+name: New engine
+description: Support for a vector database that vecDSL does not have.
+title: "New engine: "
+labels: [new-engine]
+body:
+  - type: input
+    id: engine
+    attributes:
+      label: Engine and version
+      description: With the address of its documentation.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - server
+        - embedded library
+        - managed service
+    validations:
+      required: true
+  - type: textarea
+    id: clients
+    attributes:
+      label: Clients
+      description: Which official clients exist for Python, TypeScript and Java, or is there an HTTP interface?
+    validations:
+      required: true
+  - type: textarea
+    id: special
+    attributes:
+      label: What does it do differently?
+      description: Types of search, filters, consistency, transactions.
+    validations:
+      required: false
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you work on it?
+      options:
+        - "yes"
+        - I can test it
+        - "no"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        CONTRIBUTING.md, "Add an engine", lists the parts: a generator, a coverage matrix, three drivers and the tests.

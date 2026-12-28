@@ -1,0 +1,17 @@
+{
+  "sample": "lancedb_full",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 72, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger evicts cached data by itself, and MongoDB has no command that loads or evicts a collection", "line": 181, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger reads documents and indexes into its cache when they are accessed, and MongoDB has no command that loads or evicts a collection", "line": 183, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: $vectorSearch and $search read mongot's current index, and snapshot reads at a past cluster time reach back only minSnapshotHistoryWindowInSeconds (300 s by default)", "line": 286, "column": 35},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: $vectorSearch and $search read mongot's current index, and snapshot reads at a past cluster time reach back only minSnapshotHistoryWindowInSeconds (300 s by default)", "line": 288, "column": 46},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: $vectorSearch and $search read mongot's current index, and snapshot reads at a past cluster time reach back only minSnapshotHistoryWindowInSeconds (300 s by default)", "line": 318, "column": 50},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 330, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB backs up with mongodump, mongorestore and file system snapshots, tools outside the database commands, and cloud backups and their schedules are Atlas features", "line": 334, "column": 14}
+  ]
+}

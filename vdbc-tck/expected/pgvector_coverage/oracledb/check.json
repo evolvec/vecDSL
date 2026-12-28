@@ -1,0 +1,1 @@
+{"sample": "pgvector_coverage", "target": "oracledb", "targetsClause": "targets [ oracledb ]", "status": 0, "errors": [], "warnings": []}

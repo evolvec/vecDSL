@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecdsl-driver-chroma"
+version = "0.1.0"
+description = "VDBC 0.1 vendor driver for Chroma (a server over HTTP, through chromadb-client): executes vecDSL programs through the vecdsl core"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Elena Akik" }]
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["vecdsl>=0.2.0,<0.3", "chromadb-client>=1.5.9,<1.6"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.13", "pytest>=8"]
+
+[project.entry-points."vecdsl.drivers"]
+chroma = "vecdsl_driver_chroma:driver"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["vecdsl_driver_chroma"]
+py-modules = ["vecdsl_chroma_runtime"]
+
+[tool.setuptools.package-data]
+vecdsl_driver_chroma = ["py.typed"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["vecdsl_chroma_runtime", "chromadb", "chromadb.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

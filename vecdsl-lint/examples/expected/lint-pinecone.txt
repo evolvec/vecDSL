@@ -1,0 +1,7 @@
+examples/Catalog.java:15:9: error VC004 the program's targets list excludes the target pinecone
+examples/Catalog.java:40:90: error org.eclipse.xtext.diagnostics.Diagnostic.Linking Couldn't resolve reference to VectorField 'embeding'.
+examples/catalog.py:11:1: error VC004 the program's targets list excludes the target pinecone
+examples/catalog.py:37:74: error org.eclipse.xtext.diagnostics.Diagnostic.Linking Couldn't resolve reference to VectorField 'embeding'.
+examples/catalog.ts:12:1: error VC004 the program's targets list excludes the target pinecone
+examples/catalog.ts:40:74: error org.eclipse.xtext.diagnostics.Diagnostic.Linking Couldn't resolve reference to VectorField 'embeding'.
+3 files, 7 fragments, 6 errors, 0 warnings

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vecdsl"
+version = "0.2.0"
+description = "VDBC 0.1 core for Python: prepare, inspect and execute vecDSL programs for 14 vector databases (VDBC Core; VDBC Execute with a vendor driver)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Elena Akik" }]
+license-files = ["LICENSE", "NOTICE"]
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["mypy>=1.13", "pytest>=8"]
+chroma = ["vecdsl-driver-chroma>=0.1.0,<0.2"]
+duckdb = ["vecdsl-driver-duckdb>=0.1.0,<0.2"]
+elasticsearch = ["vecdsl-driver-elasticsearch>=0.1.0,<0.2"]
+lancedb = ["vecdsl-driver-lancedb>=0.1.0,<0.2"]
+milvus = ["vecdsl-driver-milvus>=0.1.0,<0.2"]
+mongodb = ["vecdsl-driver-mongodb>=0.1.0,<0.2"]
+opensearch = ["vecdsl-driver-opensearch>=0.1.0,<0.2"]
+oracledb = ["vecdsl-driver-oracledb>=0.1.0,<0.2"]
+pgvector = ["vecdsl-driver-pgvector>=0.1.0,<0.2"]
+pinecone = ["vecdsl-driver-pinecone>=0.1.0,<0.2"]
+qdrant = ["vecdsl-driver-qdrant>=0.1.0,<0.2"]
+redis = ["vecdsl-driver-redis>=0.1.0,<0.2"]
+vespa = ["vecdsl-driver-vespa>=0.1.0,<0.2"]
+weaviate = ["vecdsl-driver-weaviate>=0.1.0,<0.2"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vecdsl = ["py.typed", "_index/*.json"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

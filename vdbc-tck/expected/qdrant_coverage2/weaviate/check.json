@@ -1,0 +1,1 @@
+{"sample": "qdrant_coverage2", "target": "weaviate", "targetsClause": "targets [ weaviate ]", "status": 0, "errors": [], "warnings": []}

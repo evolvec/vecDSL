@@ -1,0 +1,16 @@
+{
+  "sample": "pinecone_full",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: models run through ML Commons, which registers and deploys a model (downloaded from a model repository or connected to a remote service) before a pipeline can call it, so generated programs supply the ...", "line": 51, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: the rerank response processor needs a cross-encoder model deployed through ML Commons (type ml_opensearch); its by_field type sorts by a document field and is no reranking model", "line": 53, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: models run through ML Commons, which registers and deploys a model (downloaded from a model repository or connected to a remote service) before a pipeline can call it, so generated programs supply the ...", "line": 55, "column": 26},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: the rerank response processor needs a cross-encoder model deployed through ML Commons (type ml_opensearch); its by_field type sorts by a document field and is no reranking model", "line": 190, "column": 92},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: the rerank response processor needs a cross-encoder model deployed through ML Commons (type ml_opensearch); its by_field type sorts by a document field and is no reranking model", "line": 192, "column": 64},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: generated OpenSearch programs embed no query text ...", "line": 232, "column": 132},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: the rerank response processor needs a cross-encoder model deployed through ML Commons (type ml_opensearch); its by_field type sorts by a document field and is no reranking model", "line": 234, "column": 108}
+  ]
+}

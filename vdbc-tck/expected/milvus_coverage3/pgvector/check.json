@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL reads foreign files through file_fdw, which reads text and CSV, not parquet, lance, iceberg or vortex", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL reads foreign files through file_fdw, which reads text and CSV, not parquet, lance, iceberg or vortex", "line": 37, "column": 13}
+  ]
+}

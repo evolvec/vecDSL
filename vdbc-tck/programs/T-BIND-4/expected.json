@@ -1,0 +1,41 @@
+{
+  "check": "T-BIND-4",
+  "level": "Core",
+  "code": "VB005",
+  "about": "A vector bound to a parameter used as the query vector of a field of dimension 4 must have 4 elements, else VB005.",
+  "program": "vdbc-tck/programs/T-BIND-4/program.vecDSL",
+  "target": "duckdb",
+  "connection": "core",
+  "cases": [
+    {
+      "case": "three-elements",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "queryVector", "value": [0.9, 0.1, 0.0]}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB005", "statement": "similar", "parameter": "queryVector"}
+      ]
+    },
+    {
+      "case": "five-elements",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "queryVector", "value": [0.9, 0.1, 0.0, 0.1, 0.2]}
+      ],
+      "expect": [
+        {"step": 1, "raises": "VB005", "statement": "similar", "parameter": "queryVector"}
+      ]
+    },
+    {
+      "case": "four-elements",
+      "steps": [
+        {"op": "prepare"},
+        {"op": "bind", "name": "queryVector", "value": [0.1, 0.2, 0.3, 0.4]}
+      ],
+      "expect": [
+        {"step": 1, "ok": true}
+      ]
+    }
+  ]
+}

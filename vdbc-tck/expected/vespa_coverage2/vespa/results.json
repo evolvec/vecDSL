@@ -1,0 +1,382 @@
+{
+  "format": "vdbc-tck results 1",
+  "sample": "vespa_coverage2",
+  "target": "vespa",
+  "recorded": {
+    "host": "python",
+    "toolchain": "0.1.0",
+    "irHash": "238e4f4b1447a6b5d0bdb7b0dd266b693af2ae02bb287a68a10e095d4c9a68d5",
+    "sdk": {"package": "python-stdlib", "version": "3.12.10"},
+    "server": "Vespa 8.781.11",
+    "date": "2026-12-16",
+    "reviewed": false,
+    "engine": "server"
+  },
+  "connection": "vecdsl:vespa:http://127.0.0.1:8090",
+  "steps": [
+    {"op": "fixture", "files": ["org.ftn.vecDSL/src/org/ftn/vecDSL/generator/vespa/environment/books.jsonl", "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/vespa/environment/docker-compose.yml", "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/vespa/environment/shelf.jsonl"], "cwd": "python"},
+    {"op": "connect", "url": "{connection}"},
+    {"op": "prepare", "targets": "vespa"},
+    {"op": "execute"}
+  ],
+  "statements": [
+    {"index": 0, "label": "connectLocal", "construct": "Method Create", "kind": "SKIPPED", "reason": "connection statements are not executed under VDBC", "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept Connection", "native"]]},
+    {"index": 1, "label": "dropShelf", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 2, "label": "createShelf", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"]]},
+    {
+      "index": 3,
+      "label": "importShelf",
+      "construct": "Method BulkImport",
+      "kind": "COUNT",
+      "count": 5,
+      "counts": {"insert_count": 5},
+      "provenance": [["Method BulkImport", "concealed"], ["BulkImport.name", "not-applicable"], ["BulkImport.collection", "native"], ["BulkImport.location", "concealed"], ["BulkImport.format", "concealed"]]
+    },
+    {
+      "index": 4,
+      "label": "introInEnglish",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Atlas of vectors"}
+        },
+        {
+          "key": 4,
+          "score": "0.242536",
+          "fields": {"title": "Digest"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 5,
+      "label": "longPassage",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.993884",
+          "fields": {"title": "Brief guide"}
+        },
+        {
+          "key": 4,
+          "score": "0.242536",
+          "fields": {"title": "Digest"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 6,
+      "label": "englishNotIntro",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.993884",
+          "fields": {"title": "Brief guide"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 7,
+      "label": "bodyOrShortIntro",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {
+            "title": "Atlas of vectors",
+            "passages": [
+              {"lang": "en", "pages": 5, "tag": "intro"},
+              {"lang": "de", "pages": 40, "tag": "body"}
+            ]
+          }
+        },
+        {
+          "key": 2,
+          "score": "0.993884",
+          "fields": {
+            "title": "Brief guide",
+            "passages": [
+              {"lang": "de", "pages": 3, "tag": "intro"},
+              {"lang": "en", "pages": 12, "tag": "body"}
+            ]
+          }
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.elementScope", "native"], ["VectorSearch.output", "native"]]
+    },
+    {"index": 8, "label": "anyIntroInEnglish", "construct": "Method Count", "kind": "VALUE", "value": 2, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {"index": 9, "label": "noIntroInEnglish", "construct": "Method Count", "kind": "VALUE", "value": 3, "provenance": [["Method Count", "native"], ["Count.name", "not-applicable"], ["Count.collection", "native"], ["Count.filter", "native"]]},
+    {
+      "index": 10,
+      "label": "absentNeq",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.993884",
+          "fields": {"title": "Brief guide"}
+        },
+        {
+          "key": 3,
+          "score": "0.919145",
+          "fields": {"title": "Codex"}
+        },
+        {
+          "key": 4,
+          "score": "0.242536",
+          "fields": {"title": "Digest"}
+        },
+        {
+          "key": 5,
+          "score": "0.000000",
+          "fields": {"title": "Essay"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 11,
+      "label": "absentNotIn",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 3,
+          "score": "0.919145",
+          "fields": {"title": "Codex"}
+        },
+        {
+          "key": 4,
+          "score": "0.242536",
+          "fields": {"title": "Digest"}
+        },
+        {
+          "key": 5,
+          "score": "0.000000",
+          "fields": {"title": "Essay"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 12,
+      "label": "absentNot",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 2,
+          "score": "0.993884",
+          "fields": {"title": "Brief guide"}
+        },
+        {
+          "key": 3,
+          "score": "0.919145",
+          "fields": {"title": "Codex"}
+        },
+        {
+          "key": 4,
+          "score": "0.242536",
+          "fields": {"title": "Digest"}
+        },
+        {
+          "key": 5,
+          "score": "0.000000",
+          "fields": {"title": "Essay"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {
+      "index": 13,
+      "label": "absentLess",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"title": "Atlas of vectors"}
+        },
+        {
+          "key": 4,
+          "score": "0.242536",
+          "fields": {"title": "Digest"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.output", "native"], ["VectorSearch.filter", "native"]]
+    },
+    {"index": 14, "label": "dropQuantized", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 15, "label": "createQuantized", "construct": "Method Create", "kind": "DONE", "applied": null, "provenance": [["Method Create", "native"], ["Create.name", "not-applicable"], ["Create.definition", "native"], ["Concept VectorCollection", "native"], ["Concept PayloadField", "native"], ["Concept VectorField", "native"], ["Concept VectorIndex", "native"], ["Concept Quantization", "concealed"]]},
+    {
+      "index": 16,
+      "label": "seedQuantized",
+      "construct": "Method Insert",
+      "kind": "COUNT",
+      "count": 5,
+      "counts": {"insert_count": 5},
+      "provenance": [["Method Insert", "native"], ["Insert.name", "not-applicable"], ["Insert.collection", "native"], ["Insert.source", "native"]]
+    },
+    {
+      "index": 17,
+      "label": "binaryExact",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"label": "north"}
+        },
+        {
+          "key": 2,
+          "score": "0.972619",
+          "fields": {"label": "east"}
+        },
+        {
+          "key": 5,
+          "score": "0.518476",
+          "fields": {"label": "centre"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 18,
+      "label": "halfExact",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "0.000000",
+          "fields": {"label": "north"}
+        },
+        {
+          "key": 2,
+          "score": "-0.331662",
+          "fields": {"label": "east"}
+        },
+        {
+          "key": 5,
+          "score": "-1.174734",
+          "fields": {"label": "centre"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 19,
+      "label": "bytesExact",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"label": "north"}
+        },
+        {
+          "key": 2,
+          "score": "0.972619",
+          "fields": {"label": "east"}
+        },
+        {
+          "key": 5,
+          "score": "0.518476",
+          "fields": {"label": "centre"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 20,
+      "label": "bytesById",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 3,
+          "score": "1.000000",
+          "fields": {"label": "south"}
+        },
+        {
+          "key": 5,
+          "score": "0.159901",
+          "fields": {"label": "centre"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {
+      "index": 21,
+      "label": "changeQuantized",
+      "construct": "Method Update",
+      "kind": "COUNT",
+      "count": 1,
+      "counts": {"update_count": 1},
+      "provenance": [["Method Update", "native"], ["Update.name", "not-applicable"], ["Update.collection", "native"], ["Update.values", "native"], ["Update.ids", "native"]]
+    },
+    {
+      "index": 22,
+      "label": "bytesAfterUpdate",
+      "construct": "Method VectorSearch",
+      "kind": "ROWS",
+      "keyField": "id",
+      "rows": [
+        {
+          "key": 1,
+          "score": "1.000000",
+          "fields": {"label": "north"}
+        },
+        {
+          "key": 2,
+          "score": "0.972619",
+          "fields": {"label": "east"}
+        },
+        {
+          "key": 5,
+          "score": "0.155543",
+          "fields": {"label": "centre"}
+        },
+        {
+          "key": 4,
+          "score": "-0.189539",
+          "fields": {"label": "west"}
+        },
+        {
+          "key": 3,
+          "score": "-0.574805",
+          "fields": {"label": "south"}
+        }
+      ],
+      "provenance": [["Method VectorSearch", "native"], ["VectorSearch.name", "not-applicable"], ["VectorSearch.collection", "native"], ["VectorSearch.topK", "native"], ["VectorSearch.input", "native"], ["VectorSearch.vectorField", "native"], ["VectorSearch.output", "native"]]
+    },
+    {"index": 23, "label": "cleanQuantized", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]},
+    {"index": 24, "label": "cleanShelf", "construct": "Method Drop", "kind": "DONE", "applied": null, "provenance": [["Method Drop", "native"], ["Drop.name", "not-applicable"], ["Drop.target", "native"], ["Drop.ifExists", "native"]]}
+  ]
+}

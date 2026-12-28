@@ -1,0 +1,65 @@
+script milvusCoverage2
+targets [ milvus ]
+version "1.0"
+description "The Milvus coverage sample: keyword and hybrid highlight, a snapshot exported to a location, the 'within' clause and the 'any' predicate on an array of structs, and INT64 output fields on the native path; runs against a fresh server and leaves it empty"
+param queryVector : vector = [0.9, 0.1, 0.0, 0.1]
+param queryText : text = "database"
+
+connectLocal: create connection local uri "http://localhost:19530"
+
+dropStacks: drop stacks if-exists
+
+createStacks: create collection stacks consistency strong {
+    primary id
+    field id type int
+    field title type varchar max-length 256 full-text
+    field blurb type varchar max-length 256
+    field stock type int
+    field passages type array element-type struct nested field-limit passageLimit array_len = 4 {
+        field tag type varchar max-length 32
+        field lang type varchar max-length 8
+        field pages type int
+    }
+    vector-field embedding type float_vector dim 4 metric cosine {
+        vector-index embeddingIndex family flat
+    }
+    vector-field titleSparse type sparse_float_vector
+    function titleBm25 type bm25 input [title] output [titleSparse]
+}
+
+seed: bulk-import into stacks from "file://../stacks.jsonl" format json
+
+persist: flush stacks
+
+loadStacks: load stacks
+
+keywordMarked: search in stacks top 3 query text $queryText fields [title] highlight [title, blurb] output [title]
+
+keywordMarkedSorted: search in stacks top 3 query text $queryText fields [title] highlight [title] sort { sort-by stock desc } output [title, stock]
+
+hybridMarked: hybrid-search in stacks top 3 fusion rrf highlight [title] {
+    vector { query vector $queryVector using embedding limit 10 }
+    keyword { query text $queryText fields [title] limit 10 }
+} output [title]
+
+introInEnglish: vector-search in stacks top 5 query vector $queryVector using embedding within passages ( tag eq "intro" and lang eq "en" ) output [title]
+
+anyPassage: vector-search in stacks top 5 query vector $queryVector using embedding within passages output [title]
+
+longPassage: vector-search in stacks top 5 query vector $queryVector using embedding within passages ( pages gt 10 ) output [title] where title neq "Espresso at home"
+
+notGerman: vector-search in stacks top 5 query vector $queryVector using embedding within passages ( not lang eq "de" or pages between 1 to 4 ) output [title, stock]
+
+anyIntroInEnglish: count in stacks where any passages ( tag eq "intro" and lang eq "en" )
+
+noIntroInEnglish: count in stacks where not any passages ( tag eq "intro" and lang eq "en" )
+
+stockById: get from stacks ids [1, 4] output [title, stock]
+
+stockScroll: scroll in stacks limit 3 output [stock]
+
+exported: snapshot stacks as "stacksExport" location "vecdsl-exports/stacks"
+
+dropExported: drop-snapshot "stacksExport"
+
+dropAgain: drop stacks if-exists

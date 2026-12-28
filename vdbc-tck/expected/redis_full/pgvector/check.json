@@ -1,0 +1,12 @@
+{
+  "sample": "redis_full",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL rows do not expire, and the pgvector image has no scheduler (pg_cron) to delete them", "line": 143, "column": 87},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: a tsquery phrase fixes the distance between terms (<N>) and has no slop", "line": 241, "column": 101},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: full-text search matches normalized lexemes exactly (pg_trgm similarity is a separate operator without ts_rank scores)", "line": 247, "column": 80}
+  ]
+}

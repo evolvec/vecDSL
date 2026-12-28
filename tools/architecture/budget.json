@@ -1,0 +1,333 @@
+{
+ "complexity_headroom": 3,
+ "decision": "D38",
+ "drivers": {
+  "java/chroma": {
+   "complexity_max": 37,
+   "hand_lines": 800,
+   "measured": {
+    "complexity_max": 34,
+    "hand_lines": 722
+   }
+  },
+  "java/duckdb": {
+   "complexity_max": 26,
+   "hand_lines": 780,
+   "measured": {
+    "complexity_max": 23,
+    "hand_lines": 705
+   }
+  },
+  "java/elasticsearch": {
+   "complexity_max": 40,
+   "hand_lines": 800,
+   "measured": {
+    "complexity_max": 37,
+    "hand_lines": 721
+   }
+  },
+  "java/lancedb": {
+   "complexity_max": 26,
+   "hand_lines": 560,
+   "measured": {
+    "complexity_max": 23,
+    "hand_lines": 507
+   }
+  },
+  "java/milvus": {
+   "complexity_max": 36,
+   "hand_lines": 800,
+   "measured": {
+    "complexity_max": 33,
+    "hand_lines": 720
+   }
+  },
+  "java/mongodb": {
+   "complexity_max": 41,
+   "hand_lines": 850,
+   "measured": {
+    "complexity_max": 38,
+    "hand_lines": 772
+   },
+   "note": "unplaced at measurement"
+  },
+  "java/opensearch": {
+   "complexity_max": 41,
+   "hand_lines": 810,
+   "measured": {
+    "complexity_max": 38,
+    "hand_lines": 733
+   },
+   "note": "unplaced at measurement"
+  },
+  "java/pgvector": {
+   "complexity_max": 26,
+   "hand_lines": 1000,
+   "measured": {
+    "complexity_max": 23,
+    "hand_lines": 908
+   }
+  },
+  "java/qdrant": {
+   "complexity_max": 37,
+   "hand_lines": 800,
+   "measured": {
+    "complexity_max": 34,
+    "hand_lines": 722
+   }
+  },
+  "java/redis": {
+   "complexity_max": 28,
+   "hand_lines": 780,
+   "measured": {
+    "complexity_max": 25,
+    "hand_lines": 706
+   },
+   "note": "unplaced at measurement"
+  },
+  "java/vespa": {
+   "complexity_max": 29,
+   "hand_lines": 770,
+   "measured": {
+    "complexity_max": 26,
+    "hand_lines": 696
+   },
+   "note": "unplaced at measurement"
+  },
+  "java/weaviate": {
+   "complexity_max": 48,
+   "hand_lines": 940,
+   "measured": {
+    "complexity_max": 45,
+    "hand_lines": 848
+   }
+  },
+  "python/chroma": {
+   "complexity_max": 26,
+   "hand_lines": 270,
+   "measured": {
+    "complexity_max": 23,
+    "hand_lines": 239
+   }
+  },
+  "python/duckdb": {
+   "complexity_max": 24,
+   "hand_lines": 200,
+   "measured": {
+    "complexity_max": 21,
+    "hand_lines": 177
+   }
+  },
+  "python/elasticsearch": {
+   "complexity_max": 24,
+   "hand_lines": 220,
+   "measured": {
+    "complexity_max": 21,
+    "hand_lines": 200
+   }
+  },
+  "python/lancedb": {
+   "complexity_max": 23,
+   "hand_lines": 140,
+   "measured": {
+    "complexity_max": 20,
+    "hand_lines": 122
+   }
+  },
+  "python/milvus": {
+   "complexity_max": 29,
+   "hand_lines": 240,
+   "measured": {
+    "complexity_max": 26,
+    "hand_lines": 214
+   }
+  },
+  "python/mongodb": {
+   "complexity_max": 33,
+   "hand_lines": 260,
+   "measured": {
+    "complexity_max": 30,
+    "hand_lines": 232
+   }
+  },
+  "python/opensearch": {
+   "complexity_max": 24,
+   "hand_lines": 230,
+   "measured": {
+    "complexity_max": 21,
+    "hand_lines": 205
+   }
+  },
+  "python/oracledb": {
+   "complexity_max": 24,
+   "hand_lines": 290,
+   "measured": {
+    "complexity_max": 21,
+    "hand_lines": 257
+   }
+  },
+  "python/pgvector": {
+   "complexity_max": 24,
+   "hand_lines": 210,
+   "measured": {
+    "complexity_max": 21,
+    "hand_lines": 187
+   }
+  },
+  "python/pinecone": {
+   "complexity_max": 24,
+   "hand_lines": 270,
+   "measured": {
+    "complexity_max": 21,
+    "hand_lines": 241
+   }
+  },
+  "python/qdrant": {
+   "complexity_max": 24,
+   "hand_lines": 210,
+   "measured": {
+    "complexity_max": 21,
+    "hand_lines": 188
+   }
+  },
+  "python/redis": {
+   "complexity_max": 29,
+   "hand_lines": 250,
+   "measured": {
+    "complexity_max": 26,
+    "hand_lines": 222
+   }
+  },
+  "python/vespa": {
+   "complexity_max": 24,
+   "hand_lines": 260,
+   "measured": {
+    "complexity_max": 21,
+    "hand_lines": 229
+   }
+  },
+  "python/weaviate": {
+   "complexity_max": 30,
+   "hand_lines": 230,
+   "measured": {
+    "complexity_max": 27,
+    "hand_lines": 209
+   }
+  },
+  "typescript/chroma": {
+   "complexity_max": 23,
+   "hand_lines": 470,
+   "measured": {
+    "complexity_max": 20,
+    "hand_lines": 430
+   }
+  },
+  "typescript/duckdb": {
+   "complexity_max": 22,
+   "hand_lines": 370,
+   "measured": {
+    "complexity_max": 19,
+    "hand_lines": 331
+   }
+  },
+  "typescript/elasticsearch": {
+   "complexity_max": 29,
+   "hand_lines": 430,
+   "measured": {
+    "complexity_max": 26,
+    "hand_lines": 391
+   }
+  },
+  "typescript/lancedb": {
+   "complexity_max": 21,
+   "hand_lines": 300,
+   "measured": {
+    "complexity_max": 18,
+    "hand_lines": 274
+   }
+  },
+  "typescript/milvus": {
+   "complexity_max": 38,
+   "hand_lines": 370,
+   "measured": {
+    "complexity_max": 35,
+    "hand_lines": 338
+   }
+  },
+  "typescript/mongodb": {
+   "complexity_max": 36,
+   "hand_lines": 520,
+   "measured": {
+    "complexity_max": 33,
+    "hand_lines": 474
+   },
+   "note": "unplaced at measurement"
+  },
+  "typescript/opensearch": {
+   "complexity_max": 27,
+   "hand_lines": 440,
+   "measured": {
+    "complexity_max": 24,
+    "hand_lines": 395
+   },
+   "note": "unplaced at measurement"
+  },
+  "typescript/pgvector": {
+   "complexity_max": 27,
+   "hand_lines": 580,
+   "measured": {
+    "complexity_max": 24,
+    "hand_lines": 522
+   }
+  },
+  "typescript/qdrant": {
+   "complexity_max": 23,
+   "hand_lines": 400,
+   "measured": {
+    "complexity_max": 20,
+    "hand_lines": 359
+   }
+  },
+  "typescript/redis": {
+   "complexity_max": 28,
+   "hand_lines": 430,
+   "measured": {
+    "complexity_max": 25,
+    "hand_lines": 387
+   },
+   "note": "unplaced at measurement"
+  },
+  "typescript/vespa": {
+   "complexity_max": 23,
+   "hand_lines": 430,
+   "measured": {
+    "complexity_max": 20,
+    "hand_lines": 386
+   },
+   "note": "unplaced at measurement"
+  },
+  "typescript/weaviate": {
+   "complexity_max": 36,
+   "hand_lines": 440,
+   "measured": {
+    "complexity_max": 33,
+    "hand_lines": 398
+   }
+  }
+ },
+ "headroom": 0.1,
+ "hosts": {
+  "java": {
+   "new_driver_complexity_max": 56,
+   "new_driver_hand_lines": 817
+  },
+  "python": {
+   "new_driver_complexity_max": 31,
+   "new_driver_hand_lines": 290
+  },
+  "typescript": {
+   "new_driver_complexity_max": 39,
+   "new_driver_hand_lines": 481
+  }
+ }
+}

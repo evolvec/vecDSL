@@ -1,0 +1,214 @@
+# The platform leg of CI (decision D35, docs/internals/platforms.md): the repository's scripts and tools on Windows in Git
+# Bash and from a checkout folder with a space, before a person runs them. ci.yml stays the Linux CI of every job; this
+# workflow adds what Linux cannot show. Required jobs: lint-scripts, windows-core, space-path. windows-extended is
+# information: a step moves into windows-core after five green runs on main. No job needs a vendor server.
+name: Platforms
+
+on:
+  push:
+    branches: [main, "platform/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platforms-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: "21"
+  NODE_VERSION: "22"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  # the platform linter and its tests, and the tests of the platform fixes, on both OSes; the linter on Python 3.10,
+  # the oldest Python the tools support (onexc against onerror)
+  lint-scripts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+      - run: python ci/test_lint_scripts.py
+      - run: python ci/lint_scripts.py --quiet
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: python ci/test_platform_fixes.py
+
+  # the jar every other job uses (as ci.yml's build-cli; it is platform-independent)
+  build-cli:
+    # a check name of its own: ci.yml has a job build-cli too (required_checks.py refuses two of one name)
+    name: platforms-build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: bash ci/build-cli.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: platforms-cli-jar
+          path: vecdsl-cli/target/vecdsl-cli.jar
+          if-no-files-found: error
+          retention-days: 3
+
+  # Windows, Git Bash: the rules' premises and safe forms, the PowerShell entry, and the scripts that must give the
+  # numbers of ci/expected.env on every platform (the three hosts' TCK Core, the cores' and the embedded drivers' tests)
+  windows-core:
+    needs: build-cli
+    runs-on: windows-latest
+    timeout-minutes: 75
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: platforms-cli-jar
+          path: vecdsl-cli/target
+      - name: platform smoke (PLATFORMS.md, every rule on this OS)
+        run: bash ci/platform-smoke.sh
+      - name: the PowerShell entry, ci/run_all.ps1 coverage-index
+        shell: pwsh
+        run: ./ci/run_all.ps1 coverage-index
+      - name: Python core, DuckDB and LanceDB drivers, TCK Core with the Python adapter
+        run: bash ci/platform-core.sh
+      - name: TypeScript core and TCK Core with the TypeScript adapter
+        run: bash ci/typescript-core.sh
+      - name: Java core and TCK Core with the Java adapter
+        run: bash ci/java-core.sh
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: windows-core-work
+          path: |
+            ci/.work/*.txt
+            ci/.work/*.tap
+            ci/.work/*.log
+            ci/.work/tck-*/**/*.md
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Linux from a checkout folder with a space (rule P1c): the same portable scripts
+  space-path:
+    needs: build-cli
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: vecdsl checkout
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: vecdsl checkout
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: platforms-cli-jar
+          path: vecdsl checkout/vecdsl-cli/target
+      - run: bash ci/platform-smoke.sh
+      - run: bash ci/platform-core.sh
+      - run: bash ci/typescript-core.sh
+      - run: bash ci/java-core.sh
+
+  # Windows, Git Bash: the other scripts that need no server, each step on its own; information until promoted
+  windows-extended:
+    needs: build-cli
+    runs-on: windows-latest
+    timeout-minutes: 150
+    continue-on-error: true
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: platforms-cli-jar
+          path: vecdsl-cli/target
+      - run: bash ci/typescript-drivers.sh
+        continue-on-error: true
+      - run: bash ci/embedded.sh
+        continue-on-error: true
+      - run: bash ci/gen-java-projects.sh duckdb lancedb && bash ci/java-drivers.sh
+        continue-on-error: true
+      - run: bash ci/typescript-toolchain.sh
+        continue-on-error: true
+      - run: bash ci/lint.sh
+        continue-on-error: true
+      - run: bash ci/drivers.sh
+        continue-on-error: true
+      - run: bash ci/mcp.sh
+        continue-on-error: true
+      - run: bash ci/builders.sh
+        continue-on-error: true
+      - run: bash ci/packaging.sh
+        continue-on-error: true
+      - run: bash ci/site.sh
+        continue-on-error: true
+      - name: build-cli.sh on Windows (Maven; last, it rebuilds the jar)
+        run: bash ci/build-cli.sh
+        continue-on-error: true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows-extended-work
+          path: |
+            ci/.work/*.txt
+            ci/.work/*.tap
+            ci/.work/*.log
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7

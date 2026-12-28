@@ -1,0 +1,15 @@
+{
+  "sample": "duckdb_full",
+  "target": "opensearch",
+  "targetsClause": "targets [ opensearch ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch has no multi-document transactions (each document write is atomic, and optimistic concurrency control guards one document)", "line": 99, "column": 9},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: a snapshot holds whole indices", "line": 115, "column": 53},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch reads parquet, lance, iceberg or vortex files neither as indices nor through ingest pipelines", "line": 156, "column": 14},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: OpenSearch has no multi-document transactions (each document write is atomic, and optimistic concurrency control guards one document)", "line": 160, "column": 13},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: MMR reranking supports only a knn or neural query as the top-level query of a search", "line": 252, "column": 106},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on opensearch: the program talks to one OpenSearch cluster; clusters are deployments, created outside the REST API", "line": 349, "column": 27}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_coverage",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL full-text search indexes text columns directly (tsvector) and has no BM25 function producing sparse vectors. text_embedding, sparse_encoding, rerank: no models in the image ...", "line": 24, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL keeps tables in its data directory or in tablespaces that a superuser creates for server directories", "line": 25, "column": 5}
+  ]
+}

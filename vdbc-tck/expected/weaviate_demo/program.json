@@ -1,0 +1,1 @@
+{"name": "weaviate_demo", "kind": "sample", "program": "spec/conformance/weaviate_demo/program.vecDSL", "ir": "spec/conformance/weaviate_demo/ir.json", "diagnostics": "spec/conformance/weaviate_demo/diagnostics.json", "targets": ["weaviate"], "irHash": "4a8dc37754f13827584542ba61aa2ac8946b895a4aef786fd2ff7f6f85c4b310"}

@@ -1,0 +1,12 @@
+{
+  "sample": "milvus_coverage3",
+  "target": "mongodb",
+  "targetsClause": "targets [ mongodb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: WiredTiger reads documents and indexes into its cache when they are accessed, and MongoDB has no command that loads or evicts a collection", "line": 21, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB reads parquet, lance, iceberg or vortex files neither as collections nor through a database command (Atlas Data Federation is an Atlas service)", "line": 35, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on mongodb: MongoDB reads parquet, lance, iceberg or vortex files neither as collections nor through a database command (Atlas Data Federation is an Atlas service)", "line": 37, "column": 13}
+  ]
+}

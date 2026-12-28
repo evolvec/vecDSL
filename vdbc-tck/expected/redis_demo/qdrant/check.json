@@ -1,0 +1,1 @@
+{"sample": "redis_demo", "target": "qdrant", "targetsClause": "targets [ qdrant ]", "status": 0, "errors": [], "warnings": []}

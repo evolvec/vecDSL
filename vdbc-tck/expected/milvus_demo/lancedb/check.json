@@ -1,0 +1,11 @@
+{
+  "sample": "milvus_demo",
+  "target": "lancedb",
+  "targetsClause": "targets [ lancedb ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: Lance tables have no constraints. limits inside a field declaration are listed as ignored", "line": 20, "column": 48},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on lancedb: LanceDB computes no columns with server-side functions (full-text search is an index; embedding functions run in the client SDK)", "line": 27, "column": 5}
+  ]
+}

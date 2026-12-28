@@ -1,0 +1,12 @@
+{
+  "vecdsl-ir": "1.1",
+  "diagnostics": [
+    {
+      "severity": "error",
+      "code": "wf.targets.unknown",
+      "message": "unknown target 'faiss': not a vendor id (milvus, pinecone, weaviate, qdrant, chroma, pgvector, redis, mongodb, oracledb, elasticsearch, opensearch, vespa, lancedb, duckdb)",
+      "line": 4,
+      "column": 11
+    }
+  ]
+}

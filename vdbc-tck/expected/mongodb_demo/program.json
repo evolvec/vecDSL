@@ -1,0 +1,1 @@
+{"name": "mongodb_demo", "kind": "sample", "program": "spec/conformance/mongodb_demo/program.vecDSL", "ir": "spec/conformance/mongodb_demo/ir.json", "diagnostics": "spec/conformance/mongodb_demo/diagnostics.json", "targets": ["mongodb"], "irHash": "c8ca3d0faab543203aae7c4f44af0cd64122f805a1728ba125f58ba9876d51a6"}

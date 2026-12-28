@@ -1,0 +1,18 @@
+{
+  "sample": "weaviate_full",
+  "target": "pinecone",
+  "targetsClause": "targets [ pinecone ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: a Pinecone index has no generation API (Pinecone Assistant is a separate product over uploaded files)", "line": 10, "column": 16},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 26, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 46, "column": 5},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 46, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone maintains its indexes with every write and has no rebuild call", "line": 68, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: a Pinecone index has no generation API (Pinecone Assistant is a separate product over uploaded files)", "line": 93, "column": 12},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: a Pinecone index has no generation API (Pinecone Assistant is a separate product over uploaded files)", "line": 95, "column": 11},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone serverless indexes have no memory residency to release", "line": 118, "column": 15},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pinecone: Pinecone aliases name namespaces inside one index, not indexes", "line": 130, "column": 12}
+  ]
+}

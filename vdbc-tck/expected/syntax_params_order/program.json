@@ -1,0 +1,1 @@
+{"name": "syntax_params_order", "kind": "rejected", "program": "spec/conformance/syntax_params_order/program.vecDSL", "ir": null, "diagnostics": "spec/conformance/syntax_params_order/diagnostics.json", "targets": [], "irHash": null}

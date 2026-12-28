@@ -1,0 +1,13 @@
+{
+  "sample": "redis_coverage",
+  "target": "pgvector",
+  "targetsClause": "targets [ pgvector ]",
+  "status": 0,
+  "errors": [],
+  "warnings": [
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL explains query plans (EXPLAIN), not scores", "line": 36, "column": 84},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL explains query plans (EXPLAIN), not scores", "line": 80, "column": 76},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL explains query plans (EXPLAIN), not scores", "line": 98, "column": 53},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on pgvector: PostgreSQL rows do not expire, and the pgvector image has no scheduler (pg_cron) to delete them", "line": 178, "column": 17}
+  ]
+}

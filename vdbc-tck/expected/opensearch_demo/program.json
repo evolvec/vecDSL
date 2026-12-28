@@ -1,0 +1,1 @@
+{"name": "opensearch_demo", "kind": "sample", "program": "spec/conformance/opensearch_demo/program.vecDSL", "ir": "spec/conformance/opensearch_demo/ir.json", "diagnostics": "spec/conformance/opensearch_demo/diagnostics.json", "targets": ["opensearch"], "irHash": "03b914b16941b57abd9687dc685d2c69b7b0106f588cd243091368595e2c6a49"}
