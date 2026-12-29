@@ -203,6 +203,27 @@ TypeScript and Java examples there are complete files you can copy.
 [examples](examples/README.md) says how to run them. [The samples](org.ftn.vecDSL.tests/samples) are larger programs, two or
 more for each engine.
 
+## What is in this repository
+
+Everything vecDSL needs lives in this one repository on purpose: the language, the drivers for every engine in three hosts,
+the tools and the editors version, test and release together, under one tag. The table says what each top-level folder
+is; [docs/development.md](docs/development.md#repository-layout) has the detail.
+
+| folder | what it is |
+|---|---|
+| `org.ftn.vecDSL/` and its `.ide`, `.ui`, `.tests`, `.ui.tests` siblings | the language: grammar, checks, the generator for each engine, the editor services, the Eclipse editor, and their tests |
+| `spec/` | the language specification: grammar, metamodel, keywords |
+| `vdbc/` | VDBC, the driver interface: its specification, its decisions, and the API declarations of the three hosts |
+| `vdbc-python/`, `vdbc-typescript/`, `vdbc-java/` | the VDBC core and one driver per engine, in each host |
+| `vdbc-tck/` | the conformance tests every driver passes |
+| `vecdsl-cli/`, `vecdsl-lsp/`, `vecdsl-lint/`, `vecdsl-mcp/` | the command line, the language server, the linter, the MCP server |
+| `vscode-vecdsl/` | the Visual Studio Code extension |
+| `builders/` | program builders for Python, TypeScript and Java, and the generator that produces them |
+| `examples/` | the example programs above, with a script that runs them all |
+| `docs/` | guides: installation, editors, generated code, errors, moving to another engine, development |
+| `coverage-site/` | the Capability Matrix site |
+| `ci/`, `tools/`, `.github/` | the checks: the scripts behind every pull request check, the architecture rules, the workflows |
+
 ## Engines
 
 | engine | name | runs as |
