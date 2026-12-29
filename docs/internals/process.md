@@ -40,7 +40,9 @@ documents.
 - After a pull request adds a CI job, `bash .github/governance/protect_main.sh --apply` makes it required.
 - A red `main` is fixed by the next pull request, the only one merged until `main` is green again, or reverted with
   `git revert` (never `git reset`).
-- `main-guard` reports a forced push, a merge commit or a direct push on `main` after the fact.
+- `main-guard` reports a forced push, a merge commit or a direct push on `main` after the fact. A commit counts as
+  merged when GitHub associates it with a merged pull request (a rebase merge rewrites the commits with the merging
+  user as committer) or when GitHub itself is the committer (a squash merge).
 
 ## 5. Records
 
