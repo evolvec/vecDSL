@@ -43,6 +43,11 @@ def test_main_guard_force_push_and_direct_push():
     assert repo_check.main_guard(direct, {"c" * 40: 1}) == 1
     merge = {"forced": False, "commits": [{"id": "d" * 40, "committer": gh}]}
     assert repo_check.main_guard(merge, {"d" * 40: 2}) == 1
+    # a rebase merge: the merging user is the committer, and GitHub knows the merged pull request
+    rebased = {"forced": False, "commits": [{"id": "e" * 40, "committer": {"email": "1+user@users.noreply.github.com"}}]}
+    assert repo_check.main_guard(rebased, {"e" * 40: 1}, {"e" * 40: 1}) == 0
+    assert repo_check.main_guard(rebased, {"e" * 40: 1}, {"e" * 40: 0}) == 1
+    assert repo_check.main_guard(rebased, {"e" * 40: 1}, {"e" * 40: None}) == 1
 
 
 def test_workflow_jobs_reader():
