@@ -17,7 +17,8 @@ import org.ftn.vecDSL.vecDSL.Script;
 /**
  * The {@code vecdsl.coverage.unsupported} warnings of a program: one per construct a targeted vendor does not support
  * according to its COVERAGE.md ({@link CoverageCheck}). Shared by the Eclipse editor, vecdsl-cli and the language server;
- * the language validator is not involved.
+ * the language validator is not involved. The data of an issue: the vendor, the feature name (empty for a class) and the
+ * construct's id in the coverage index.
  */
 public final class CoverageIssues {
 
@@ -55,7 +56,7 @@ public final class CoverageIssues {
 		issue.setLineNumberEnd(end.getLine());
 		issue.setColumnEnd(end.getColumn());
 		issue.setData(new String[] { finding.entry().vendor(),
-				finding.feature() == null ? "" : finding.feature().getName() });
+				finding.feature() == null ? "" : finding.feature().getName(), finding.entry().construct() });
 		return issue;
 	}
 }

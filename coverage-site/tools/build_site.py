@@ -5,7 +5,8 @@ Reads org.ftn.vecDSL/src/org/ftn/vecDSL/coverage/index/<vendor>.json (written by
 vendor's COVERAGE.md), the vendor order of VecDSLOutputConfigurationProvider.java, model/generated/VecDSL.ecore and
 VecDSL.xtext (the area of each construct), each COVERAGE.md (its header paragraphs, checked against the SHA-256 the
 index records, and a tier when the header names one), the samples, the code examples of code_index.py when they were
-built, and the matrices of the releases (coverage-site/releases/). Writes coverage-site/site/: the application
+built, the descriptions of the constructs (coverage-site/descriptions.json), the notes on a first run
+(coverage-site/start.json), and the matrices of the releases (coverage-site/releases/). Writes coverage-site/site/: the application
 (index.html, site.css, site.js, fonts/, data/), the plain pages (about.html, vendors/, constructs/, samples/, generated/), badges/
 and manifest.json. README.md describes the site.
 
@@ -43,6 +44,8 @@ APP = SITE_SOURCES / "app"
 FONTS = SITE_SOURCES / "fonts"
 CODE = SITE_SOURCES / "code"
 EXAMPLES = SITE_SOURCES / "examples"
+DESCRIPTIONS = SITE_SOURCES / "descriptions.json"
+START = SITE_SOURCES / "start.json"
 RELEASES = SITE_SOURCES / "releases"
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
 STATEMENT_ROOT = "Method"
@@ -52,6 +55,7 @@ STATUSES = ("native", "concealed", "unsupported", "not-applicable")
 COLUMNS = STATUSES + ("pending",)
 PENDING = ("none", "part", "construct")
 LANGUAGES = (("python", "Python"), ("typescript", "TypeScript"), ("java", "Java"))
+LANG_OPTION = {"python": "py", "typescript": "ts", "java": "java"}  # of vecdsl gen --lang
 UNASSIGNED = "to be assigned"
 
 # The marks of the matrix, shared by every page: the shape carries the status, colour never does alone.
@@ -146,6 +150,25 @@ def explanation(entry):
     return reason, notes
 
 
+def host_call(calls, host):
+    """The call of one host language, written out: the tables shorten a call that is like the Python one with "same"."""
+    python, text = calls["python"], calls[host]
+    if host == "python" or not re.search(r"\bsame\b", text):
+        return text
+    if text[:6] in ("same; ", "same, "):  # only the last part differs
+        separator = text[4:6]
+        return python.rpartition(separator)[0] + text[4:]
+    if text.startswith(python):  # the Python call, then one or two remarks; the last one is of this language
+        remark = re.findall(r" \(same((?:[^()]|\([^()]*\))*)\)", text[len(python):])[-1]
+        call = python.replace("`rt.", "`") if host == "java" else python
+        if remark.startswith(" in camelCase"):
+            call = re.sub(r"`[^`]*`", lambda code: re.sub(r"(?<=[a-z0-9])_([a-z])", lambda m: m.group(1).upper(), code.group(0)), call)
+        remark = re.sub(r"^ (?:YQL|filter|in camelCase)(?:[,;] )?", "", remark).strip()
+        return f"{call} ({remark})" if remark else call
+    comment = re.search(r"\((?:[^()]|\([^()]*\))*\)$", python)  # the names of this language, the remark of Python
+    return re.sub(r"\(same[^()]*\)$", lambda _: comment.group(0), text) if comment else text
+
+
 def first_sentence(text):
     """The text up to the first full stop outside parentheses and code."""
     depth, code = 0, False
@@ -157,6 +180,17 @@ def first_sentence(text):
             if character == "." and depth == 0 and text[position + 1:position + 2] in ("", " "):
                 return text[:position + 1]
     return text
+
+
+def versions(text):
+    """The versions of the first sentence of a COVERAGE.md header, without its remarks: what is in parentheses (ports,
+    images, when the versions were checked) and how an embedded engine works."""
+    kept, depth = "", 0
+    for character in first_sentence(text):
+        depth += character == "("
+        kept += character if depth == 0 else ""
+        depth -= character == ")"
+    return re.sub(r", embedded: .*", ", embedded.", re.sub(r" +(?=[,.; ]|$)", "", kept))
 
 
 class Inputs:
@@ -306,6 +340,28 @@ def code_of(entry):
     return "-" if entry is None else f"{STATUSES.index(entry['status']) + 4 * PENDING.index(entry['pending']):x}"
 
 
+def described(constructs, document):
+    """Construct -> its description, and construct -> the everyday words that find it. A construct has a description of its
+    own or that of its clause; a word names constructs, or with "*." a clause of every statement."""
+    own, clauses = document["constructs"], document["features"]
+    clause = {construct: construct.partition(".")[2] for construct in constructs}
+    texts = {construct: own.get(construct) or clauses.get(clause[construct]) for construct in constructs}
+    missing = [construct for construct, text in texts.items() if not text]
+    used = {clause[construct] for construct in constructs if construct not in own}
+    unknown = [name for name in own if name not in clause] + [name for name in clauses if name not in used]
+    words = {}
+    for group, targets in document["words"].items():
+        for target in targets:
+            found = [construct for construct in constructs if construct == target or f"*.{clause[construct]}" == target]
+            if not found:
+                unknown.append(target)
+            for construct in found:
+                words.setdefault(construct, []).extend(group.split())
+    if missing or unknown:
+        raise SiteError(f"{DESCRIPTIONS.as_posix()}: no description of {missing}, unknown or unused {unknown}")
+    return texts, {construct: " ".join(dict.fromkeys(found)) for construct, found in words.items()}
+
+
 def matrix_document(data, areas):
     """The areas with their constructs, and per vendor one character per construct in that order."""
     order = [construct for _, _, names in areas for construct in names]
@@ -352,6 +408,7 @@ class Writer:
     def __init__(self, out, date):
         self.out = out
         self.date = date
+        self.ref = UNRELEASED  # of the links to files of the repository
         self.files = {}
 
     def add(self, relative, content):
@@ -475,32 +532,52 @@ def listing(text):
     return f'<pre class="source">{lines}</pre>'
 
 
-def generated_pages(writer, vendor, name, program):
-    """The program that the generator writes for a sample, one page per host language."""
+def runtime_files(workspace, vendor):
+    """Host language -> the source of the runtime module in the repository."""
+    patterns = {"python": "*_runtime.py", "typescript": "*Runtime.ts", "java": "*Runtime.java.template"}
+    found = {}
+    for host, pattern in patterns.items():
+        files = sorted((workspace / GENERATOR / vendor / host).glob(pattern))
+        if len(files) != 1:
+            raise SiteError(f"{vendor}: {len(files)} files {host}/{pattern}, expected one runtime module")
+        found[host] = files[0].relative_to(workspace).as_posix()
+    return found
+
+
+def generated_pages(writer, vendor, name, source, program, runtimes):
+    """The program that the generator writes for a program of the folder source, one page per host language. An example
+    program is generated for every engine, so its pages have the engine in their names."""
+    page = name if source == SAMPLES else f"{name}.{vendor}"
     for host, label in LANGUAGES:
         body = listing(program[host]) if program else "<p>This copy of the site was built without the generated code.</p>"
-        writer.page(f"generated/{name}.{host}.html", f"{name}, {label}", f"""
+        writer.page(f"generated/{page}.{host}.html", f"{name}, {label}", f"""
 <p class="sub">Generated for <a href="../vendors/{vendor}.html">{vendor}</a> from
-<a href="../samples/{name}.html">{name}.vecDSL</a> by <code>vecdsl gen {name}.vecDSL --target {vendor}</code>, which also writes
-the runtime module that this program imports.</p>
+<a href="../samples/{name}.html">{name}.vecDSL</a> by</p>
+<pre class="source">{esc(f"vecdsl gen {source.as_posix()}/{name}.vecDSL --target {vendor} --lang {LANG_OPTION[host]} -o out")}</pre>
+<p class="sub">It also writes the runtime module that this program imports, from
+<a href="{REPOSITORY}/blob/{writer.ref}/{runtimes[host]}">{esc(runtimes[host].split("/")[-1])}</a>.</p>
 {body}
 """, kicker="Generated program", mono=True)
 
 
-def application(inputs, writer, vendors, data, areas, samples):
+def application(inputs, writer, vendors, data, areas, samples, descriptions, words):
     """index.html with the matrix, the style, the script and the fonts, and what the panels load. Returns the version
     of the site (the newest release when nothing changed since, else main) and the git ref its links use."""
     history = releases(inputs)
     released = bool(history) and history[0]["content"] == content_digest(inputs)
     version = history[0]["version"] if released else UNRELEASED
     date = history[0]["date"] if released else writer.date
+    writer.ref = version
+    examples = [path.stem for path in sorted((inputs.workspace / EXAMPLES).glob("*.vecDSL"))]
     document = {
         "version": version, "ref": version, "date": date,
         "releases": [{"tag": release["version"], "date": release["date"]} for release in history],
-        "repository": REPOSITORY, "samples": SAMPLES.as_posix(), "matrices": (GENERATOR / "*/COVERAGE.md").as_posix(),
+        "repository": REPOSITORY, "samples": SAMPLES.as_posix(), "examples": EXAMPLES.as_posix(),
+        "matrices": (GENERATOR / "*/COVERAGE.md").as_posix(),
         "engines": {vendor: {"tier": data[vendor]["tier"] if data[vendor]["tierSource"] else None,
-                             "versions": inline(first_sentence(data[vendor]["header"][0]), vendor, version),
+                             "versions": inline(versions(data[vendor]["header"][0]), vendor, version),
                              "samples": [name for name, _ in samples[vendor]]} for vendor in vendors},
+        "descriptions": descriptions, "words": words,
         **matrix_document(data, areas)}
     page = inputs.read(APP / "index.html")
     values = {"glyphs": GLYPHS, "version": version, "repository": REPOSITORY,
@@ -513,22 +590,31 @@ def application(inputs, writer, vendors, data, areas, samples):
         writer.add(f"fonts/{path.name}", inputs.read_bytes(FONTS / path.name))
     for release in history:
         writer.json(f"data/{release['version']}/matrix.json", release)
+    first_run = json.loads(inputs.read(START))
+    if set(first_run) - set(vendors):
+        raise SiteError(f"{START.as_posix()}: unknown engines {sorted(set(first_run) - set(vendors))}")
     for vendor in vendors:
         details = {}
         for construct, entry in data[vendor]["entries"].items():
             reason, notes = explanation(entry)
             details[construct] = {
                 "reason": inline(reason, vendor, version), "notes": inline(notes, vendor, version),
-                "calls": {key: inline(text, vendor, version) for key, text in entry["calls"].items()},
+                "calls": {key: inline(host_call(entry["calls"], key), vendor, version) for key, _ in LANGUAGES},
                 "reference": "<br>".join(inline(part, vendor, version) for part in re.split(r";\s+", entry["reference"])),
                 "test": entry["test"]}
         writer.json(f"data/{version}/{vendor}.json", details)
         code = CODE / f"{vendor}.json"
-        examples = json.loads(inputs.read(code)) if (inputs.workspace / code).is_file() else {}
-        programs = examples.pop("programs", {})
-        writer.json(f"data/{version}/{vendor}.code.json", examples)
-        for name, _ in samples[vendor]:
-            generated_pages(writer, vendor, name, programs.get(f"{name}.vecDSL"))
+        index = json.loads(inputs.read(code)) if (inputs.workspace / code).is_file() else {}
+        programs = index.pop("programs", {})
+        runtimes = runtime_files(inputs.workspace, vendor)
+        if index:
+            notes = dict(first_run.get(vendor, {}))
+            if "variables" in notes:
+                notes["variables"] = dict.fromkeys(notes["variables"], "")
+            index = {**index, "runtimes": runtimes, "start": {**index["start"], **notes}}
+        writer.json(f"data/{version}/{vendor}.code.json", index)
+        for name, source in [(name, SAMPLES) for name, _ in samples[vendor]] + [(name, EXAMPLES) for name in examples]:
+            generated_pages(writer, vendor, name, source, programs.get(f"{name}.vecDSL"), runtimes)
     return version
 
 
@@ -536,7 +622,8 @@ def build(workspace, out, date, ci_run):
     inputs, vendors, data, constructs, areas, samples = load(workspace)
     writer = Writer(out, date)
     present = [vendor for vendor in vendors if data[vendor]]
-    ref = application(inputs, writer, present, data, areas, samples)
+    descriptions, words = described(constructs, json.loads(inputs.read(DESCRIPTIONS)))
+    ref = application(inputs, writer, present, data, areas, samples, descriptions, words)
 
     for vendor in present:
         info = data[vendor]
@@ -555,7 +642,7 @@ def build(workspace, out, date, ci_run):
                     f'<a href="../constructs/{slug(construct)}.html">{esc(construct)}</a></th>'
                     f'<td class="status" data-vendor="{vendor}" data-cell="{cell(entry)}">{status_cell(entry, vendor)}</td>'
                     f'<td>{inline(reason, vendor, ref)}</td>'
-                    + "".join(f'<td>{inline(entry["calls"][key], vendor, ref)}</td>' for key, _ in LANGUAGES)
+                    + "".join(f'<td>{inline(host_call(entry["calls"], key), vendor, ref)}</td>' for key, _ in LANGUAGES)
                     + f'<td>{inline(entry["reference"], vendor, ref)}</td>'
                     f'<td>{inline(notes, vendor, ref)}<div class="test">{esc(entry["test"])}</div></td></tr>')
         sample_links = "<br>".join(f'<a class="mono" href="../samples/{name}.html">{name}</a>' for name, _ in samples[vendor])
@@ -617,6 +704,7 @@ SHA-256 <span class="hash">{index['sourceSha256']}</span></p>
         entries = [data[vendor]["entries"][construct] for vendor in present if construct in data[vendor]["entries"]]
         running = sum(cell(entry) in ("native", "concealed") for entry in entries)
         writer.page(f"constructs/{slug(construct)}.html", construct, f"""
+<p class="about">{esc(descriptions[construct])}</p>
 <p class="sub">{running} of {len(present)} engines run it. <a href="../index.html#constructs={esc(construct.replace(' ', '+'))}">Open it in the matrix</a></p>
 <dl><dt>Grammar rule</dt><dd><code>{esc(first['rule'])}</code></dd></dl>
 <table class="list">

@@ -48,6 +48,11 @@ export async function run(): Promise<void> {
 }
 
 /** The samples' copy as the workspace folder: the five checks, the preview by command and from a code lens. */
+/** The code of a diagnostic; one that links to the Capability Matrix is an object with the link. */
+function codeOf(diagnostic: vscode.Diagnostic): string | number | undefined {
+  return typeof diagnostic.code === 'object' ? diagnostic.code.value : diagnostic.code;
+}
+
 async function folderWindow(): Promise<void> {
   const folder = vscode.workspace.workspaceFolders?.[0]?.uri;
   assert.ok(folder);
@@ -56,7 +61,7 @@ async function folderWindow(): Promise<void> {
   const editor = await vscode.window.showTextDocument(document);
   const original = document.getText();
   const unsupported = (diagnostics: vscode.Diagnostic[]): vscode.Diagnostic[] => diagnostics.filter((diagnostic) =>
-    diagnostic.code === 'vecdsl.coverage.unsupported' && diagnostic.severity === vscode.DiagnosticSeverity.Warning);
+    codeOf(diagnostic) === 'vecdsl.coverage.unsupported' && diagnostic.severity === vscode.DiagnosticSeverity.Warning);
 
   // pinecone_demo has no warning since the Pinecone rows of the constructs declared in a collection are native or
   // concealed: a statement unsupported on Pinecone is appended, line 62
@@ -139,6 +144,6 @@ async function singleFile(): Promise<void> {
   const warnings = await until(() => vscode.languages.getDiagnostics(uri), (found) => found.length === 1,
     'the warning of the release statement appended to pinecone_demo.vecDSL');
   assert.deepEqual(warnings.map((found) => found.range.start.line), [61]);
-  assert.ok(warnings.every((found) => found.code === 'vecdsl.coverage.unsupported'));
+  assert.ok(warnings.every((found) => codeOf(found) === 'vecdsl.coverage.unsupported'));
   console.log('8. no folder: pinecone_demo.vecDSL gets the warning of the appended release statement, line 62');
 }

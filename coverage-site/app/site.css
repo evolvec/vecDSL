@@ -127,6 +127,8 @@ table.grid { border-collapse: separate; border-spacing: 0; width: 100%; }
 body.colour .grid td.s0 { background: var(--ok); }
 body.colour .grid td.s1 { background: var(--composed); }
 body.colour .grid td.s2 { background-image: repeating-linear-gradient(135deg, var(--hatch) 0 2px, transparent 2px 7px); }
+.hint { margin: 0; padding: 9px 20px; border-bottom: 1px solid var(--line); background: var(--accent-soft); font-size: 13px; }
+.hint .linkish { font-weight: 500; }
 .empty { padding: 40px 24px; color: var(--ink-3); }
 
 /* legend row under the toolbar */
@@ -148,7 +150,7 @@ body.colour .grid td.s2 { background-image: repeating-linear-gradient(135deg, va
 .panel h2 { font-size: 14px; font-weight: 600; margin: 18px 0 0; }
 .panel p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.5; }
 .panel pre { margin: 0 0 8px; padding: 9px 11px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; font: 12.5px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; position: relative; }
-.panel pre .lang { position: absolute; right: 8px; top: 6px; font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.04em; }
+.panel pre .lang { display: block; margin-bottom: 3px; font-size: 10.5px; color: var(--ink-3); letter-spacing: 0.04em; }
 .panel .ref a { overflow-wrap: anywhere; font-size: 13px; }
 .panel .test { font-family: var(--mono); font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
 .panel .row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
@@ -163,6 +165,15 @@ body.colour .grid td.s2 { background-image: repeating-linear-gradient(135deg, va
 .panel pre code { font: inherit; background: none; padding: 0; }
 .panel p code { background: var(--paper-2); padding: 0 4px; border-radius: 3px; }
 .panel pre.code { white-space: pre; overflow: auto; max-height: 340px; font-size: 12px; }
+.panel .code-box { display: flex; align-items: flex-start; margin: 0 0 8px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 6px; }
+.panel .code-box pre { flex: 1; min-width: 0; margin: 0; border: 0; border-radius: 6px 0 0 6px; }
+.panel .copy { flex: none; margin: 4px; padding: 4px; border: 0; border-radius: 4px; background: none; color: var(--ink-2); cursor: pointer; line-height: 0; }
+.panel .copy:hover { color: var(--ink); background: var(--paper-3); }
+.panel .copy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.panel .copy .copied, .panel .copy.done .to-copy { display: none; }
+.panel .copy.done .copied { display: inline; stroke-width: 1.8; }
+.panel pre.import { margin-bottom: 4px; }
+.panel .about { margin: 0 0 14px; }
 .panel .where { font-size: 12.5px; color: var(--ink-2); }
 .panel .tabs { display: flex; gap: 14px; margin: 12px 0 6px; font-size: 13px; }
 .panel .tabs button { padding: 0 0 3px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); cursor: pointer; }
@@ -180,6 +191,7 @@ body.colour .grid td.s2 { background-image: repeating-linear-gradient(135deg, va
 .page h2 { margin: 30px 0 8px; font-size: 15px; font-weight: 600; }
 .page p, .page li, .page dl { max-width: 860px; }
 .page .kicker { margin: 0 0 6px; font-size: 12.5px; color: var(--ink-3); }
+.page .about { margin: 0 0 8px; font-size: 15px; }
 .page .sub { margin: 0 0 14px; color: var(--ink-2); }
 .page .bar-share { max-width: 860px; }
 .page .note { font-size: 13px; color: var(--ink-2); }

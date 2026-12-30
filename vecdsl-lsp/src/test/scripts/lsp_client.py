@@ -41,6 +41,7 @@ CONFORMANCE = "spec/conformance"
 REJECTED = ["linking_unknown_field", "syntax_params_order", "t_vf_ambiguous", "wf_create_top_alias",
             "wf_delete_two_selectors", "wf_recall_one", "wf_update_no_selector"]
 UNSUPPORTED = "vecdsl.coverage.unsupported"
+MATRIX = "https://evolvec.github.io/vecDSL/"
 PINECONE_STATEMENTS = ["connectCloud", "dropOld", "createProducts", "seed", "similar", "keywords", "hybrid", "byId",
                        "cheapBooks", "reprice", "similarToFirst", "browse", "removeOne", "remaining"]
 PINECONE_PROGRAM = "pinecone/python/product_catalog.py"
@@ -268,6 +269,7 @@ def formatting(session, uri, insert_spaces):
 def diagnostics_match(published, expected):
     return len(published) == len(expected) and all(
         d["code"] == UNSUPPORTED and d["severity"] == 2 and span(d["range"]) == e[0] and d["message"].startswith(e[1])
+        and d["codeDescription"]["href"].startswith(MATRIX + "#engines=") and "&constructs=" in d["codeDescription"]["href"]
         for d, e in zip(published, expected))
 
 

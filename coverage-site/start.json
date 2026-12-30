@@ -1,0 +1,7 @@
+{
+ "lancedb": {"note": "The Java library has no Windows version, so on Windows run the Java program in WSL or a Linux container; the generated README.md has the command."},
+ "opensearch": {"note": "OpenSearch accepts only a strong password: 8 to 100 characters with an upper-case letter, a lower-case letter, a digit and a special character."},
+ "oracledb": {"note": "The first start creates the database and takes several minutes. Before you run the program, do the steps in the first lines of <code>docker-compose.yml</code>: they create the user and set the memory for vector indexes."},
+ "pinecone": {"server": false, "variables": ["VECDSL_PINECONE_API_KEY"], "note": "Pinecone runs only as a service, so the program needs the API key of a Pinecone project and works in that project. The generated <code>docker-compose.yml</code> starts a mock that checks requests and stores nothing."},
+ "vespa": {"note": "Give Docker more than 6 GB of memory. The first run takes a minute or more, because the program sets up the application first."}
+}

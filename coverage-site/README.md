@@ -23,6 +23,8 @@ checks it (job `site`), and the workflow `pages.yml` publishes it with each rele
 | `app/` | the application: `index.html` (a template), `site.css`, which every page uses, and `site.js` |
 | `fonts/` | Inter and JetBrains Mono, Latin subset, with their licenses (SIL Open Font License 1.1) |
 | `examples/` | short statements for clauses that the samples do not write, for the code examples |
+| `descriptions.json` | what each construct does, in one or two sentences: `constructs` for one construct, `features` for a clause that many statements have; `words` are the everyday words that find a construct in the search (`*.filter` is the clause of every statement). The build stops when a construct has no description or a name is unknown |
+| `start.json` | what the panel "Try this engine" says beyond the generated files, for the engines that need it |
 | `releases/<tag>.json` | the matrix of each release, for the version switch and the list of changes |
 | `tools/` | the scripts above |
 | `code/`, `site/` | written by the scripts, not committed |
@@ -35,10 +37,10 @@ framework and no build step for the script.
 | file | content |
 |---|---|
 | `index.html`, `site.js` | the application. The matrix is embedded in the page: one character per cell, the status (0 native, 1 concealed, 2 unsupported, 3 not applicable) plus 4 when a part of the construct is not generated yet, or plus 8 when the construct is not generated yet, as a hexadecimal digit |
-| `data/<version>/<engine>.json` | the reason, notes, calls, reference and test of every cell, as HTML fragments; loaded when a panel opens |
+| `data/<version>/<engine>.json` | the reason, notes, calls, reference and test of every cell, as HTML fragments; loaded when a panel opens. A call that the table shortens with "same" is written out |
 | `data/<version>/<engine>.code.json` | the code examples; loaded with them |
 | `data/<tag>/matrix.json` | the matrix of a release |
-| `generated/` | the program generated for each sample, one page per host language |
+| `generated/` | the program generated for each sample, and for `examples/` on each engine, one page per host language |
 | `vendors/`, `constructs/`, `samples/`, `about.html` | plain pages that work without JavaScript |
 | `badges/` | one SVG per engine with its counts, and `ci.svg` with the CI run given by `--ci-run` |
 | `manifest.json` | the date, the options and the SHA-256 of every input and output, which `--check` compares |
@@ -55,8 +57,17 @@ framework and no build step for the script.
 
 A code example is the shortest statement of the engine's samples that uses the construct, with the Python, TypeScript and
 Java method generated for it. Where the samples of the engine do not use it, the statement comes from `examples/`, then from
-the sample of another engine, generated for this one; statements that the engine refuses are left out. To fill a gap, add a
+the sample of another engine, generated for this one; statements that the engine refuses are left out. Code that uses the runtime module, the file that vecDSL writes beside a program, is shown with the import line
+of the module; the header of the generated program says what the module calls the engine with. To fill a gap, add a
 statement to `examples/clauses.vecDSL`. `vecdsl serve` names the constructs of each statement.
+
+The commands of "Try this engine" run `<engine>_demo.vecDSL`. The variables come from its generated `docker-compose.yml`.
+
+## Search
+
+The search looks at the names and the everyday words, then at the descriptions. When nothing matches, it proposes the known
+words with the fewest typing mistakes and shows the result of the first one. The name of an engine leads to that engine. Constructs whose own
+name is what was typed, or has it, come first, under "Best match".
 
 ## Links to a view
 

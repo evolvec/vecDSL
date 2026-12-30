@@ -147,6 +147,26 @@ public class VecdslTest {
 	}
 
 	@Test
+	public void checkLinksTheRefusedConstructsOfAnEngine() throws IOException {
+		Path program = Files.writeString(Files.createTempDirectory("vecdsl-links").resolve("links.vecDSL"), """
+				script links
+				param q : vector = [0.1, 0.2, 0.3, 0.4]
+
+				make: create collection things {
+				    primary id
+				    field id type int
+				    vector-field v type float_vector dim 4 metric cosine
+				}
+
+				near: vector-search in things top 2 query vector $q using v exact output [id]
+				""");
+		Run run = run("check", "--target", "chroma,duckdb", program.toString());
+		assertEquals(Vecdsl.OK, run.status(), run.out());
+		assertEquals(List.of("see https://evolvec.github.io/vecDSL/#engines=chroma&constructs=VectorSearch.exact"),
+				run.out().lines().filter(line -> line.startsWith("see ")).toList(), run.out());
+	}
+
+	@Test
 	public void checkOfATargetThatIsNoVendorIdIsAValidationError() throws IOException {
 		Path folder = Files.createTempDirectory("vecdsl-targets");
 		String text = Files.readString(CONFORMANCE.resolve("lancedb_demo").resolve("program.vecDSL"))

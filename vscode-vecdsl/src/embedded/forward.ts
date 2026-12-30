@@ -29,6 +29,8 @@ interface LspDiagnostic {
   range: LspRange;
   severity?: number;
   code?: string | number;
+  /** The page about the code, for a coverage warning the Capability Matrix. */
+  codeDescription?: { href: string };
   message: string;
   source?: string;
 }
@@ -201,7 +203,8 @@ export class EmbeddedSupport implements vscode.Disposable, vscode.HoverProvider,
         }
         const diagnostic = new vscode.Diagnostic(hostRange(fragment, lsp.range), lsp.message, severity(lsp.severity));
         if (lsp.code !== undefined) {
-          diagnostic.code = lsp.code;
+          const link = lsp.codeDescription?.href;
+          diagnostic.code = link === undefined ? lsp.code : { value: lsp.code, target: vscode.Uri.parse(link) };
         }
         diagnostic.source = SOURCE;
         diagnostics.push(diagnostic);
