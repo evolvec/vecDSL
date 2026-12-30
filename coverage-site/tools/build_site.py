@@ -4,16 +4,19 @@
 Reads org.ftn.vecDSL/src/org/ftn/vecDSL/coverage/index/<vendor>.json (written by coverage_index.py from each
 vendor's COVERAGE.md), the vendor order of VecDSLOutputConfigurationProvider.java, model/generated/VecDSL.ecore and
 VecDSL.xtext (the area of each construct), each COVERAGE.md (its header paragraphs, checked against the SHA-256 the
-index records, and a tier when the header names one) and the samples, and writes coverage-site/site/:
-index.html, about.html, style.css, vendors/, constructs/, samples/, badges/ and manifest.json. README.md describes the
-site.
+index records, and a tier when the header names one), the samples, the code examples of code_index.py when they were
+built, and the matrices of the releases (coverage-site/releases/). Writes coverage-site/site/: the application
+(index.html, site.css, site.js, fonts/, data/), the plain pages (about.html, vendors/, constructs/, samples/, generated/), badges/
+and manifest.json. README.md describes the site.
 
 Usage: build_site.py [--workspace DIR] [--out DIR] [--date YYYY-MM-DD] [--ci-run TEXT] [--check]
+       build_site.py [--workspace DIR] [--date YYYY-MM-DD] --snapshot TAG
   --workspace DIR  the repository root (default: two levels above this file's folder)
   --out DIR        the site folder (default: coverage-site/site of the repository)
   --date DATE      the generation date shown on every page (default: today, UTC)
   --ci-run TEXT    the CI run shown on the badges, for example "passing, run 12"
   --check          write nothing; exit 1 when an input changed after the site was built or a page was edited
+  --snapshot TAG   write only coverage-site/releases/<TAG>.json, the matrix of a release, before the release is tagged
 """
 
 import argparse
@@ -36,16 +39,30 @@ ECORE = BUNDLE / "model/generated/VecDSL.ecore"
 GRAMMAR = BUNDLE / "src/org/ftn/vecDSL/VecDSL.xtext"
 SAMPLES = Path("org.ftn.vecDSL.tests/samples")
 SITE_SOURCES = Path("coverage-site")
-STYLESHEET = SITE_SOURCES / "style.css"
+APP = SITE_SOURCES / "app"
+FONTS = SITE_SOURCES / "fonts"
+CODE = SITE_SOURCES / "code"
+EXAMPLES = SITE_SOURCES / "examples"
+RELEASES = SITE_SOURCES / "releases"
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
 STATEMENT_ROOT = "Method"
+UNRELEASED = "main"
 
 STATUSES = ("native", "concealed", "unsupported", "not-applicable")
 COLUMNS = STATUSES + ("pending",)
-CODE = {"native": "N", "concealed": "C", "unsupported": "U", "not-applicable": "-"}
-MARK = {"construct": "*", "part": "+", "none": ""}
+PENDING = ("none", "part", "construct")
 LANGUAGES = (("python", "Python"), ("typescript", "TypeScript"), ("java", "Java"))
 UNASSIGNED = "to be assigned"
+
+# The marks of the matrix, shared by every page: the shape carries the status, colour never does alone.
+GLYPHS = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="g-native" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="currentColor"/></symbol>
+<symbol id="g-concealed" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.5a5.5 5.5 0 0 1 0 11z" fill="currentColor"/></symbol>
+<symbol id="g-unsupported" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 11.5l7-7" stroke="currentColor" stroke-width="1.5"/></symbol>
+<symbol id="g-na" viewBox="0 0 16 16"><path d="M4.5 8h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/></symbol>
+<symbol id="g-pending" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.2 2"/></symbol>
+</svg>"""
+GLYPH = {"native": "g-native", "concealed": "g-concealed", "unsupported": "g-unsupported", "not-applicable": "g-na"}
 
 
 class SiteError(Exception):
@@ -76,27 +93,70 @@ def short(url):
     return host if not segments else f"{host}/{segments[0]}" if len(segments) == 1 else f"{host}/.../{segments[-1]}"
 
 
-# The two decisions about the language that the notes of the matrices name, for the reader of the pages.
-DECISIONS = {"3": "scores are similarities: a higher score is always better",
-             "8": "how the functions of a boost combine with each other and with the score"}
+# The matrices name two decisions about the language by their number. The pages say what they mean instead.
+WORDING = (
+    (r" \(D\d+(?:, D\d+)*\)|, D\d+(?=\))", ""),
+    (r"\b(?:the canonical )?similarity of D3\b", "canonical similarity"),
+    (r"\bD3's similarity\b", "the canonical similarity"),
+    (r"\bD3 (similarity|scores?)\b", r"canonical \1"),
+    (r"\bD3 conversion\b", "similarity conversion"),
+    (r"\bD3 fusion\b", "vecDSL's fusion"),
+    (r"\bD3\b", "vecDSL"),
+    (r"\bwith D8 combine\b", "with vecDSL's combine"),
+    (r"\bD8\b", "vecDSL's boost rules"),
+)
 
 
-def inline(text):
-    """Text with `code` spans and URLs as markup."""
-    text = re.sub(r" \(D\d+(?:, D\d+)*\)", "", text)  # references to the decisions about the language, for maintainers only
+def reworded(text):
+    for pattern, replacement in WORDING:
+        text = re.sub(pattern, replacement, text)
+    return text.replace("the canonical similarity from _score", "the canonical similarity, from _score")
+
+
+def inline(text, vendor=None, ref=UNRELEASED):
+    """Text with `code` spans, URLs and, for a vendor, the names of repository files as markup."""
     out = []
-    for index, part in enumerate(re.split(r"`([^`]*)`", text)):
+    for index, part in enumerate(re.split(r"`([^`]*)`", reworded(text))):
         if index % 2:
             out.append(f"<code>{esc(part)}</code>")
             continue
         position = 0
-        for match in re.finditer(r"https?://[^\s;,)]+", part):
+        for match in re.finditer(r"https?://[^\s;,)]+|\borg\.ftn\.vecDSL[\w.]*/[\w./-]+\w|\bMAPPING\.md\b", part):
+            target = match.group(0).rstrip(".")
+            if target.startswith("http"):
+                label = short(target)
+            elif vendor is None:
+                continue
+            else:
+                label = target.split("/")[-1]
+                path = target if "/" in target else (GENERATOR / vendor / target).as_posix()
+                target = f"{REPOSITORY}/blob/{ref}/{path}"
             out.append(esc(part[position:match.start()]))
-            url = match.group(0).rstrip(".")
-            out.append(f'<a href="{esc(url)}">{esc(short(url))}</a>')
-            position = match.start() + len(url)
+            out.append(f'<a href="{esc(target)}">{esc(label)}</a>')
+            position = match.start() + len(match.group(0).rstrip("."))
         out.append(esc(part[position:]))
-    return re.sub(r"\bD(3|8)\b", lambda match: f'<abbr title="{DECISIONS[match[1]]}">D{match[1]}</abbr>', "".join(out))
+    return "".join(out)
+
+
+def explanation(entry):
+    """The reason and the notes of a row without repetition: the index cuts a long note to make the reason."""
+    reason, notes = entry["reason"], entry["notes"]
+    if reason.endswith(" ...") or notes == reason:
+        return notes, ""
+    return reason, notes
+
+
+def first_sentence(text):
+    """The text up to the first full stop outside parentheses and code."""
+    depth, code = 0, False
+    for position, character in enumerate(text):
+        if character == "`":
+            code = not code
+        elif not code:
+            depth += {"(": 1, ")": -1}.get(character, 0)
+            if character == "." and depth == 0 and text[position + 1:position + 2] in ("", " "):
+                return text[:position + 1]
+    return text
 
 
 class Inputs:
@@ -106,13 +166,16 @@ class Inputs:
         self.workspace = workspace
         self.digests = {}
 
-    def read(self, relative):
+    def read_bytes(self, relative):
         path = self.workspace / relative
         if not path.is_file():
             raise SiteError(f"missing input {relative.as_posix()}")
         data = path.read_bytes()
         self.digests[relative.as_posix()] = sha256(data)
-        return data.decode("utf-8")
+        return data
+
+    def read(self, relative):
+        return self.read_bytes(relative).decode("utf-8")
 
 
 def vendor_order(inputs):
@@ -158,7 +221,7 @@ def area_class(name, parents):
 
 
 def title(heading):
-    words, _, rest = heading.partition("(")
+    words, _, rest = re.sub(r" \(D\d+(?:, D\d+)*\)", "", heading).partition("(")
     return words.strip().capitalize() + (f" ({rest}" if rest else "")
 
 
@@ -234,80 +297,55 @@ def load(workspace):
     for vendor in vendors:
         names = sorted(path.name for path in (workspace / SAMPLES).glob(f"{vendor}_*.vecDSL"))
         samples[vendor] = [(Path(name).stem, inputs.read(SAMPLES / name)) for name in names]
-    inputs.read(STYLESHEET)
     inputs.read(SITE_SOURCES / "tools/build_site.py")
     return inputs, vendors, data, constructs, ordered, samples
 
 
-SCRIPT = """
-(function () {
-  var box = document.querySelector('[data-filter]');
-  if (!box) return;
-  var table = document.querySelector(box.getAttribute('data-filter'));
-  var search = box.querySelector('input[type=search]');
-  var chips = box.querySelectorAll('.chip');
-  var count = box.querySelector('.count');
-  var rows = table.tBodies[0].rows;
-  function pressed(group) {
-    var on = box.querySelector('.chip[data-group=' + group + '][aria-pressed=true]');
-    return on ? on.getAttribute('data-value') : '';
-  }
-  function apply() {
-    var text = search.value.trim().toLowerCase(), area = pressed('area'), status = pressed('status');
-    var shown = 0, header = null, headerShown = false;
-    for (var i = 0; i < rows.length; i++) {
-      var row = rows[i];
-      if (row.classList.contains('area')) {
-        if (header && !headerShown) header.hidden = true;
-        header = row; headerShown = false; row.hidden = false;
-        if (area && row.getAttribute('data-area') !== area) { row.hidden = true; header = null; }
-        continue;
-      }
-      var ok = (!area || row.getAttribute('data-area') === area)
-        && (!text || row.getAttribute('data-construct').toLowerCase().indexOf(text) >= 0)
-        && (!status || row.getAttribute('data-row-status') === status);
-      row.hidden = !ok;
-      if (ok) { shown++; headerShown = true; }
-    }
-    if (header && !headerShown) header.hidden = true;
-    if (count) count.textContent = shown + ' of ' + box.getAttribute('data-total') + ' constructs';
-  }
-  search.addEventListener('input', apply);
-  for (var j = 0; j < chips.length; j++) chips[j].addEventListener('click', function () {
-    var group = this.getAttribute('data-group');
-    var same = this.getAttribute('aria-pressed') === 'true';
-    var all = box.querySelectorAll('.chip[data-group=' + group + ']');
-    for (var k = 0; k < all.length; k++) all[k].setAttribute('aria-pressed', 'false');
-    if (!same) this.setAttribute('aria-pressed', 'true');
-    apply();
-  });
-  apply();
-})();
-"""
+def code_of(entry):
+    """One cell of a matrix document: the status plus four times the pending state, as a hexadecimal digit."""
+    return "-" if entry is None else f"{STATUSES.index(entry['status']) + 4 * PENDING.index(entry['pending']):x}"
 
 
-CHIP_LABELS = {"Schema definition statements": "Schema (DDL)", "Data manipulation statements": "Data (DML)",
-               "Operational statements": "Operational", "Query statements": "Queries",
-               "Structural concepts": "Structure", "Extension mechanism": "Extensions"}
+def matrix_document(data, areas):
+    """The areas with their constructs, and per vendor one character per construct in that order."""
+    order = [construct for _, _, names in areas for construct in names]
+    return {"areas": [{"id": heading.split()[0].lower(), "name": heading, "constructs": names} for _, heading, names in areas],
+            "cells": {vendor: "".join(code_of(info["entries"].get(construct)) for construct in order)
+                      for vendor, info in data.items() if info}}
 
 
-def chip_label(heading):
-    """A short label of an area for the filter chips."""
-    words = re.sub(r"\s*\(.*\)$", "", heading).strip()
-    return CHIP_LABELS.get(words, words)
+def content_digest(inputs):
+    """What a release is recognized by: the coverage indexes and the samples."""
+    lines = [f"{path} {digest}" for path, digest in sorted(inputs.digests.items())
+             if path.startswith((INDEX.as_posix(), SAMPLES.as_posix()))]
+    return sha256("\n".join(lines).encode("utf-8"))
 
 
-def toolbar(target, total, areas, statuses=False):
-    """The filter row above a table: a search box, one chip per area and, on a vendor page, one per status."""
-    chips = "".join(f'<button type="button" class="chip" data-group="area" data-value="area-{number}" aria-pressed="false">'
-                    f'{esc(chip_label(heading))}</button>' for number, heading, _ in areas)
-    if statuses:
-        chips += '<span class="sep"></span>' + "".join(
-            f'<button type="button" class="chip" data-group="status" data-value="{status}" aria-pressed="false">{status}</button>'
-            for status in STATUSES)
-    return (f'<div class="tools" data-filter="{target}" data-total="{total}">'
-            f'<input type="search" placeholder="Find a construct, for example create or hybrid" aria-label="Find a construct">'
-            f'{chips}<span class="count"></span></div>')
+def releases(inputs):
+    """The matrices of the releases, the newest first."""
+    names = [path.name for path in (inputs.workspace / RELEASES).glob("v*.json")]
+    documents = [json.loads(inputs.read(RELEASES / name)) for name in names]
+    return sorted(documents, key=lambda document: [int(part) for part in re.findall(r"\d+", document["version"])],
+                  reverse=True)
+
+
+def snapshot(workspace, tag, date):
+    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+        raise SiteError(f"--snapshot {tag}: expected v<major>.<minor>.<patch>")
+    inputs, _, data, _, areas, _ = load(workspace)
+    document = {"version": tag, "date": date, "content": content_digest(inputs), **matrix_document(data, areas)}
+    path = workspace / RELEASES / f"{tag}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(document, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"{path}: {len(data)} engines")
+    return 0
+
+
+def top_bar(root):
+    """The bar of the plain pages; the application has its own in app/index.html."""
+    return (f'<header class="top"><a class="brand" href="{root}index.html">vecDSL<span>Capability Matrix</span></a>'
+            f'<nav><a href="{root}index.html">Matrix</a><a href="{root}about.html">About</a>'
+            f'<a href="{REPOSITORY}#readme">Documentation</a><a href="{REPOSITORY}">GitHub</a></nav></header>')
 
 
 class Writer:
@@ -315,34 +353,32 @@ class Writer:
         self.out = out
         self.date = date
         self.files = {}
-        self.engines = []
 
-    def add(self, relative, text):
-        self.files[relative] = text.encode("utf-8")
+    def add(self, relative, content):
+        self.files[relative] = content if isinstance(content, bytes) else content.encode("utf-8")
 
-    def page(self, relative, heading, body, wide=False):
-        depth = relative.count("/")
-        root = "../" * depth
-        menu = "".join(f'<a href="{root}vendors/{vendor}.html">{vendor}</a>' for vendor in self.engines)
-        nav = (f'<nav><a href="{root}index.html#matrix">Matrix</a>'
-               f'<details><summary>Engines</summary><div class="menu">{menu}</div></details>'
-               f'<a href="{root}about.html">About</a> <a href="{REPOSITORY}">GitHub</a></nav>')
+    def json(self, relative, document):
+        self.add(relative, json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n")
+
+    def page(self, relative, heading, body, kicker="", mono=False):
+        root = "../" * relative.count("/")
         self.add(relative, f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(heading)} - vecDSL Capability Matrix</title>
-<link rel="stylesheet" href="{root}style.css">
+<link rel="stylesheet" href="{root}site.css">
 </head>
-<body{' class="wide"' if wide else ''}>
-<header class="top"><a class="brand" href="{root}index.html">vecDSL<span>Capability Matrix</span></a>{nav}</header>
-<main>
-<h1>{esc(heading)}</h1>
+<body>
+{GLYPHS}
+{top_bar(root)}
+<main class="page">
+{f'<p class="kicker">{esc(kicker)}</p>' if kicker else ''}
+<h1{' class="mono"' if mono else ''}>{esc(heading)}</h1>
 {body}
+<footer>vecDSL Capability Matrix, {self.date}</footer>
 </main>
-<footer><span>vecDSL Capability Matrix, specification 1.1, {self.date}</span><a href="{root}about.html">How it is produced</a><a href="{REPOSITORY}">GitHub</a></footer>
-<script>{SCRIPT}</script>
 </body>
 </html>
 """)
@@ -364,33 +400,27 @@ class Writer:
         (self.out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
-def engine_row(vendor, info, prefix):
-    """One row of the engines table on the start page."""
-    counts, rows = info["counts"], info["index"]["rows"]
-    tier_tag = f' <span class="tier">tier {info["tier"]}</span>' if info["tierSource"] else ""
-    runs = counts["native"] + counts["concealed"]
-    cells = "".join(f'<td class="num {column}" data-vendor="{vendor}" data-status="{column}">{counts[column]}</td>'
-                    for column in COLUMNS)
-    return (f'<tr><th scope="row"><a href="{prefix}{vendor}.html">{vendor}</a>{tier_tag}</th>'
-            f'<td class="num"><b>{runs}</b> <span class="of">of <span data-vendor="{vendor}" data-status="rows">{rows}</span></span></td>'
-            f'<td class="share">{bar(counts, rows)}</td>{cells}</tr>')
-
-
-def tiles(vendor, info):
-    """The figures at the top of an engine page."""
-    counts, rows = info["counts"], info["index"]["rows"]
-    items = [f'<div><dt data-vendor="{vendor}" data-status="rows">{rows}</dt><dd>constructs of the language</dd></div>']
-    items += [f'<div class="{status}"><dt data-vendor="{vendor}" data-status="{status}">{counts[status]}</dt>'
-              f'<dd>{status.replace("-", " ")}</dd></div>' for status in STATUSES]
-    items.append(f'<div><dt data-vendor="{vendor}" data-status="pending">{counts["pending"]}</dt><dd>pending</dd></div>')
-    return f'<dl class="figures">{"".join(items)}</dl><div class="wide-bar">{bar(counts, rows)}</div>'
-
-
 def bar(counts, rows):
-    """A thin bar with the share of each status, for the overview."""
-    parts = "".join(f'<i class="{status}" style="width:{100 * counts[status] / rows:.1f}%"></i>'
-                    for status in STATUSES if counts[status])
-    return f'<span class="bar" role="img" aria-label="{", ".join(f"{counts[s]} {s}" for s in STATUSES)}">{parts}</span>'
+    """A thin bar with the share of each status."""
+    parts = "".join(f'<i class="n{index}" style="width:{100 * counts[status] / rows:.2f}%"></i>'
+                    for index, status in enumerate(STATUSES))
+    return f'<div class="bar-share" aria-hidden="true">{parts}</div>'
+
+
+def counts_table(vendors, data, prefix):
+    """The counts of the engines, one row each; check_agreement.py reads them by their attributes."""
+    head = "".join(f'<th scope="col">{column.replace("-", " ")}</th>' for column in COLUMNS)
+    rows = "".join(
+        f'<tr><th scope="row"><a class="mono" href="{prefix}{vendor}.html">{vendor}</a></th>'
+        + "".join(f'<td data-vendor="{vendor}" data-status="{column}">{data[vendor]["counts"][column]}</td>'
+                  for column in COLUMNS) + "</tr>" for vendor in vendors)
+    return f'<table class="list counts"><thead><tr><th scope="col">engine</th>{head}</tr></thead><tbody>{rows}</tbody></table>'
+
+
+def status_cell(entry, vendor):
+    """A status with its mark, for the tables of the plain pages."""
+    icon = "g-pending" if entry["pending"] == "construct" else GLYPH[entry["status"]]
+    return f'<svg aria-hidden="true"><use href="#{icon}"/></svg><span>{esc(status_text(entry, vendor))}</span>'
 
 
 def status_definitions(vendor, paragraphs):
@@ -438,143 +468,116 @@ def svg(segments):
             f'text-anchor="middle">{"".join(parts)}</g></svg>\n')
 
 
+def listing(text):
+    """A file with line numbers; every line can be linked to as #L<number>."""
+    lines = "\n".join(f'<span id="L{number}"><span class="ln">{number:4d}</span>{esc(line)}</span>'
+                      for number, line in enumerate(text.splitlines(), 1))
+    return f'<pre class="source">{lines}</pre>'
+
+
+def generated_pages(writer, vendor, name, program):
+    """The program that the generator writes for a sample, one page per host language."""
+    for host, label in LANGUAGES:
+        body = listing(program[host]) if program else "<p>This copy of the site was built without the generated code.</p>"
+        writer.page(f"generated/{name}.{host}.html", f"{name}, {label}", f"""
+<p class="sub">Generated for <a href="../vendors/{vendor}.html">{vendor}</a> from
+<a href="../samples/{name}.html">{name}.vecDSL</a> by <code>vecdsl gen {name}.vecDSL --target {vendor}</code>, which also writes
+the runtime module that this program imports.</p>
+{body}
+""", kicker="Generated program", mono=True)
+
+
+def application(inputs, writer, vendors, data, areas, samples):
+    """index.html with the matrix, the style, the script and the fonts, and what the panels load. Returns the version
+    of the site (the newest release when nothing changed since, else main) and the git ref its links use."""
+    history = releases(inputs)
+    released = bool(history) and history[0]["content"] == content_digest(inputs)
+    version = history[0]["version"] if released else UNRELEASED
+    date = history[0]["date"] if released else writer.date
+    document = {
+        "version": version, "ref": version, "date": date,
+        "releases": [{"tag": release["version"], "date": release["date"]} for release in history],
+        "repository": REPOSITORY, "samples": SAMPLES.as_posix(), "matrices": (GENERATOR / "*/COVERAGE.md").as_posix(),
+        "engines": {vendor: {"tier": data[vendor]["tier"] if data[vendor]["tierSource"] else None,
+                             "versions": inline(first_sentence(data[vendor]["header"][0]), vendor, version),
+                             "samples": [name for name, _ in samples[vendor]]} for vendor in vendors},
+        **matrix_document(data, areas)}
+    page = inputs.read(APP / "index.html")
+    values = {"glyphs": GLYPHS, "version": version, "repository": REPOSITORY,
+              "engines": counts_table(vendors, data, "vendors/"),
+              "matrix": json.dumps(document, separators=(",", ":")).replace("<", "\\u003c")}
+    writer.add("index.html", re.sub(r"\{\{(\w+)\}\}", lambda match: values[match.group(1)], page))
+    for name in ("site.css", "site.js"):
+        writer.add(name, inputs.read_bytes(APP / name))
+    for path in sorted((inputs.workspace / FONTS).iterdir()):
+        writer.add(f"fonts/{path.name}", inputs.read_bytes(FONTS / path.name))
+    for release in history:
+        writer.json(f"data/{release['version']}/matrix.json", release)
+    for vendor in vendors:
+        details = {}
+        for construct, entry in data[vendor]["entries"].items():
+            reason, notes = explanation(entry)
+            details[construct] = {
+                "reason": inline(reason, vendor, version), "notes": inline(notes, vendor, version),
+                "calls": {key: inline(text, vendor, version) for key, text in entry["calls"].items()},
+                "reference": "<br>".join(inline(part, vendor, version) for part in re.split(r";\s+", entry["reference"])),
+                "test": entry["test"]}
+        writer.json(f"data/{version}/{vendor}.json", details)
+        code = CODE / f"{vendor}.json"
+        examples = json.loads(inputs.read(code)) if (inputs.workspace / code).is_file() else {}
+        programs = examples.pop("programs", {})
+        writer.json(f"data/{version}/{vendor}.code.json", examples)
+        for name, _ in samples[vendor]:
+            generated_pages(writer, vendor, name, programs.get(f"{name}.vecDSL"))
+    return version
+
+
 def build(workspace, out, date, ci_run):
     inputs, vendors, data, constructs, areas, samples = load(workspace)
     writer = Writer(out, date)
-    writer.add("style.css", (workspace / STYLESHEET).read_text(encoding="utf-8"))
     present = [vendor for vendor in vendors if data[vendor]]
-    writer.engines = present
-
-    legend = ('<p class="legend"><span class="key native">N</span> native <span class="key concealed">C</span> concealed '
-              '<span class="key unsupported">U</span> unsupported <span class="key not-applicable">-</span> not applicable '
-              '&nbsp; <b>*</b> supported by the engine, not generated yet (counted as pending); <b>+</b> a part of the '
-              'construct not generated yet. A letter leads to the calls and notes of that engine; a construct name to its '
-              'row across all engines. Definitions on the <a href="about.html">About</a> page.</p>')
-    summary_rows = []
-    source_rows = []
-    for vendor in vendors:
-        if not data[vendor]:
-            summary_rows.append(f'<tr><th scope="row">{vendor}</th><td colspan="8">no coverage data</td></tr>')
-            continue
-        info = data[vendor]
-        index = info["index"]
-        summary_rows.append(engine_row(vendor, info, "vendors/"))
-        source_rows.append(
-            f'<tr><th scope="row">{vendor}</th><td><code>{esc(index["source"])}</code></td>'
-            f'<td><code class="hash">{index["sourceSha256"]}</code></td>'
-            f'<td><a href="badges/{vendor}.svg">{vendor}.svg</a></td></tr>')
-    head_names = "".join(f'<th scope="col" class="vendor"><a href="vendors/{v}.html">{v}</a></th>' for v in present)
-    head_counts = "".join(
-        f'<tr class="counts"><th scope="row">{CODE.get(column, "*")} {column}</th>'
-        + "".join(f'<td class="num" data-vendor="{v}" data-status="{column}">{data[v]["counts"][column]}</td>'
-                  for v in present) + "</tr>"
-        for column in COLUMNS)
-    body_rows = []
-    for number, heading, names in areas:
-        body_rows.append(f'<tr class="area" data-area="area-{number}"><th colspan="{len(present) + 1}" id="area-{number}">'
-                         f'{inline(heading)}</th></tr>')
-        for construct in names:
-            cells = []
-            for vendor in present:
-                entry = data[vendor]["entries"].get(construct)
-                if entry is None:
-                    cells.append('<td class="none">?</td>')
-                    continue
-                cells.append(f'<td class="{entry["status"]}" data-vendor="{vendor}" data-cell="{cell(entry)}" '
-                             f'title="{vendor}: {esc(status_text(entry, vendor))}">'
-                             f'<a href="vendors/{vendor}.html#{slug(construct)}">'
-                             f'{CODE[entry["status"]]}{MARK[entry["pending"]]}</a></td>')
-            body_rows.append(f'<tr data-construct="{esc(construct)}" data-area="area-{number}"><th scope="row">'
-                             f'<a href="constructs/{slug(construct)}.html">{esc(construct)}</a></th>{"".join(cells)}</tr>')
-    writer.page("index.html", "Capability Matrix", f"""
-<p class="lead"><a href="{REPOSITORY}">vecDSL</a> is a domain-specific language for vector databases: one program runs on
-{len(present)} engines. This site shows what each engine supports, for each construct of the language.
-<b>Native</b> and <b>concealed</b> constructs run; a concealed one is composed from other calls. A program that uses an
-<b>unsupported</b> construct is refused with the reason before anything is sent to the engine.</p>
-<dl class="figures">
-<div><dt>{len(present)}</dt><dd>engines</dd></div>
-<div><dt>{len(constructs)}</dt><dd>constructs of the language</dd></div>
-<div><dt>{len(LANGUAGES)}</dt><dd>host languages: Python, TypeScript and Java</dd></div>
-<div><dt>{sum(data[v]["counts"]["native"] + data[v]["counts"]["concealed"] for v in present) * 100
-          // (len(present) * len(constructs))}%</dt><dd>of all engine and construct pairs run</dd></div>
-</dl>
-<h2 id="engines">Engines</h2>
-<p class="note">How much of the language each engine runs. Open an engine for the call behind every construct, the
-reference in its documentation and the test that covers it.</p>
-<table class="engines">
-<thead><tr><th scope="col">engine</th><th scope="col" class="num">runs</th><th scope="col" class="share">share of the language</th>
-{''.join(f'<th scope="col" class="num">{column}</th>' for column in COLUMNS)}</tr></thead>
-<tbody>
-{chr(10).join(summary_rows)}
-</tbody>
-</table>
-<p class="note">Pending counts the constructs the engine supports but the generator does not emit yet; such a row is not
-counted under its status. <code>vecdsl coverage</code> prints the same counts.</p>
-<details class="more"><summary>Where the numbers come from</summary>
-<p class="note">Each engine's coverage matrix is a file of the repository; the SHA-256 identifies the version these
-pages were built from. The badges are for README files.</p>
-<table class="sources">
-<thead><tr><th scope="col">engine</th><th scope="col">source</th><th scope="col">SHA-256</th><th scope="col">badge</th></tr></thead>
-<tbody>
-{chr(10).join(source_rows)}
-</tbody>
-</table>
-</details>
-<h2 id="matrix">Matrix</h2>
-{legend}
-{toolbar("table.matrix", len(constructs), areas)}
-<div class="scroll">
-<table class="matrix">
-<thead><tr><th scope="col">construct</th>{head_names}</tr>
-{head_counts}</thead>
-<tbody>
-{chr(10).join(body_rows)}
-</tbody>
-</table>
-</div>
-""", wide=True)
+    ref = application(inputs, writer, present, data, areas, samples)
 
     for vendor in present:
         info = data[vendor]
         index = info["index"]
+        counts = info["counts"]
         rows = []
-        for number, heading, names in areas:
-            rows.append(f'<tr class="area" data-area="area-{number}"><th colspan="8">{inline(heading)}</th></tr>')
+        for _, heading, names in areas:
+            rows.append(f'<tr class="area"><th scope="rowgroup" colspan="8">{esc(heading)}</th></tr>')
             for construct in names:
                 entry = info["entries"].get(construct)
                 if entry is None:
                     continue
-                notes = "" if entry["notes"] == entry["reason"] else inline(entry["notes"])
+                reason, notes = explanation(entry)
                 rows.append(
-                    f'<tr id="{slug(construct)}" data-construct="{esc(construct)}" data-area="area-{number}" '
-                    f'data-row-status="{entry["status"]}"><th scope="row"><a href="../constructs/{slug(construct)}.html">'
-                    f'{esc(construct)}</a></th><td class="status {entry["status"]}">{esc(status_text(entry, vendor))}</td>'
-                    f'<td>{inline(entry["reason"])}</td>'
-                    + "".join(f'<td>{inline(entry["calls"][key])}</td>' for key, _ in LANGUAGES)
-                    + f'<td class="ref">{inline(entry["reference"])}</td>'
-                    f'<td class="notes">{notes}<div class="test">{esc(entry["test"])}</div></td></tr>')
-        sample_links = ", ".join(f'<a href="../samples/{name}.html">{name}</a>' for name, _ in samples[vendor]) or "none"
-        tier_line = f"<dt>Tier</dt><dd>Tier {info['tier']} ({esc(info['tierSource'])})</dd>" if info["tierSource"] else ""
-        header = "\n".join(f"<p>{inline(paragraph)}</p>" for paragraph in info["header"])
+                    f'<tr id="{slug(construct)}" data-construct="{esc(construct)}"><th scope="row">'
+                    f'<a href="../constructs/{slug(construct)}.html">{esc(construct)}</a></th>'
+                    f'<td class="status" data-vendor="{vendor}" data-cell="{cell(entry)}">{status_cell(entry, vendor)}</td>'
+                    f'<td>{inline(reason, vendor, ref)}</td>'
+                    + "".join(f'<td>{inline(entry["calls"][key], vendor, ref)}</td>' for key, _ in LANGUAGES)
+                    + f'<td>{inline(entry["reference"], vendor, ref)}</td>'
+                    f'<td>{inline(notes, vendor, ref)}<div class="test">{esc(entry["test"])}</div></td></tr>')
+        sample_links = "<br>".join(f'<a class="mono" href="../samples/{name}.html">{name}</a>' for name, _ in samples[vendor])
+        tier_line = f"<dt>Tier</dt><dd>{info['tier']}</dd>" if info["tierSource"] else ""
+        header = "\n".join(f"<p>{inline(paragraph, vendor, ref)}</p>" for paragraph in info["header"])
         writer.page(f"vendors/{vendor}.html", vendor, f"""
-{tiles(vendor, info)}
-<dl class="facts">
+<p class="sub">{counts['native'] + counts['concealed']} of <span data-vendor="{vendor}" data-status="rows">{index['rows']}</span>
+constructs run. <a href="../index.html#engines={vendor}&amp;cell={vendor}">Open {vendor} in the matrix</a></p>
+{bar(counts, index['rows'])}
+<dl>
+{"".join(f'<dt>{column.replace("-", " ")}</dt><dd data-vendor="{vendor}" data-status="{column}">{counts[column]}</dd>' for column in COLUMNS)}
 {tier_line}
-<dt>Sample programs</dt><dd>{sample_links}</dd>
+<dt>Sample programs</dt><dd>{sample_links or "none"}</dd>
 <dt>Badge</dt><dd><img src="../badges/{vendor}.svg" alt="coverage badge of {vendor}"></dd>
 </dl>
-<details class="more"><summary>Versions of {vendor} these pages describe, and how the statuses were decided</summary>
+<h2>Versions and definitions</h2>
 {header}
-<p class="note">Source: <code>{esc(index['source'])}</code>, SHA-256 <code class="hash">{index['sourceSha256']}</code>.</p>
-</details>
+<p class="note">Source: <a href="{REPOSITORY}/blob/{ref}/{esc(index['source'])}">{esc(index['source'])}</a>,
+SHA-256 <span class="hash">{index['sourceSha256']}</span></p>
 <h2 id="constructs">Constructs</h2>
-<p class="note">Every construct of the language with its status on {vendor}, the call the generated code makes in each
-host language, the reference in the engine's documentation and the test that covers it. Notes are shown where they say
-more than the reason.</p>
-{toolbar("table.rows", index['rows'], areas, statuses=True)}
-<div class="scroll">
-<table class="rows">
-<colgroup><col class="c-construct"><col class="c-status"><col class="c-reason"><col class="c-call"><col class="c-call"><col class="c-call"><col class="c-ref"><col class="c-notes"></colgroup>
+<table class="list wide">
+<colgroup><col style="width:13%"><col style="width:9%"><col style="width:16%"><col style="width:12%"><col style="width:12%"><col style="width:11%"><col style="width:13%"><col style="width:14%"></colgroup>
 <thead><tr><th scope="col">construct</th><th scope="col">status</th><th scope="col">reason</th>
 {''.join(f'<th scope="col">{label} call</th>' for _, label in LANGUAGES)}<th scope="col">reference</th>
 <th scope="col">notes and test</th></tr></thead>
@@ -582,101 +585,90 @@ more than the reason.</p>
 {chr(10).join(rows)}
 </tbody>
 </table>
-</div>
-""", wide=True)
+""", kicker="Engine", mono=True)
         for name, text in samples[vendor]:
-            numbered = "\n".join(f'<span class="ln">{number:4d}</span> {esc(line)}'
-                                 for number, line in enumerate(text.splitlines(), 1))
+            programs = ", ".join(f'<a href="../generated/{name}.{host}.html">{label}</a>' for host, label in LANGUAGES)
             writer.page(f"samples/{name}.html", f"{name}.vecDSL", f"""
-<p>Sample program of <a href="../vendors/{vendor}.html">{vendor}</a>, <code>{SAMPLES.as_posix()}/{name}.vecDSL</code>
-(SHA-256 <code class="hash">{sha256(text.encode('utf-8'))}</code>).</p>
-<pre class="source">{numbered}</pre>
-""")
-        writer.add(f"badges/{vendor}.svg", badge(vendor, info["tier"], info["counts"], ci_run))
+<p class="sub">Sample program of <a href="../vendors/{vendor}.html">{vendor}</a>,
+<a href="{REPOSITORY}/blob/{ref}/{SAMPLES.as_posix()}/{name}.vecDSL">on GitHub</a>. Generated program: {programs}</p>
+{listing(text)}
+""", kicker="Sample program", mono=True)
+        writer.add(f"badges/{vendor}.svg", badge(vendor, info["tier"], counts, ci_run))
+
+    for path in sorted((workspace / EXAMPLES).glob("*.vecDSL")):
+        writer.page(f"samples/{path.stem}.html", path.name, f"""
+<p class="sub">Short statements for clauses that the sample programs of the engines do not write</p>
+{listing(inputs.read(EXAMPLES / path.name))}
+""", kicker="Examples", mono=True)
 
     writer.add("badges/ci.svg", ci_badge(ci_run, date))
 
     area_of = {construct: heading for _, heading, names in areas for construct in names}
     for construct, first in constructs.items():
         rows = []
-        tally = {column: 0 for column in COLUMNS}
         for vendor in present:
             entry = data[vendor]["entries"].get(construct)
             if entry is None:
-                rows.append(f'<tr><th scope="row">{vendor}</th><td colspan="2">not in the matrix</td></tr>')
+                rows.append(f'<tr><th scope="row" class="mono">{vendor}</th><td colspan="2">not in the matrix</td></tr>')
                 continue
-            tally[cell(entry)] += 1
-            rows.append(f'<tr><th scope="row"><a href="../vendors/{vendor}.html#{slug(construct)}">{vendor}</a></th>'
-                        f'<td class="status {entry["status"]}">{esc(status_text(entry, vendor))}</td>'
-                        f'<td>{inline(entry["notes"] if entry["reason"].endswith(" ...") else entry["reason"])}</td></tr>')
-        feature = f"<dt>Feature</dt><dd><code>{esc(first['feature'])}</code></dd>" if first["feature"] else ""
+            rows.append(f'<tr><th scope="row"><a class="mono" href="../vendors/{vendor}.html#{slug(construct)}">{vendor}</a></th>'
+                        f'<td class="status">{status_cell(entry, vendor)}</td>'
+                        f'<td>{inline(explanation(entry)[0], vendor, ref)}</td></tr>')
+        entries = [data[vendor]["entries"][construct] for vendor in present if construct in data[vendor]["entries"]]
+        running = sum(cell(entry) in ("native", "concealed") for entry in entries)
         writer.page(f"constructs/{slug(construct)}.html", construct, f"""
-<dl>
-<dt>Area</dt><dd>{esc(area_of[construct])}</dd>
-<dt>Metamodel class</dt><dd><code>{esc(first['eClass'])}</code></dd>{feature}
-<dt>Grammar rule</dt><dd><code>{esc(first['rule'])}</code></dd>
-<dt>Across the engines</dt><dd>{', '.join(f'{column} {tally[column]}' for column in COLUMNS)}</dd>
-</dl>
-<table class="rows short">
-<colgroup><col class="c-construct"><col class="c-status"><col></colgroup>
+<p class="sub">{running} of {len(present)} engines run it. <a href="../index.html#constructs={esc(construct.replace(' ', '+'))}">Open it in the matrix</a></p>
+<dl><dt>Grammar rule</dt><dd><code>{esc(first['rule'])}</code></dd></dl>
+<table class="list">
+<colgroup><col style="width:150px"><col style="width:230px"><col></colgroup>
 <thead><tr><th scope="col">engine</th><th scope="col">status</th><th scope="col">reason</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody>
 </table>
-<p class="note">Reasons are kept to 200 characters; where one was cut, the full note is shown. The calls, references
-and tests are on each engine's page, linked from the engine's name.</p>
-""")
+<p class="note">The name of an engine leads to its calls, references and tests.</p>
+""", kicker=area_of[construct])
 
     definitions = status_definitions(present[0], data[present[0]]["header"])
     writer.page("about.html", "About the matrix", f"""
+<p>vecDSL is a domain-specific language for vector databases: one program runs on {len(present)} engines. The matrix says,
+for each of the {len(constructs)} constructs of the language, what each engine does with it.</p>
 <h2>Statuses</h2>
-<p>Every row of a system's coverage matrix has one of four statuses (the vocabulary of the vecDSL editor;
-<a href="{REPOSITORY}/blob/main/docs/development.md#coverage-matrices">Coverage matrices</a> describes how the editor shows
-them). Each COVERAGE.md defines
-them for its system in its header; in the words of the first one,
-{present[0]}'s:</p>
+<p>Each engine's page quotes its own definitions. These are the ones of {present[0]}:</p>
 <dl>
-<dt>native</dt><dd>{inline(definitions['native'])}</dd>
-<dt>concealed</dt><dd>{inline(definitions['concealed'])}</dd>
-<dt>unsupported</dt><dd>{inline(definitions['unsupported'])}</dd>
-<dt>not-applicable</dt><dd>{inline(definitions['not-applicable'])}</dd>
+{"".join(f"<dt>{status.replace('-', ' ')}</dt><dd>{inline(definitions[status])}</dd>" for status in STATUSES)}
 </dl>
-<p>A row whose notes say "generation pending", or that no mapping exists yet, is a construct the system supports
-(native or concealed) that the generator does not emit yet: the editor shows it as "supported by &lt;system&gt;, not
-generated yet", the matrix marks it <b>*</b>, and the counts list it under pending instead of its status. A row whose
-notes say that only a part is pending is marked <b>+</b> and counted under its status. Each system's page quotes its
-own definitions.</p>
-<h2>How the matrix is produced</h2>
-<ol>
-<li>Each generator's <code>COVERAGE.md</code> (<code>{GENERATOR.as_posix()}/&lt;system&gt;/</code>) lists every
-construct of the metamodel with its status, the Python, TypeScript and Java call, a reference, the test that covers it
-and notes.</li>
-<li><code>coverage_index.py</code> turns each matrix into <code>{INDEX.as_posix()}/&lt;system&gt;.json</code>, checking
-every construct id against <code>{ECORE.as_posix()}</code> and recording the SHA-256 of the matrix. The editor, the
-language server and <code>vecdsl-cli</code> read these files; <code>coverage_index.py --check</code> fails when a
-matrix changed without rebuilding its index.</li>
-<li><code>build_site.py</code> writes these pages from the indexes. It checks each index against its matrix (the
-SHA-256), takes the area of a construct from the metamodel (the statement kind or root class it descends from) and the
-grammar section that defines it, and records the SHA-256 of every input and page in <code>manifest.json</code>;
-<code>build_site.py --check</code> fails when an input changed after the site was built.</li>
-<li>Continuous integration runs <code>coverage_index.py --check</code> and <code>build_site.py --check</code>, builds
-the toolchain, runs every sample through every generator, compares the counts shown here with
-<code>vecdsl coverage --json</code> and publishes the site.</li>
-</ol>
-<h2>What the matrix does not say</h2>
-<p>A status describes the generated code and the system's documented interface at the versions each COVERAGE.md
-names. What was observed on a running instance of a system is recorded in its MAPPING.md ("Server findings"), not
-here.</p>
+<p>Native and concealed constructs run. A program that uses an unsupported construct is refused with the reason, before
+anything is sent to the engine.</p>
+<p>A construct that the engine supports and the generator does not emit yet has a dotted circle and is counted as pending,
+not under its status. A small plus says that only a part of the construct is not generated yet.</p>
+<p>A status describes the generated code and the documented interface of the engine, at the versions its page names. What
+was observed on a running server is in the MAPPING.md of each generator.</p>
+<h2>Links to a view</h2>
+<p>The address of the matrix holds the whole view, so every view is a link.</p>
+<dl>
+<dt><code>engines=qdrant,milvus</code></dt><dd>only these engines</dd>
+<dt><code>constructs=VectorSearch.exact,Method+Clone</code></dt><dd>these constructs are ticked, and the engines are sorted by how many of them they run</dd>
+<dt><code>only=1</code></dt><dd>only the ticked constructs</dd>
+<dt><code>q=</code>, <code>area=</code>, <code>status=</code>, <code>diff=1</code>, <code>colour=1</code></dt><dd>the search, the area, the status filter, "Differences only" and "Colour"</dd>
+<dt><code>cell=qdrant|VectorSearch.exact</code></dt><dd>the open panel</dd>
+</dl>
+<h2>Keyboard</h2>
+<p>The arrow keys move over the matrix, Enter opens a cell, Space ticks a construct, "/" goes to the search and Escape
+closes the panel.</p>
+<h2>How it is produced</h2>
+<p>The generator of each engine has a <a href="{REPOSITORY}/blob/main/docs/development.md#coverage-matrices">coverage
+matrix</a> with the status, the calls, a reference and a test for every construct. The editors, the language server and the
+command line read the same data; <code>vecdsl coverage</code> prints it. Continuous integration builds this site and compares
+every count and every cell with that command. The code examples are generated when the site is built,
+from the sample programs of the engine or, where these do not use a construct, from another program.</p>
 <h2 id="tiers">Tiers</h2>
-<p>Tier 1: the generated code is checked in continuous integration against a local instance of the system. Tier 2:
-the generated code is verified against the system at release time. Tier 3: the system is specified, with a coverage
-matrix and validation only. A system's tier is the <code>Tier:</code> line in the header of its COVERAGE.md;
-a system without one shows no tier.</p>
+<p>Tier 1: the generated code is checked in continuous integration against a local instance of the engine. Tier 2: it is
+verified against the engine at release time. Tier 3: the engine is specified, with a coverage matrix and validation only. An
+engine without a tier shows none.</p>
 <h2>Badges</h2>
-<p>Each system has a badge with its counts, <code>badges/&lt;system&gt;.svg</code>, and the toolchain has one with the
-last CI run that built this site, <code>badges/ci.svg</code>, for README files. They are files of this site, not of a
-badge service.</p>
+<p>Every engine has a badge with its counts for README files, <code>badges/&lt;engine&gt;.svg</code>. <code>badges/ci.svg</code>
+names the CI run that built this site.</p>
 """)
     return inputs, writer
 
@@ -710,16 +702,21 @@ def main():
     parser.add_argument("--date", default=datetime.datetime.now(datetime.timezone.utc).date().isoformat())
     parser.add_argument("--ci-run")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--snapshot", metavar="TAG")
     arguments = parser.parse_args()
     workspace = arguments.workspace.resolve()
     out = (arguments.out or workspace / SITE_SOURCES / "site").resolve()
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", arguments.date):
         raise SiteError(f"--date {arguments.date}: expected YYYY-MM-DD")
+    if arguments.snapshot:
+        return snapshot(workspace, arguments.snapshot, arguments.date)
     if arguments.check:
         return check(out, workspace)
     inputs, writer = build(workspace, out, arguments.date, arguments.ci_run)
     writer.write(inputs, {"ciRun": arguments.ci_run} if arguments.ci_run else {})
     print(f"{out}: {len(writer.files)} files from {len(inputs.digests)} inputs, {arguments.date}")
+    if not (workspace / CODE).is_dir():
+        print("without code examples; coverage-site/tools/code_index.py writes them")
     return 0
 
 

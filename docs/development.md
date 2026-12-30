@@ -136,7 +136,7 @@ python org.ftn.vecDSL/tools/coverage_index.py --check  # exit 1 if an index diff
 
 then refresh `org.ftn.vecDSL` in Eclipse (F5). `CoverageIndexTest` fails while an index is out of date. The Capability
 Matrix shows all 14 matrices side by side: `python coverage-site/tools/build_site.py` writes it into
-`coverage-site/site/` (open `index.html`); `coverage-site/README.md` describes the site.
+`coverage-site/site/`; `coverage-site/README.md` describes the site and how to look at it.
 
 ## Build the other components
 
