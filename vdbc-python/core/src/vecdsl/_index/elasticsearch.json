@@ -1,7 +1,7 @@
 {
  "vendor": "elasticsearch",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/elasticsearch/COVERAGE.md",
- "sourceSha256": "7c3d96b74917d9c8a7de0c71f295ba198c0fa96c89f417bd9c62868f296c7fff",
+ "sourceSha256": "611157a58ca03283b1df519576d32f9e84ca231afda69013954b268a6877df57",
  "rows": 456,
  "constructs": [
   {
@@ -2561,7 +2561,7 @@
    "rule": "DistanceMatrix",
    "status": "native",
    "pending": "none",
-   "reason": "the searched dense_vector or sparse_vector field; several vector fields per index",
+   "reason": "The searched dense_vector field; an index can have several vector fields. A sparse field is refused.",
    "calls": {
     "python": "`field=\"<vector field>\"`",
     "typescript": "`field: \"<vector field>\"`",
@@ -2569,7 +2569,7 @@
    },
    "reference": "https://github.com/elastic/elasticsearch/blob/v9.5.6/server/src/main/java/org/elasticsearch/index/mapper/vectors/DenseVectorFieldMapper.java",
    "test": "ElasticsearchCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "the searched dense_vector or sparse_vector field; several vector fields per index"
+   "notes": "The searched dense_vector field; an index can have several vector fields. A sparse field is refused."
   },
   {
    "construct": "DistanceMatrix.sampleSize",
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: query_vector (bit vectors as arrays of signed bytes; Elasticsearch 9 reads a string vector in a document as base64); sparse_vector: a sparse_vector query with query_vector ...",
+   "reason": "The vector leg takes vector, or sparse_vector on a sparse field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses id, text, multi_vector and image.",
    "calls": {
     "python": "`\"query_vector\": <vector>`",
     "typescript": "`query_vector: <vector>`",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://github.com/elastic/elasticsearch/blob/v9.5.6/rest-api-spec/src/main/resources/rest-api-spec/api/search.json; https://github.com/elastic/elasticsearch/blob/v9.5.6/x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/search/SparseVectorQueryBuilder.java",
    "test": "ElasticsearchGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: query_vector (bit vectors as arrays of signed bytes; Elasticsearch 9 reads a string vector in a document as base64); sparse_vector: a sparse_vector query with query_vector; id: the stored vector (runtime); text and image: unsupported (no models); multi_vector: unsupported"
+   "notes": "The vector leg takes vector, or sparse_vector on a sparse field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses id, text, multi_vector and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: query_vector (bit vectors as arrays of signed bytes; Elasticsearch 9 reads a string vector in a document as base64); sparse_vector: a sparse_vector query with query_vector ...",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
-    "python": "`\"query_vector\": <vector>`",
-    "typescript": "`query_vector: <vector>`",
-    "java": "`\"query_vector\", <vector>`"
+    "python": "`\"query\": <text>`",
+    "typescript": "`query: <text>`",
+    "java": "`\"query\", <text>`"
    },
-   "reference": "https://github.com/elastic/elasticsearch/blob/v9.5.6/rest-api-spec/src/main/resources/rest-api-spec/api/search.json; https://github.com/elastic/elasticsearch/blob/v9.5.6/x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/search/SparseVectorQueryBuilder.java",
+   "reference": "https://github.com/elastic/elasticsearch/blob/v9.5.6/rest-api-spec/src/main/resources/rest-api-spec/api/search.json",
    "test": "ElasticsearchGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: query_vector (bit vectors as arrays of signed bytes; Elasticsearch 9 reads a string vector in a document as base64); sparse_vector: a sparse_vector query with query_vector; id: the stored vector (runtime); text and image: unsupported (no models); multi_vector: unsupported"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",
@@ -5196,7 +5196,7 @@
    "rule": "RecommendSearch",
    "status": "native",
    "pending": "none",
-   "reason": "the searched dense_vector or sparse_vector field; several vector fields per index",
+   "reason": "The searched dense_vector field; an index can have several vector fields. A sparse field is refused.",
    "calls": {
     "python": "`\"field\": \"<vector field>\"`",
     "typescript": "`field: \"<vector field>\"`",
@@ -5204,7 +5204,7 @@
    },
    "reference": "https://github.com/elastic/elasticsearch/blob/v9.5.6/server/src/main/java/org/elasticsearch/index/mapper/vectors/DenseVectorFieldMapper.java",
    "test": "ElasticsearchCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "the searched dense_vector or sparse_vector field; several vector fields per index"
+   "notes": "The searched dense_vector field; an index can have several vector fields. A sparse field is refused."
   },
   {
    "construct": "RecommendSearch.offset",
@@ -5553,7 +5553,7 @@
    "rule": "RecommendSearch",
    "status": "native",
    "pending": "none",
-   "reason": "candidates: num_candidates (at least k, at most 10000); oversampling: rescore_vector.oversample; timeout: the search timeout ...",
+   "reason": "candidates sets num_candidates (k to 10000), oversampling sets rescore_vector.oversample. timeout, exhaustive and filter-strategy have no effect. probes, scan-budget and target-recall are refused.",
    "calls": {
     "python": "`\"num_candidates\": <candidates>`",
     "typescript": "`num_candidates: <candidates>`",
@@ -5561,7 +5561,7 @@
    },
    "reference": "https://github.com/elastic/elasticsearch/blob/v9.5.6/rest-api-spec/src/main/resources/rest-api-spec/api/search.json; https://github.com/elastic/elasticsearch/blob/v9.5.6/server/src/main/java/org/elasticsearch/index/mapper/vectors/DenseVectorFieldMapper.java",
    "test": "ElasticsearchCoverageTest#generatesConstructsOutsideTheRunnableSample",
-   "notes": "candidates: num_candidates (at least k, at most 10000); oversampling: rescore_vector.oversample; timeout: the search timeout; filter-strategy post_filter: post_filter, pre_filter and exhaustive: exact script_score search; probes and scan-budget: unsupported (IVF is enterprise); target-recall: unsupported (manifest absent)"
+   "notes": "candidates sets num_candidates (k to 10000), oversampling sets rescore_vector.oversample. timeout, exhaustive and filter-strategy have no effect. probes, scan-budget and target-recall are refused."
   },
   {
    "construct": "RecommendSearch.output",

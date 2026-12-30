@@ -7,9 +7,10 @@ Usage (from the repository root, with the Python that creates the venv):
       [--toolchain-wheel <vecdsl_toolchain-...whl>] [--venv <folder>]
 
 A new venv; then, with no JAVA_HOME, no VECDSL_CLI_JAR and every PATH folder that holds a `java` removed:
-`pip install --find-links <dist> "vecdsl[duckdb]"` plus the toolchain wheel, an assertion that no `java` can be found
-from the venv, and the tutorial of vdbc-python/core/README.md (its first Python block) run as written, from the
-repository root. Without --toolchain-wheel it runs the JDK case instead (java from the PATH, the jar from
+`pip install` of the core with its duckdb extra, the DuckDB driver and the toolchain wheel, an assertion that no `java`
+can be found from the venv, and the tutorial of vdbc-python/core/README.md (its first Python block) run as written, from
+the repository root. Each wheel is named by its file, because pip may take a published package of the same version from
+PyPI instead. Without --toolchain-wheel it runs the JDK case instead (java from the PATH, the jar from
 VECDSL_CLI_JAR) and says so. Exit 0 when the tutorial printed hits."""
 
 from __future__ import annotations
@@ -49,6 +50,14 @@ def tutorial() -> str:
     return match.group(1)
 
 
+def built(dist: Path, name: str) -> Path:
+    """The wheel of the project in the folder; exactly one, so that the test installs what was just built."""
+    wheels = sorted(dist.resolve().glob(f"{name}-*.whl"))
+    if len(wheels) != 1:
+        raise SystemExit(f"{len(wheels)} wheels of {name} in {dist}, expected 1")
+    return wheels[0]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dist", type=Path, required=True)
@@ -72,7 +81,8 @@ def main() -> int:
             raise SystemExit("the JDK case needs VECDSL_CLI_JAR")
         env["VECDSL_CLI_JAR"] = os.environ["VECDSL_CLI_JAR"]
         print("JDK case: no toolchain wheel; java from the PATH, the jar from VECDSL_CLI_JAR")
-    install = [str(python), "-m", "pip", "install", "-q", "--find-links", str(args.dist.resolve()), "vecdsl[duckdb]"]
+    install = [str(python), "-m", "pip", "install", "-q", f"{built(args.dist, 'vecdsl')}[duckdb]",
+               str(built(args.dist, "vecdsl_driver_duckdb"))]
     if args.toolchain_wheel is not None:
         install.append(str(args.toolchain_wheel.resolve()))
     subprocess.run(install, check=True, env=env)

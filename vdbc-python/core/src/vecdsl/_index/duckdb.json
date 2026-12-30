@@ -1,7 +1,7 @@
 {
  "vendor": "duckdb",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/duckdb/COVERAGE.md",
- "sourceSha256": "1f17456e29983f7f6a63af008fb309aa8050557371aca4ac7bfac7c0d709170d",
+ "sourceSha256": "388be70d74325014c49ce857d90db6907c55d8c2893abf737ebc01815124febb",
  "rows": 456,
  "constructs": [
   {
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: a bound JSON parameter cast to FLOAT[dim]; id: the stored vector (scalar subquery, exact scan); sparse_vector, text, image, multi_vector: unsupported",
+   "reason": "The vector leg takes vector or id; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, sparse_vector, multi_vector and image.",
    "calls": {
     "python": "$n::JSON::FLOAT[dim] or (SELECT stored vector)",
     "typescript": "$n::JSON::FLOAT[dim] or (SELECT stored vector)",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://duckdb.org/docs/2.0/sql/data_types/array.html (FLOAT[n]; array_cosine_distance, array_distance, array_negative_inner_product)",
    "test": "DuckdbGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: a bound JSON parameter cast to FLOAT[dim]; id: the stored vector (scalar subquery, exact scan); sparse_vector, text, image, multi_vector: unsupported"
+   "notes": "The vector leg takes vector or id; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, sparse_vector, multi_vector and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: a bound JSON parameter cast to FLOAT[dim]; id: the stored vector (scalar subquery, exact scan); sparse_vector, text, image, multi_vector: unsupported",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
-    "python": "$n::JSON::FLOAT[dim] or (SELECT stored vector)",
-    "typescript": "$n::JSON::FLOAT[dim] or (SELECT stored vector)",
-    "java": "$n::JSON::FLOAT[dim] or (SELECT stored vector)"
+    "python": "`match_bm25(key, $n)`",
+    "typescript": "`match_bm25(key, $n)`",
+    "java": "`match_bm25(key, $n)`"
    },
-   "reference": "https://duckdb.org/docs/2.0/sql/data_types/array.html (FLOAT[n]; array_cosine_distance, array_distance, array_negative_inner_product)",
+   "reference": "https://duckdb.org/docs/2.0/core_extensions/full_text_search.html",
    "test": "DuckdbGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: a bound JSON parameter cast to FLOAT[dim]; id: the stored vector (scalar subquery, exact scan); sparse_vector, text, image, multi_vector: unsupported"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",
@@ -5553,7 +5553,7 @@
    "rule": "RecommendSearch",
    "status": "native",
    "pending": "none",
-   "reason": "candidates: SET hnsw_ef_search (at least limit + offset), RESET after the statement (DuckDB has no SET LOCAL) ...",
+   "reason": "candidates and filter-strategy post_filter are used. exhaustive has no effect; timeout, oversampling and rescore are listed as ignored. probes, scan-budget, target-recall and iterative are refused.",
    "calls": {
     "python": "settings= (SET hnsw_ef_search, hnsw_prefilter) or docstring note",
     "typescript": "settings= (SET hnsw_ef_search, hnsw_prefilter) or docstring note",
@@ -5561,7 +5561,7 @@
    },
    "reference": "https://duckdb.org/docs/2.0/core_extensions/vss.html (hnsw_ef_search); https://github.com/duckdb/duckdb-vss/tree/3685131eac/README.md (Pre-filtered searches, hnsw_prefilter on by default since 2026-09-03)",
    "test": "DuckdbCoverageTest#generatesEveryOptionOnItsStatementClass",
-   "notes": "candidates: SET hnsw_ef_search (at least limit + offset), RESET after the statement (DuckDB has no SET LOCAL); filter-strategy pre_filter and auto: hnsw_prefilter (the default), post_filter: hnsw_prefilter false, iterative: unsupported; exhaustive: exact scan; probes, scan-budget: unsupported (HNSW only); timeout, oversampling, rescore: listed as ignored; target-recall: unsupported"
+   "notes": "candidates and filter-strategy post_filter are used. exhaustive has no effect; timeout, oversampling and rescore are listed as ignored. probes, scan-budget, target-recall and iterative are refused."
   },
   {
    "construct": "RecommendSearch.output",

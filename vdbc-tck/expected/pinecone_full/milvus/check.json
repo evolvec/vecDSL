@@ -5,9 +5,9 @@
   "status": 0,
   "errors": [],
   "warnings": [
-    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: as an object; a text_embedding function inside a collection: native (provider and model-id)", "line": 51, "column": 23},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: create embedding-model is refused, Milvus has no model objects. A text_embedding function takes its provider and model-id from such a model, so a program that uses one stops at this statement.", "line": 51, "column": 23},
     {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: as an object; rankers are per search (rrf, weighted, decay)", "line": 53, "column": 23},
-    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: as an object; a text_embedding function inside a collection: native (provider and model-id)", "line": 55, "column": 26},
+    {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: create embedding-model is refused, Milvus has no model objects. A text_embedding function takes its provider and model-id from such a model, so a program that uses one stops at this statement.", "line": 55, "column": 26},
     {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus adds and drops fields but cannot rename them", "line": 80, "column": 27},
     {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus BM25 has no fuzzy matching", "line": 165, "column": 81},
     {"severity": "warning", "code": "vecdsl.coverage.unsupported", "message": "unsupported on milvus: Milvus BM25 has no fuzzy matching", "line": 167, "column": 76},
