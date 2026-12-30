@@ -83,6 +83,7 @@ vdbc-typescript/tag/build/
 
 # Built by coverage-site/tools/build_site.py and by the ci/ scripts
 coverage-site/site/
+coverage-site/code/
 ci/.work/
 
 # Written by the tests and the Eclipse builder

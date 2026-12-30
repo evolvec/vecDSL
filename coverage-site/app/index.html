@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vecDSL Capability Matrix</title>
+<meta name="description" content="What each of the vector databases of vecDSL supports, for every construct of the domain-specific language.">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="app">
+{{glyphs}}
+<header class="top">
+<button class="menu" type="button" aria-expanded="false" aria-controls="side">Filters</button>
+<a class="brand" href="index.html">vecDSL<span>Capability Matrix</span></a>
+<nav><button class="ver" type="button" title="Versions, and what changed">{{version}}</button><a href="{{repository}}#readme">Documentation</a><a href="{{repository}}">GitHub</a></nav>
+</header>
+<aside class="side" id="side" aria-label="Filters"></aside>
+<main>
+<h1 class="unseen">vecDSL Capability Matrix</h1>
+<div class="bar" role="toolbar" aria-label="View"></div>
+<div class="legend">
+<span><svg aria-hidden="true"><use href="#g-native"/></svg> native</span>
+<span><svg aria-hidden="true"><use href="#g-concealed"/></svg> concealed, composed from other calls</span>
+<span><svg aria-hidden="true"><use href="#g-unsupported"/></svg> unsupported, refused before execution</span>
+<span><svg aria-hidden="true"><use href="#g-na"/></svg> not applicable</span>
+<span><svg aria-hidden="true"><use href="#g-pending"/></svg> supported by the engine, not generated yet</span>
+<span><b class="plus">+</b> a part not generated yet</span>
+</div>
+<div class="grid-wrap"></div>
+<noscript>
+<div class="content">
+<p>The matrix needs JavaScript. The page of each engine has the same data as a plain table; the
+<a href="about.html">About</a> page explains the statuses.</p>
+{{engines}}
+</div>
+</noscript>
+</main>
+<aside class="panel" tabindex="-1" aria-label="Details"></aside>
+<script type="application/json" id="matrix">{{matrix}}</script>
+<script src="site.js"></script>
+</body>
+</html>

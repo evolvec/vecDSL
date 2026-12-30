@@ -1,0 +1,184 @@
+// One short statement for each clause that few of the samples write. The Capability Matrix shows them as code examples.
+script clauses
+version "1.0"
+description "Short statements for single clauses of the language"
+
+param q : vector = [0.9, 0.1, 0.0, 0.1]
+param words : text = "vector database"
+
+createBooks: create collection books {
+    primary id
+    field id type int
+    field title type varchar max-length 256 full-text
+    field category type varchar max-length 64
+    field price type float
+    vector-field embedding type float_vector dim 4 metric cosine {
+        vector-index embeddingIndex family hnsw
+    }
+}
+
+createShelves: create collection shelves {
+    primary id
+    field id type int
+    field title type varchar max-length 256 full-text
+    vector-field shelfVector type float_vector dim 4 metric cosine
+    tenant north
+}
+
+createOrders: create collection orders {
+    primary id
+    field id type int
+    field item type varchar max-length 256 full-text
+    vector-field orderVector type float_vector dim 4 metric cosine
+    partition hot
+}
+
+createCluster: create cluster main {
+    collection notes {
+        primary id
+        field id type int
+        vector-field noteVector type float_vector dim 4 metric cosine
+    }
+}
+
+upsertBatch: upsert into books from "file://books.jsonl" batch 100
+upsertRecords: upsert into books from "file://books.jsonl" records 1000
+upsertConsistency: upsert into books values [ { id: 1, title: "Graphs", embedding: [0.1, 0.2, 0.3, 0.4] } ] consistency quorum
+upsertTenant: upsert into shelves values [ { id: 1, title: "Graphs", shelfVector: [0.1, 0.2, 0.3, 0.4] } ] tenant north
+upsertPartition: upsert into orders values [ { id: 1, item: "ink", orderVector: [0.1, 0.2, 0.3, 0.4] } ] partition hot
+importConflict: bulk-import into books from "file://books.jsonl" format json on-conflict replace
+importIgnore: bulk-import into books from "file://books.jsonl" format json on-conflict ignore
+importParallel: bulk-import into books from "file://books.jsonl" format json parallel 2
+importBatch: bulk-import into books from "file://books.jsonl" format json batch 500
+importAsync: bulk-import into books from "file://books.jsonl" format json async
+importTenant: bulk-import into shelves from "file://shelves.jsonl" format json tenant north
+importNamespace: bulk-import into books from "file://books.jsonl" format json namespace "team"
+updateWhere: update books set { category: "archive" } where price lt 10
+updateConsistency: update books set { price: 12.5 } ids [1] consistency all
+updateNamespace: update books set { price: 12.5 } ids [1] namespace "team"
+updateTenant: update shelves set { title: "Trees" } ids [1] tenant north
+deleteConsistency: delete from books ids [1] consistency all
+deleteNamespace: delete from books ids [1] namespace "team"
+
+backupCollection: snapshot books as "books-1" scope collection
+backupIncremental: snapshot books as "books-2" incremental
+backupLocation: snapshot books as "books-3" location "backups"
+restoreCollection: restore books from "books-1" scope collection
+restoreLocation: restore books from "books-3" location "backups"
+restoreAsync: restore books from "books-1" async
+dropBackup: drop-snapshot "books-3" location "backups"
+rebuildOnline: rebuild-index embeddingIndex concurrently
+compactAsync: compact books async
+
+countExact: count in books exact
+countStrong: count in books consistency strong
+countEventual: count in books consistency eventual
+getStrong: get from books ids [1] consistency strong output [title]
+getVectors: get from books ids [1] with-vectors output [title]
+scrollStrong: scroll in books limit 10 consistency strong output [title]
+scrollEventual: scroll in books limit 10 consistency eventual output [title]
+scrollVectors: scroll in books limit 10 with-vectors output [title]
+scrollNamespace: scroll in books limit 10 namespace "team" output [title]
+scrollTenant: scroll in shelves limit 10 tenant north output [title]
+sampleWhere: sample in books size 5 output [title] where category eq "books"
+sampleStrong: sample in books size 5 consistency strong output [title]
+sampleEventual: sample in books size 5 consistency eventual output [title]
+sampleNamespace: sample in books size 5 namespace "team" output [title]
+sampleTenant: sample in shelves size 5 tenant north output [title]
+matrixWhere: distance-matrix in books using embedding sample 10 limit 3 where category eq "books"
+matrixStrong: distance-matrix in books using embedding sample 10 limit 3 consistency strong
+matrixEventual: distance-matrix in books using embedding sample 10 limit 3 consistency eventual
+matrixNamespace: distance-matrix in books using embedding sample 10 limit 3 namespace "team"
+matrixTenant: distance-matrix in shelves using shelfVector sample 10 limit 3 tenant north
+
+nearStrong: vector-search in books top 3 query vector $q using embedding consistency strong output [title]
+nearEventual: vector-search in books top 3 query vector $q using embedding consistency eventual output [title]
+nearWithout: vector-search in books top 3 query vector $q using embedding exclude [price] output *
+nearNamespace: vector-search in books top 3 query vector $q using embedding namespace "team" output [title]
+nearMetric: vector-search in books top 3 query vector $q using embedding metric cosine output [title]
+
+wordsWhere: search in books top 3 query text $words fields [title] output [title] where category eq "books"
+wordsStrong: search in books top 3 query text $words fields [title] consistency strong output [title]
+wordsEventual: search in books top 3 query text $words fields [title] consistency eventual output [title]
+wordsNative: search in books top 3 query text $words fields [title] score native output [title]
+wordsBounds: search in books top 3 query text $words fields [title] bounds min 0.1 output [title]
+wordsOffset: search in books top 3 query text $words fields [title] offset 3 output [title]
+wordsVectors: search in books top 3 query text $words fields [title] with-vectors output [title]
+wordsWithout: search in books top 3 query text $words fields [title] exclude [price] output *
+wordsTimeout: search in books top 3 query text $words fields [title] params { timeout 500 } output [title]
+wordsCandidates: search in books top 3 query text $words fields [title] params { candidates 50 } output [title]
+wordsMatch: search in books top 3 query text $words text-query match fields [title] output [title]
+wordsPhrase: search in books top 3 query text $words text-query phrase fields [title] output [title]
+wordsNamespace: search in books top 3 query text $words fields [title] namespace "team" output [title]
+wordsTenant: search in shelves top 3 query text $words fields [title] tenant north output [title]
+wordsPartition: search in orders top 3 query text $words fields [item] partitions [hot] output [item]
+
+hybridInput: hybrid-search in books top 3 query text $words fusion rrf {
+    vector { query vector $q using embedding }
+    keyword { fields [title] }
+} output [title]
+hybridVector: hybrid-search in books top 3 query vector $q fusion rrf {
+    vector { using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridWhere: hybrid-search in books top 3 fusion rrf {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title] where category eq "books"
+hybridStrong: hybrid-search in books top 3 fusion rrf consistency strong {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridEventual: hybrid-search in books top 3 fusion rrf consistency eventual {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridNative: hybrid-search in books top 3 fusion rrf score native {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridBounds: hybrid-search in books top 3 fusion rrf bounds min 0.01 {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridAlpha: hybrid-search in books top 3 fusion weighted alpha 0.7 {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridOffset: hybrid-search in books top 3 fusion rrf offset 3 {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridVectors: hybrid-search in books top 3 fusion rrf with-vectors {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridWithout: hybrid-search in books top 3 fusion rrf exclude [price] {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output *
+hybridParams: hybrid-search in books top 3 fusion rrf params { candidates 50 } {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridNamespace: hybrid-search in books top 3 fusion rrf namespace "team" {
+    vector { query vector $q using embedding }
+    keyword { query text $words fields [title] }
+} output [title]
+hybridTenant: hybrid-search in shelves top 3 fusion rrf tenant north {
+    vector { query vector $q using shelfVector }
+    keyword { query text $words fields [title] }
+} output [title]
+
+likeWhere: recommend in books top 3 positive [1] using embedding output [title] where category eq "books"
+likeLookup: recommend in books top 3 positive [1] lookup-in shelves using embedding output [title]
+likeStrong: recommend in books top 3 positive [1] using embedding consistency strong output [title]
+likeEventual: recommend in books top 3 positive [1] using embedding consistency eventual output [title]
+likeNative: recommend in books top 3 positive [1] using embedding score native output [title]
+likeBounds: recommend in books top 3 positive [1] using embedding bounds min 0.2 output [title]
+likeOffset: recommend in books top 3 positive [1] using embedding offset 3 output [title]
+likeVectors: recommend in books top 3 positive [1] using embedding with-vectors output [title]
+likeWithout: recommend in books top 3 positive [1] using embedding exclude [price] output *
+likeParams: recommend in books top 3 positive [1] using embedding params { candidates 50 } output [title]
+likeNamespace: recommend in books top 3 positive [1] using embedding namespace "team" output [title]
+likeTenant: recommend in shelves top 3 positive [1] using shelfVector tenant north output [title]

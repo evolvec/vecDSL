@@ -32,7 +32,8 @@ from the repository.
 ## Steps
 
 1. **Release pull request** (`release/v<x.y.z>`): the version numbers, `spec/CHANGELOG.md`,
-   `vscode-vecdsl/CHANGELOG.md` and the release notes draft (`docs/releases/v<x.y.z>.md`). It passes the review gate.
+   `vscode-vecdsl/CHANGELOG.md` and the release notes draft (`docs/releases/v<x.y.z>.md`), and the matrix of the release for the
+   Capability Matrix (`python coverage-site/tools/build_site.py --snapshot v<x.y.z>`). It passes the review gate.
    Merge with rebase.
 2. **Tag** the merged commit with an annotated, signed tag (`v2.1.0` stands for the version of step 1):
 
