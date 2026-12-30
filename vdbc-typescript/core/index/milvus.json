@@ -1,7 +1,7 @@
 {
  "vendor": "milvus",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/milvus/COVERAGE.md",
- "sourceSha256": "162033764ef91129188311b195b0d52d034a4d07d4a9617d29044dd47e436f30",
+ "sourceSha256": "440efce97ca4b6fe2cf8dd1b2d73e307ae5d1004a2d69f2109070593e810dd00",
  "rows": 456,
  "constructs": [
   {
@@ -793,7 +793,7 @@
    "rule": "EmbeddingModel",
    "status": "unsupported",
    "pending": "none",
-   "reason": "as an object; a text_embedding function inside a collection: native (provider and model-id)",
+   "reason": "create embedding-model is refused, Milvus has no model objects. A text_embedding function takes its provider and model-id from such a model, so a program that uses one stops at this statement.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -801,7 +801,7 @@
    },
    "reference": "https://github.com/milvus-io/milvus-proto/blob/v3.0.4/proto/schema.proto; https://github.com/milvus-io/milvus/blob/v3.0.4/configs/milvus.yaml",
    "test": "MilvusCoverageTest#unsupportedConstructsRaiseTheirReason",
-   "notes": "as an object; a text_embedding function inside a collection: native (provider and model-id)"
+   "notes": "create embedding-model is refused, Milvus has no model objects. A text_embedding function takes its provider and model-id from such a model, so a program that uses one stops at this statement."
   },
   {
    "construct": "Concept FieldLimit",
@@ -810,7 +810,7 @@
    "rule": "FieldLimit",
    "status": "native",
    "pending": "none",
-   "reason": "array_len is max_capacity, max_size is max_length, in bytes (note 21); vector_dim: unsupported (dim is fixed); the validator allows it only in a nested create, so no runnable fragment yet",
+   "reason": "Written in a field declaration: array_len is max_capacity, max_size is max_length in bytes (note 21). vector_dim has no effect, because the dim of a vector field is fixed.",
    "calls": {
     "python": "`alter_collection_field(field_params={max_capacity | max_length})` (`rt.alter_field`)",
     "typescript": "`alterCollectionFieldProperties`",
@@ -818,7 +818,7 @@
    },
    "reference": "https://github.com/milvus-io/milvus/blob/v3.0.4/internal/proxy/ddl/task.go; https://github.com/milvus-io/pymilvus/blob/v3.0.2/pymilvus/milvus_client/milvus_client.py",
    "test": "MilvusCoverageTest#everyClassHasAMilvusMapping",
-   "notes": "array_len is max_capacity, max_size is max_length, in bytes (note 21); vector_dim: unsupported (dim is fixed); the validator allows it only in a nested create, so no runnable fragment yet"
+   "notes": "Written in a field declaration: array_len is max_capacity, max_size is max_length in bytes (note 21). vector_dim has no effect, because the dim of a vector field is fixed."
   },
   {
    "construct": "Concept FileResource",
@@ -844,7 +844,7 @@
    "rule": "Function",
    "status": "native",
    "pending": "none",
-   "reason": "bm25, text_embedding; sparse_encoding, rerank and custom: unsupported as collection functions",
+   "reason": "bm25 and text_embedding are generated. A text_embedding function needs a model, and create embedding-model is refused: the program stops there. sparse_encoding, rerank and custom are refused.",
    "calls": {
     "python": "`add_collection_function`",
     "typescript": "`addCollectionFunction`",
@@ -852,7 +852,7 @@
    },
    "reference": "https://github.com/milvus-io/milvus-proto/blob/v3.0.4/proto/milvus.proto; https://github.com/milvus-io/pymilvus/blob/v3.0.2/pymilvus/milvus_client/milvus_client.py",
    "test": "MilvusGeneratorTest#generatesEveryHostLanguageForStandalone",
-   "notes": "bm25, text_embedding; sparse_encoding, rerank and custom: unsupported as collection functions"
+   "notes": "bm25 and text_embedding are generated. A text_embedding function needs a model, and create embedding-model is refused: the program stops there. sparse_encoding, rerank and custom are refused."
   },
   {
    "construct": "Concept GenerativeModel",
@@ -1694,7 +1694,7 @@
    "rule": "BulkImport",
    "status": "native",
    "pending": "none",
-   "reason": "json, parquet, numpy, csv (the server reads the extension); lance, iceberg, vortex: unsupported",
+   "reason": "A server import takes json, parquet, numpy and csv. A file:// import takes json, and parquet in Python. Other formats are refused, by the generator or when the program reads the file.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -1702,7 +1702,7 @@
    },
    "reference": "https://github.com/milvus-io/milvus/blob/v3.0.4/internal/util/importutilv2/util.go",
    "test": "MilvusCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "json, parquet, numpy, csv (the server reads the extension); lance, iceberg, vortex: unsupported"
+   "notes": "A server import takes json, parquet, numpy and csv. A file:// import takes json, and parquet in Python. Other formats are refused, by the generator or when the program reads the file."
   },
   {
    "construct": "BulkImport.batchSize",
@@ -2612,7 +2612,7 @@
    "rule": "DistanceMatrix",
    "status": "concealed",
    "pending": "none",
-   "reason": "a partition named by the key, or a filter and default on the partition key field",
+   "reason": "With a partition-key field the rows are filtered by its value. Without one the clause has no effect: the matrix is computed over all partitions.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -2620,7 +2620,7 @@
    },
    "reference": "https://github.com/milvus-io/milvus/blob/v3.0.4/internal/proxy/util.go",
    "test": "MilvusCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "a partition named by the key, or a filter and default on the partition key field"
+   "notes": "With a partition-key field the rows are filtered by its value. Without one the clause has no effect: the matrix is computed over all partitions."
   },
   {
    "construct": "DistanceMatrix.tenant",
@@ -2629,7 +2629,7 @@
    "rule": "DistanceMatrix",
    "status": "concealed",
    "pending": "none",
-   "reason": "a partition named after the tenant, or a filter and default on the partition key field",
+   "reason": "With a partition-key field the rows are filtered by its value. Without one the clause has no effect: the matrix is computed over all partitions.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -2637,7 +2637,7 @@
    },
    "reference": "https://github.com/milvus-io/milvus/blob/v3.0.4/internal/proxy/util.go",
    "test": "MilvusCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "a partition named after the tenant, or a filter and default on the partition key field"
+   "notes": "With a partition-key field the rows are filtered by its value. Without one the clause has no effect: the matrix is computed over all partitions."
   },
   {
    "construct": "DistanceMatrix.partitions",
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "shared input of the legs",
+   "reason": "The vector leg takes vector, id, sparse_vector, or text on the output of a bm25 function; the keyword leg takes text. A leg without input takes the shared one. The rest is refused.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://github.com/milvus-io/milvus-proto/blob/v3.0.4/proto/milvus.proto",
    "test": "MilvusGeneratorTest#generatesEveryHostLanguageForStandalone",
-   "notes": "shared input of the legs"
+   "notes": "The vector leg takes vector, id, sparse_vector, or text on the output of a bm25 function; the keyword leg takes text. A leg without input takes the shared one. The rest is refused."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -3581,7 +3581,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "rrf: RRFRanker; weighted and relative_score: WeightedRanker (norm_score for relative_score, which normalizes by the arctangent: reported as concealed, MAPPING.md note 20)",
+   "reason": "rrf: RRFRanker. weighted and relative_score: WeightedRanker; relative_score is refused in Java. It normalizes by the arctangent and is reported as concealed (MAPPING.md note 20).",
    "calls": {
     "python": "",
     "typescript": "",
@@ -3589,7 +3589,7 @@
    },
    "reference": "https://milvus.io/docs/single-vector-search.md",
    "test": "MilvusGeneratorTest#generatesEveryHostLanguageForStandalone",
-   "notes": "rrf: RRFRanker; weighted and relative_score: WeightedRanker (norm_score for relative_score, which normalizes by the arctangent: reported as concealed, MAPPING.md note 20)"
+   "notes": "rrf: RRFRanker. weighted and relative_score: WeightedRanker; relative_score is refused in Java. It normalizes by the arctangent and is reported as concealed (MAPPING.md note 20)."
   },
   {
    "construct": "HybridSearch.fusionConstant",
@@ -4805,7 +4805,7 @@
    "rule": "KeywordSearch",
    "status": "concealed",
    "pending": "none",
-   "reason": "candidates: ef, search_list or itopk_size; probes: nprobe; timeout; target-recall: unsupported (capability manifest: absent) ...",
+   "reason": "timeout works in Python and TypeScript. target-recall and exhaustive are refused; candidates, probes, scan-budget, oversampling, rescore and filter-strategy are listed as ignored.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -4813,7 +4813,7 @@
    },
    "reference": "https://milvus.io/docs/single-vector-search.md",
    "test": "MilvusGeneratorTest#generatesEveryHostLanguageForStandalone",
-   "notes": "candidates: ef, search_list or itopk_size; probes: nprobe; timeout; target-recall: unsupported (capability manifest: absent); scan-budget, oversampling, rescore, filter-strategy, exhaustive: listed as ignored"
+   "notes": "timeout works in Python and TypeScript. target-recall and exhaustive are refused; candidates, probes, scan-budget, oversampling, rescore and filter-strategy are listed as ignored."
   },
   {
    "construct": "KeywordSearch.output",
@@ -5553,7 +5553,7 @@
    "rule": "RecommendSearch",
    "status": "concealed",
    "pending": "none",
-   "reason": "candidates: ef, search_list or itopk_size; probes: nprobe; timeout; target-recall: unsupported (capability manifest: absent) ...",
+   "reason": "candidates, probes and timeout are used, timeout not in Java. exhaustive needs a flat index, target-recall is refused. scan-budget, oversampling, rescore and filter-strategy are listed as ignored.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -5561,7 +5561,7 @@
    },
    "reference": "https://milvus.io/docs/single-vector-search.md",
    "test": "MilvusGeneratorTest#generatesEveryHostLanguageForStandalone",
-   "notes": "candidates: ef, search_list or itopk_size; probes: nprobe; timeout; target-recall: unsupported (capability manifest: absent); scan-budget, oversampling, rescore, filter-strategy, exhaustive: listed as ignored"
+   "notes": "candidates, probes and timeout are used, timeout not in Java. exhaustive needs a flat index, target-recall is refused. scan-budget, oversampling, rescore and filter-strategy are listed as ignored."
   },
   {
    "construct": "RecommendSearch.output",
@@ -7678,7 +7678,7 @@
    "rule": "VectorSearch",
    "status": "concealed",
    "pending": "none",
-   "reason": "candidates: ef, search_list or itopk_size; probes: nprobe; timeout; target-recall: unsupported (capability manifest: absent) ...",
+   "reason": "candidates, probes and timeout are used, timeout not in Java. exhaustive needs a flat index, target-recall is refused. scan-budget, oversampling, rescore and filter-strategy are listed as ignored.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -7686,7 +7686,7 @@
    },
    "reference": "https://milvus.io/docs/single-vector-search.md",
    "test": "MilvusGeneratorTest#generatesEveryHostLanguageForStandalone",
-   "notes": "candidates: ef, search_list or itopk_size; probes: nprobe; timeout; target-recall: unsupported (capability manifest: absent); scan-budget, oversampling, rescore, filter-strategy, exhaustive: listed as ignored"
+   "notes": "candidates, probes and timeout are used, timeout not in Java. exhaustive needs a flat index, target-recall is refused. scan-budget, oversampling, rescore and filter-strategy are listed as ignored."
   },
   {
    "construct": "VectorSearch.prefetches",

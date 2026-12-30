@@ -267,6 +267,11 @@ PARAMS = row("native", ref=VECTORS, test=FULL,
 OFFSET = row("native", ref=cmd("ft.search"), test=FULL, notes="KNN k is limit + offset, LIMIT offset limit")
 TOPK = row("native", ref=cmd("ft.search"), test=DEMO, notes="KNN k and LIMIT")
 INPUT = row("native", ref=VECTORS, test=DEMO, notes="vector: a blob parameter; id: the stored vector read with JSON.MGET first; text and image: unsupported (no models); sparse_vector and multi_vector: unsupported")
+KEYWORD_INPUT = row("native", ref=CLASSES["Method KeywordSearch"]["ref"], test=DEMO,
+                    notes="Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.")
+HYBRID_INPUT = row("native", ref=VECTORS, test=DEMO,
+                   notes="The vector leg takes vector or id; the keyword leg takes text. A leg without input takes the shared one. "
+                         "The vector leg refuses text, sparse_vector, multi_vector and image.")
 GROUP = row("concealed", ref=cmd("ft.search") + "; " + PGV, test=SHAPES,
             notes="every match grouped in the runtime by the field's value, groups in the order of their best hit, limit and offset counting groups; rows {group, hits}; "
                   "FT.AGGREGATE TOLIST returns the members unordered (MAPPING note 39); with cursor, sort or mmr: unsupported")
@@ -360,7 +365,8 @@ OVERRIDES = {
                 "partitions": row("concealed", "`slices={\"vecdsl_partition\": [...]}`", "`slices: { vecdsl_partition: [...] }`",
                                   "`\"slices\", args(\"vecdsl_partition\", list(...))`", cmd("json.mget") + "; " + JSONDOC, FULL,
                                   "the runtime keeps the documents of the ids whose partition attribute is one of the partitions")},
-    "HybridSearch": {"fusion": row("native", ref=HYBRID + "; " + NORM, test=DEMO, notes="rrf on the server (one keyword and one vector leg); weighted and relative_score fused in the runtime as D3 defines them"),
+    "HybridSearch": {"input": HYBRID_INPUT,
+                     "fusion": row("native", ref=HYBRID + "; " + NORM, test=DEMO, notes="rrf on the server (one keyword and one vector leg); weighted and relative_score fused in the runtime as D3 defines them"),
                      "fusionConstant": row("native", ref=HYBRID, test=DEMO, notes="CONSTANT of COMBINE RRF (60 by default)"),
                      "alpha": row("concealed", ref=HYBRID, test=FULL, notes="weights alpha and 1 - alpha of one vector leg and one other leg, fused in the runtime"),
                      "params": row("native", ref=cmd("ft.hybrid"), test=EVERY, notes="timeout: TIMEOUT; vector settings come from each vector leg's params"),
@@ -370,7 +376,7 @@ OVERRIDES = {
                      "explain": HYBRID_EXPLAIN,
                      "legs": row("concealed", ref=HYBRID, test=DEMO, notes="vector legs (several vector fields allowed) and keyword legs; leg limits (limit + offset by default) and leg filters; a leg's filter and the search's filter both hold for the leg; bounds of a vector leg as a condition on the leg's similarity after its limit, before the fusion")},
     "Insert": {**WRITE_SCOPE, "onConflict": row("native", ref=JSONDOC + "; " + TX, test=FULL, notes="error, ignore, update and replace (replace the document)")},
-    "KeywordSearch": {**KEYWORD, "explain": KEYWORD_EXPLAIN, "params": row("concealed", ref=cmd("ft.search"), test=EVERY, notes="timeout: TIMEOUT; the vector settings are listed as ignored (a text search uses no vector index)"),
+    "KeywordSearch": {**KEYWORD, "input": KEYWORD_INPUT, "explain": KEYWORD_EXPLAIN, "params": row("concealed", ref=cmd("ft.search"), test=EVERY, notes="timeout: TIMEOUT; the vector settings are listed as ignored (a text search uses no vector index)"),
                       "scoreForm": row("concealed", ref=SCORERS, test=EVERY, notes="the BM25 score has one form")},
     "ListObjects": {"kind": row("native", ref=cmd("ft._list"), test=FULL, notes="see the method row"),
                     "scope": row("native", ref=cmd("ft._list"), test=FULL, notes="a logical-db for collections, a collection for indexes, aliases, tenants, namespaces and partitions"),

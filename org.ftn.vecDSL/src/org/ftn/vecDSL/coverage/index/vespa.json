@@ -1,7 +1,7 @@
 {
  "vendor": "vespa",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/vespa/COVERAGE.md",
- "sourceSha256": "6eb527e58835da4fe1fa30e7a669d581ddfb5cefdc19be10788003e4e098e143",
+ "sourceSha256": "bb73fc20184dea2164ce6d7805e042434e71419aaa0b9d9f7a4a60e29393670b",
  "rows": 456,
  "constructs": [
   {
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: input query(vecdsl_q); id: the stored vector read with document/v1 GET first ...",
+   "reason": "The vector leg takes vector, id, sparse_vector or multi_vector; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text and image.",
    "calls": {
     "python": "`\"input\": {\"query(vecdsl_q)\": ...}`",
     "typescript": "`input: {\"query(vecdsl_q)\": ...}`",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://docs.vespa.ai/en/reference/querying/yql.html#nearestneighbor; https://docs.vespa.ai/en/reference/api/query.html#input",
    "test": "VespaGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: input query(vecdsl_q); id: the stored vector read with document/v1 GET first; text and image: unsupported (generated programs deploy no models: an embedder is a component in services.xml whose model files must be in the application package); sparse_vector on a sparse field (a mapped query tensor), multi_vector or one vector on a multi-vector field (a mixed query tensor, max_sim), a vector of 0 and 1 on a binary field (MAPPING.md note 51)"
+   "notes": "The vector leg takes vector, id, sparse_vector or multi_vector; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: input query(vecdsl_q); id: the stored vector read with document/v1 GET first ...",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
-    "python": "`\"input\": {\"query(vecdsl_q)\": ...}`",
-    "typescript": "`input: {\"query(vecdsl_q)\": ...}`",
-    "java": "`\"input\", {\"query(vecdsl_q)\": ...}`"
+    "python": "`texts={\"p0\": ...}`",
+    "typescript": "`texts: {p0: ...}`",
+    "java": "`\"texts\", args(\"p0\", ...)`"
    },
-   "reference": "https://docs.vespa.ai/en/reference/querying/yql.html#nearestneighbor; https://docs.vespa.ai/en/reference/api/query.html#input",
+   "reference": "https://docs.vespa.ai/en/reference/querying/yql.html#userinput; https://docs.vespa.ai/en/ranking/bm25.html; https://docs.vespa.ai/en/reference/querying/yql.html#parameter-substitution",
    "test": "VespaGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: input query(vecdsl_q); id: the stored vector read with document/v1 GET first; text and image: unsupported (generated programs deploy no models: an embedder is a component in services.xml whose model files must be in the application package); no vector input applies to a keyword search"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",

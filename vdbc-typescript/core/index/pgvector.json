@@ -1,7 +1,7 @@
 {
  "vendor": "pgvector",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/pgvector/COVERAGE.md",
- "sourceSha256": "3660b5b0a9daf1c387d92bb82705d7d42ded47c10ccbe20334b2c645249121ef",
+ "sourceSha256": "d941bd171fb16116b968ffb5a946258ce5d97e2c57c5f2515080e273f454940e",
  "rows": 456,
  "constructs": [
   {
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector and sparse_vector: a bound parameter cast to the column type; id: the stored vector (scalar subquery); text and image: unsupported (no models); multi_vector: unsupported",
+   "reason": "The vector leg takes vector or id, and sparse_vector on a sparse field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, multi_vector and image.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://github.com/pgvector/pgvector/blob/v0.8.7/README.md",
    "test": "PgvectorGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector and sparse_vector: a bound parameter cast to the column type; id: the stored vector (scalar subquery); text and image: unsupported (no models); multi_vector: unsupported"
+   "notes": "The vector leg takes vector or id, and sparse_vector on a sparse field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, multi_vector and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector and sparse_vector: a bound parameter cast to the column type; id: the stored vector (scalar subquery); text and image: unsupported (no models); multi_vector: unsupported",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
     "python": "",
     "typescript": "",
     "java": ""
    },
-   "reference": "https://github.com/pgvector/pgvector/blob/v0.8.7/README.md",
+   "reference": "https://www.postgresql.org/docs/18/textsearch-controls.html (to_tsvector, plainto_tsquery, phraseto_tsquery, ts_rank)",
    "test": "PgvectorGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector and sparse_vector: a bound parameter cast to the column type; id: the stored vector (scalar subquery); text and image: unsupported (no models); multi_vector: unsupported"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",
