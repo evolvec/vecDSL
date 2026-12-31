@@ -1,7 +1,7 @@
 {
  "vendor": "mongodb",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/mongodb/COVERAGE.md",
- "sourceSha256": "0a71aaef88b18d8bebf53ce7bff8e43e8eb613904f70d3b4a86ff1db804b0f28",
+ "sourceSha256": "7e597e990a52afb7d5e48ca242e3498e63272c7ea8b80130cd317e57869a909e",
  "rows": 456,
  "constructs": [
   {
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: queryVector (written as doubles by the runtimes); id: the stored vector (runtime); text and image: unsupported (no models); sparse_vector and multi_vector: unsupported",
+   "reason": "The vector leg takes vector; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses id, text, sparse_vector, multi_vector and image.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-stage/",
    "test": "MongodbGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: queryVector (written as doubles by the runtimes); id: the stored vector (runtime); text and image: unsupported (no models); sparse_vector and multi_vector: unsupported"
+   "notes": "The vector leg takes vector; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses id, text, sparse_vector, multi_vector and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: queryVector (written as doubles by the runtimes); id: the stored vector (runtime); text and image: unsupported (no models); sparse_vector and multi_vector: unsupported",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
     "python": "",
     "typescript": "",
     "java": ""
    },
-   "reference": "https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-stage/",
+   "reference": "https://www.mongodb.com/docs/atlas/atlas-search/aggregation-stages/search/",
    "test": "MongodbGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: queryVector (written as doubles by the runtimes); id: the stored vector (runtime); text and image: unsupported (no models); sparse_vector and multi_vector: unsupported"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",
@@ -5553,7 +5553,7 @@
    "rule": "RecommendSearch",
    "status": "native",
    "pending": "none",
-   "reason": "candidates: numCandidates (at least the limit, at most 10000); exhaustive: exact true; filter-strategy pre_filter: the $vectorSearch filter, post_filter: a $match after the stage ...",
+   "reason": "candidates sets numCandidates (at least the limit, at most 10000), timeout sets maxTimeMS. All other parameters are accepted and have no effect.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -5561,7 +5561,7 @@
    },
    "reference": "https://www.mongodb.com/docs/atlas/atlas-vector-search/vector-search-stage/",
    "test": "MongodbCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "candidates: numCandidates (at least the limit, at most 10000); exhaustive: exact true; filter-strategy pre_filter: the $vectorSearch filter, post_filter: a $match after the stage; timeout: maxTimeMS of the aggregate command; probes, scan-budget, oversampling and rescore: unsupported (HNSW in mongot takes numCandidates only); target-recall: unsupported (manifest absent)"
+   "notes": "candidates sets numCandidates (at least the limit, at most 10000), timeout sets maxTimeMS. All other parameters are accepted and have no effect."
   },
   {
    "construct": "RecommendSearch.output",

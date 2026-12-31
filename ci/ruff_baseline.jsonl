@@ -12,7 +12,6 @@
 {"rule": "F541", "path": "builders/tests/test_roundtrip.py", "line_text": "assert path.read_text(encoding=\"utf-8\") == expected, f\"regenerate: python builders/tests/regen_examples.py\""}
 {"rule": "ARG001", "path": "ci/lint_scripts.py", "line_text": "def lint_text(rel: str, data: bytes, root: Path, sources: dict, lf_patterns: list[str], file_path: Path | None,"}
 {"rule": "B007", "path": "ci/lint_scripts.py", "line_text": "for cmd, depth in self.commands:"}
-{"rule": "B007", "path": "coverage-site/tools/build_site.py", "line_text": "for number, heading, names in areas:"}
 {"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/chroma/python/vecdsl_chroma_runtime.py", "line_text": "def check_limits(client: Any, limits: dict[str, Any], record: dict[str, Any]) -> None:"}
 {"rule": "ARG001", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/chroma/python/vecdsl_chroma_runtime.py", "line_text": "def read_records(client: Client, location: str) -> list[dict[str, Any]]:"}
 {"rule": "B007", "path": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/chroma/python/vecdsl_chroma_runtime.py", "line_text": "for index, rid in enumerate(page[\"ids\"]):"}

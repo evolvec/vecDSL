@@ -1,7 +1,7 @@
 {
  "vendor": "oracledb",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/oracledb/COVERAGE.md",
- "sourceSha256": "c1f9a0eff82238aea6b516a6661a6727cd19f4397748556ad07ca2038b280502",
+ "sourceSha256": "1eddca95c2f099305aea1acbea79a2123070d22ba0f6e47baa1b4458ebc98873",
  "rows": 456,
  "constructs": [
   {
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: TO_VECTOR(:n, dim, format) of a JSON array; sparse_vector: TO_VECTOR of [dims, [indexes from 0], [values]] (0-based on the server, 2026-11-15); id: the stored vector (scalar subquery) ...",
+   "reason": "The vector leg takes vector or id, and sparse_vector on a sparse field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, multi_vector and image.",
    "calls": {
     "python": "`TO_VECTOR(:n, dim, format)`",
     "typescript": "`TO_VECTOR(:n, dim, format)`",
@@ -3572,7 +3572,7 @@
    },
    "reference": "R24 https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/from_vector.html; R25 https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/to_vector.html; R1 https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/sparse-vectors.html",
    "test": "OracledbGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: TO_VECTOR(:n, dim, format) of a JSON array; sparse_vector: TO_VECTOR of [dims, [indexes from 0], [values]] (0-based on the server, 2026-11-15); id: the stored vector (scalar subquery); text and image: unsupported (no models); multi_vector: not generated in 2.0 (FETCH ... PARTITIONS BY), query with one vector"
+   "notes": "The vector leg takes vector or id, and sparse_vector on a sparse field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, multi_vector and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: TO_VECTOR(:n, dim, format) of a JSON array; sparse_vector: TO_VECTOR of [dims, [indexes from 0], [values]] (0-based on the server, 2026-11-15); id: the stored vector (scalar subquery) ...",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
-    "python": "`TO_VECTOR(:n, dim, format)`",
-    "typescript": "`TO_VECTOR(:n, dim, format)`",
-    "java": "`TO_VECTOR(:n, dim, format)`"
+    "python": "`rt.text_query(client, text=...)`",
+    "typescript": "`rt.textQuery(client, {text: ...})`",
+    "java": "`textQuery(client, args(\"text\", ...))`"
    },
-   "reference": "R24 https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/from_vector.html; R25 https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/to_vector.html; R1 https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/sparse-vectors.html",
+   "reference": "R13 https://docs.oracle.com/en/database/oracle/oracle-database/26/ccref/score.html; https://docs.oracle.com/en/database/oracle/oracle-database/26/ccref/contains.html; R14 https://docs.oracle.com/en/database/oracle/oracle-database/26/ccref/create-index.html; R12 https://docs.oracle.com/en/database/oracle/oracle-database/26/ccref/escape-characters.html",
    "test": "OracledbGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: TO_VECTOR(:n, dim, format) of a JSON array; sparse_vector: TO_VECTOR of [dims, [indexes from 0], [values]] (0-based on the server, 2026-11-15); id: the stored vector (scalar subquery); text and image: unsupported (no models); multi_vector: not generated in 2.0 (FETCH ... PARTITIONS BY), query with one vector"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",

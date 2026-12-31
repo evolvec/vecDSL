@@ -1,7 +1,7 @@
 {
  "vendor": "weaviate",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/weaviate/COVERAGE.md",
- "sourceSha256": "79f31d4bbcbfac2e188efce0f7204f1cc750f9cbb381e86e975cce64c17f15a6",
+ "sourceSha256": "cd87af7b9efc8fbbd729f7e903662e69e4fead429f0271cd91a72fc298a25467",
  "rows": 456,
  "constructs": [
   {
@@ -3037,7 +3037,7 @@
    "rule": "GenerativeSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector and id inputs; text with a vectorizer (`near_text`); sparse, multi-vector and image inputs: unsupported",
+   "reason": "Takes vector or id, and text when the vector field has a model. Text together with mmr or boost is refused. The inputs sparse_vector, multi_vector and image are refused.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -3045,7 +3045,7 @@
    },
    "reference": "https://docs.weaviate.io/weaviate/search/similarity",
    "test": "WeaviateCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "vector and id inputs; text with a vectorizer (`near_text`); sparse, multi-vector and image inputs: unsupported"
+   "notes": "Takes vector or id, and text when the vector field has a model. Text together with mmr or boost is refused. The inputs sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "GenerativeSearch.vectorField",
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector and id inputs; text with a vectorizer (`near_text`); sparse, multi-vector and image inputs: unsupported",
+   "reason": "The vector leg takes vector or id; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, sparse_vector, multi_vector and image.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://docs.weaviate.io/weaviate/search/similarity",
    "test": "WeaviateCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "vector and id inputs; text with a vectorizer (`near_text`); sparse, multi-vector and image inputs: unsupported"
+   "notes": "The vector leg takes vector or id; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, sparse_vector, multi_vector and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector and id inputs; text with a vectorizer (`near_text`); sparse, multi-vector and image inputs: unsupported",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
     "python": "",
     "typescript": "",
     "java": ""
    },
-   "reference": "https://docs.weaviate.io/weaviate/search/similarity",
+   "reference": "https://docs.weaviate.io/weaviate/search/bm25",
    "test": "WeaviateCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "vector and id inputs; text with a vectorizer (`near_text`); sparse, multi-vector and image inputs: unsupported"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",
@@ -4805,7 +4805,7 @@
    "rule": "KeywordSearch",
    "status": "concealed",
    "pending": "none",
-   "reason": "target-recall and candidates: unsupported; probes, scan-budget, timeout, oversampling, rescore, filter-strategy, exhaustive: hints without effect on results, listed as ignored",
+   "reason": "target-recall, candidates and exhaustive are refused. probes, scan-budget, timeout, oversampling, rescore and filter-strategy have no effect on the result and are listed as ignored.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -4813,7 +4813,7 @@
    },
    "reference": "https://docs.weaviate.io/weaviate/config-refs/indexing/vector-index",
    "test": "WeaviateCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "target-recall and candidates: unsupported; probes, scan-budget, timeout, oversampling, rescore, filter-strategy, exhaustive: hints without effect on results, listed as ignored"
+   "notes": "target-recall, candidates and exhaustive are refused. probes, scan-budget, timeout, oversampling, rescore and filter-strategy have no effect on the result and are listed as ignored."
   },
   {
    "construct": "KeywordSearch.output",
@@ -5553,7 +5553,7 @@
    "rule": "RecommendSearch",
    "status": "concealed",
    "pending": "none",
-   "reason": "target-recall and candidates: unsupported; probes, scan-budget, timeout, oversampling, rescore, filter-strategy, exhaustive: hints without effect on results, listed as ignored",
+   "reason": "target-recall, candidates and exhaustive are refused. probes, scan-budget, timeout, oversampling, rescore and filter-strategy have no effect on the result and are listed as ignored.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -5561,7 +5561,7 @@
    },
    "reference": "https://docs.weaviate.io/weaviate/config-refs/indexing/vector-index",
    "test": "WeaviateCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "target-recall and candidates: unsupported; probes, scan-budget, timeout, oversampling, rescore, filter-strategy, exhaustive: hints without effect on results, listed as ignored"
+   "notes": "target-recall, candidates and exhaustive are refused. probes, scan-budget, timeout, oversampling, rescore and filter-strategy have no effect on the result and are listed as ignored."
   },
   {
    "construct": "RecommendSearch.output",
@@ -7219,7 +7219,7 @@
    "rule": "VectorSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector and id inputs; text with a vectorizer (`near_text`); sparse, multi-vector and image inputs: unsupported",
+   "reason": "Takes vector or id. Text is refused, also when the field has a model. The inputs sparse_vector, multi_vector and image are refused.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -7227,7 +7227,7 @@
    },
    "reference": "https://docs.weaviate.io/weaviate/search/similarity",
    "test": "WeaviateCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "vector and id inputs; text with a vectorizer (`near_text`); sparse, multi-vector and image inputs: unsupported"
+   "notes": "Takes vector or id. Text is refused, also when the field has a model. The inputs sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "VectorSearch.vectorField",
@@ -7678,7 +7678,7 @@
    "rule": "VectorSearch",
    "status": "concealed",
    "pending": "none",
-   "reason": "target-recall and candidates: unsupported; probes, scan-budget, timeout, oversampling, rescore, filter-strategy, exhaustive: hints without effect on results, listed as ignored",
+   "reason": "target-recall, candidates and exhaustive are refused. probes, scan-budget, timeout, oversampling, rescore and filter-strategy have no effect on the result and are listed as ignored.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -7686,7 +7686,7 @@
    },
    "reference": "https://docs.weaviate.io/weaviate/config-refs/indexing/vector-index",
    "test": "WeaviateCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "target-recall and candidates: unsupported; probes, scan-budget, timeout, oversampling, rescore, filter-strategy, exhaustive: hints without effect on results, listed as ignored"
+   "notes": "target-recall, candidates and exhaustive are refused. probes, scan-budget, timeout, oversampling, rescore and filter-strategy have no effect on the result and are listed as ignored."
   },
   {
    "construct": "VectorSearch.prefetches",

@@ -65,4 +65,6 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python .github/governance/repo_check.py main-guard --event "$GITHUB_EVENT_PATH"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python .github/governance/repo_check.py main-guard --event "$GITHUB_EVENT_PATH"

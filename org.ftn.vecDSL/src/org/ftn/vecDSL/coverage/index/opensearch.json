@@ -1,7 +1,7 @@
 {
  "vendor": "opensearch",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/opensearch/COVERAGE.md",
- "sourceSha256": "5e0b3b4f5e07dcb851450791f293b5e38dec5ac5ceea21dde8db393a0d4f527a",
+ "sourceSha256": "c9508286fb34a0bb7703db386e0d3a44238e36444ebd810e96fcab23d6078513",
  "rows": 456,
  "constructs": [
   {
@@ -2561,7 +2561,7 @@
    "rule": "DistanceMatrix",
    "status": "native",
    "pending": "none",
-   "reason": "the searched knn_vector or rank_features field; several vector fields per index",
+   "reason": "The searched knn_vector field; an index can have several vector fields. A sparse field is refused.",
    "calls": {
     "python": "`field=\"<vector field>\"`",
     "typescript": "`field: \"<vector field>\"`",
@@ -2569,7 +2569,7 @@
    },
    "reference": "https://docs.opensearch.org/3.9/mappings/supported-field-types/knn-vector/; https://github.com/opensearch-project/k-NN/blob/3.9.0.0/src/main/java/org/opensearch/knn/index/mapper/KNNVectorFieldMapper.java",
    "test": "OpenSearchCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "the searched knn_vector or rank_features field; several vector fields per index"
+   "notes": "The searched knn_vector field; an index can have several vector fields. A sparse field is refused."
   },
   {
    "construct": "DistanceMatrix.sampleSize",
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: the vector of the knn query (binary vectors as signed bytes); sparse_vector: a neural_sparse query with query_tokens ...",
+   "reason": "The vector leg takes vector, or sparse_vector on a sparse field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses id, text, multi_vector and image.",
    "calls": {
     "python": "`\"vector\": <vector>`",
     "typescript": "`vector: <vector>`",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://docs.opensearch.org/3.9/query-dsl/specialized/k-nn/ (vector, k, filter, method_parameters, rescore); https://docs.opensearch.org/3.9/vector-search/ai-search/neural-sparse-with-raw-vectors/; https://github.com/opensearch-project/neural-search/blob/3.9.0.0/src/main/java/org/opensearch/neuralsearch/query/NeuralSparseQueryBuilder.java (rank_features, FeatureField.newLinearQuery)",
    "test": "OpenSearchGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: the vector of the knn query (binary vectors as signed bytes); sparse_vector: a neural_sparse query with query_tokens; id: the stored vector put into the knn query or the knn_score params (runtime); text and image: unsupported (no models); multi_vector: unsupported"
+   "notes": "The vector leg takes vector, or sparse_vector on a sparse field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses id, text, multi_vector and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: the vector of the knn query (binary vectors as signed bytes); sparse_vector: a neural_sparse query with query_tokens ...",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
-    "python": "`\"vector\": <vector>`",
-    "typescript": "`vector: <vector>`",
-    "java": "`\"vector\", <vector>`"
+    "python": "`\"query\": <text>`",
+    "typescript": "`query: <text>`",
+    "java": "`\"query\", <text>`"
    },
-   "reference": "https://docs.opensearch.org/3.9/query-dsl/specialized/k-nn/ (vector, k, filter, method_parameters, rescore); https://docs.opensearch.org/3.9/vector-search/ai-search/neural-sparse-with-raw-vectors/; https://github.com/opensearch-project/neural-search/blob/3.9.0.0/src/main/java/org/opensearch/neuralsearch/query/NeuralSparseQueryBuilder.java (rank_features, FeatureField.newLinearQuery)",
+   "reference": "https://github.com/opensearch-project/opensearch-api-specification/blob/2265a43e93a03e5cf216bdc82979cef089995c0a/spec/namespaces/_core.yaml (search)",
    "test": "OpenSearchGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: the vector of the knn query (binary vectors as signed bytes); sparse_vector: a neural_sparse query with query_tokens; id: the stored vector put into the knn query or the knn_score params (runtime); text and image: unsupported (no models); multi_vector: unsupported"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",
@@ -5196,7 +5196,7 @@
    "rule": "RecommendSearch",
    "status": "native",
    "pending": "none",
-   "reason": "the searched knn_vector or rank_features field; several vector fields per index",
+   "reason": "The searched knn_vector field; an index can have several vector fields. A sparse field is refused.",
    "calls": {
     "python": "`\"field\": \"<vector field>\"`",
     "typescript": "`field: \"<vector field>\"`",
@@ -5204,7 +5204,7 @@
    },
    "reference": "https://docs.opensearch.org/3.9/mappings/supported-field-types/knn-vector/; https://github.com/opensearch-project/k-NN/blob/3.9.0.0/src/main/java/org/opensearch/knn/index/mapper/KNNVectorFieldMapper.java",
    "test": "OpenSearchCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "the searched knn_vector or rank_features field; several vector fields per index"
+   "notes": "The searched knn_vector field; an index can have several vector fields. A sparse field is refused."
   },
   {
    "construct": "RecommendSearch.offset",
@@ -5553,7 +5553,7 @@
    "rule": "RecommendSearch",
    "status": "native",
    "pending": "none",
-   "reason": "candidates: method_parameters.ef_search (at least k); oversampling: rescore.oversample_factor; rescore: rescore true; timeout: the search timeout ...",
+   "reason": "candidates sets ef_search (at least k), oversampling and rescore set rescore. timeout, exhaustive and filter-strategy have no effect. probes, scan-budget and target-recall are refused.",
    "calls": {
     "python": "`\"method_parameters\": {\"ef_search\": <candidates>}`",
     "typescript": "`method_parameters: {ef_search: <candidates>}`",
@@ -5561,7 +5561,7 @@
    },
    "reference": "https://github.com/opensearch-project/opensearch-api-specification/blob/2265a43e93a03e5cf216bdc82979cef089995c0a/spec/namespaces/_core.yaml (search); https://docs.opensearch.org/3.9/query-dsl/specialized/k-nn/ (vector, k, filter, method_parameters, rescore)",
    "test": "OpenSearchCoverageTest#generatesConstructsOutsideTheRunnableSample",
-   "notes": "candidates: method_parameters.ef_search (at least k); oversampling: rescore.oversample_factor; rescore: rescore true; timeout: the search timeout; filter-strategy post_filter: post_filter, pre_filter and exhaustive: the exact knn_score search; probes: unsupported (ivf needs a trained model); scan-budget: unsupported; target-recall: unsupported (manifest absent)"
+   "notes": "candidates sets ef_search (at least k), oversampling and rescore set rescore. timeout, exhaustive and filter-strategy have no effect. probes, scan-budget and target-recall are refused."
   },
   {
    "construct": "RecommendSearch.output",

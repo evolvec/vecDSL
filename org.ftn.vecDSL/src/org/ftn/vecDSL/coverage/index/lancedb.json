@@ -1,7 +1,7 @@
 {
  "vendor": "lancedb",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/lancedb/COVERAGE.md",
- "sourceSha256": "218d4e1845454c16a3294b26177c708038cdceedf451a96bee035da995f83dcc",
+ "sourceSha256": "4b6f86c975ff844ee02207f49caebc2892288c1fa97ed96894519a08cd39ecb4",
  "rows": 456,
  "constructs": [
   {
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector, multi_vector, id (the stored vector), text for keyword search; text for vectors, sparse and image: unsupported",
+   "reason": "The vector leg takes vector, id, or multi_vector on a multivector field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, sparse_vector and image.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://github.com/lancedb/lancedb/blob/v0.41.0/python/python/lancedb/table.py",
    "test": "LancedbGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector, multi_vector, id (the stored vector), text for keyword search; text for vectors, sparse and image: unsupported"
+   "notes": "The vector leg takes vector, id, or multi_vector on a multivector field; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, sparse_vector and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -3989,7 +3989,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "probes nprobes, candidates ef, oversampling and rescore refine_factor, exhaustive bypass_vector_index, filter-strategy prefilter; target-recall, scan-budget and iterative: unsupported",
+   "reason": "Write the parameters in the params of a vector leg. Here timeout is listed as ignored, the others have no effect, and target-recall is refused.",
    "calls": {
     "python": "",
     "typescript": "",
@@ -3997,7 +3997,7 @@
    },
    "reference": "https://github.com/lancedb/lancedb/blob/v0.41.0/python/python/lancedb/table.py (nprobes, ef, refine_factor, bypass_vector_index, where prefilter)",
    "test": "LancedbCoverageTest#generatesTheFullSampleInEveryLanguage",
-   "notes": "probes nprobes, candidates ef, oversampling and rescore refine_factor, exhaustive bypass_vector_index, filter-strategy prefilter; target-recall, scan-budget and iterative: unsupported"
+   "notes": "Write the parameters in the params of a vector leg. Here timeout is listed as ignored, the others have no effect, and target-recall is refused."
   },
   {
    "construct": "HybridSearch.legs",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector, multi_vector, id (the stored vector), text for keyword search; text for vectors, sparse and image: unsupported",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
     "python": "",
     "typescript": "",
     "java": ""
    },
-   "reference": "https://github.com/lancedb/lancedb/blob/v0.41.0/python/python/lancedb/table.py",
+   "reference": "https://github.com/lance-format/lance/blob/v14.0.2/docs/src/format/index/scalar/fts.md (match, phrase, boolean, multi_match, boost; contains_tokens; BM25); https://github.com/lancedb/lancedb/blob/v0.41.0/python/python/lancedb/table.py",
    "test": "LancedbGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector, multi_vector, id (the stored vector), text for keyword search; text for vectors, sparse and image: unsupported"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",

@@ -197,8 +197,22 @@ def review_gate(base: str, head: str, body: str) -> int:
 
 # --- main guard ----------------------------------------------------------------------------------------------------
 
-def main_guard(event: dict, parents: dict[str, int]) -> int:
+def merged_pull_requests(repo: str, sha: str) -> int | None:
+    """How many merged pull requests GitHub associates with the commit, or None when GitHub cannot be asked."""
+    try:
+        out = subprocess.run(["gh", "api", f"repos/{repo}/commits/{sha}/pulls", "--jq",
+                              "[.[] | select(.merged_at != null)] | length"],
+                             capture_output=True, text=True, check=True, timeout=60).stdout.strip()
+        return int(out)
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return None
+
+
+def main_guard(event: dict, parents: dict[str, int], merged: dict[str, int | None] | None = None) -> int:
+    """A commit on main came from a merged pull request: GitHub says so for the commit (a rebase merge rewrites the
+    commits with the merging user as committer), or GitHub itself is the committer (a squash merge)."""
     errs = []
+    merged = merged or {}
     if event.get("forced"):
         errs.append(f"forced push: {event.get('before', '')[:7]} was replaced by {event.get('after', '')[:7]}")
     for c in event.get("commits", []):
@@ -206,7 +220,7 @@ def main_guard(event: dict, parents: dict[str, int]) -> int:
         if parents.get(c.get("id", ""), 1) > 1:
             errs.append(f"{sha}: a merge commit (main keeps a linear history)")
         committer = (c.get("committer") or {}).get("email", "")
-        if committer != GITHUB_COMMITTER:
+        if committer != GITHUB_COMMITTER and not merged.get(c.get("id", "")):
             errs.append(f"{sha}: pushed directly by {committer or 'unknown'}, not merged from a pull request")
     for e in errs:
         print(f"main-guard: {e}")
@@ -231,12 +245,15 @@ def main(argv=None) -> int:
         return review_gate(a.base, a.head, a.body_file.read_text(encoding="utf-8") if a.body_file.is_file() else "")
     ev = json.loads(a.event.read_text(encoding="utf-8"))
     parents = {}
+    merged = {}
+    repo = (ev.get("repository") or {}).get("full_name", "")
     for c in ev.get("commits", []):
         try:
             parents[c["id"]] = len(git("rev-list", "--parents", "-n", "1", c["id"]).split()) - 1
         except subprocess.CalledProcessError:
             parents[c["id"]] = 1
-    return main_guard(ev, parents)
+        merged[c["id"]] = merged_pull_requests(repo, c["id"]) if repo else None
+    return main_guard(ev, parents, merged)
 
 
 if __name__ == "__main__":

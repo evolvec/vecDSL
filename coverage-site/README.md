@@ -1,66 +1,93 @@
 # vecDSL Capability Matrix
 
-A static site generated from the coverage matrices of the 14 targets. `tools/build_site.py` writes it into `site/`;
-`tools/check_agreement.py` compares it with `vecdsl coverage`. Python 3.10 or later, standard library only, both clean
-under `python -I`. Run from the repository root:
+The site <https://evolvec.github.io/vecDSL/>: what each of the 14 engines does with every construct of the language. It is
+static and generated from the coverage matrices. The scripts need Python 3.10 or later and nothing else. Run them from the
+repository root:
 
 ```
-python3 -I coverage-site/tools/build_site.py                 # writes coverage-site/site/ (SITE_FILES of ci/expected.env files)
+python3 -I coverage-site/tools/code_index.py -- java -jar vecdsl-cli/target/vecdsl-cli.jar   # the code examples, about 2 minutes
+python3 -I coverage-site/tools/build_site.py                 # writes coverage-site/site/
 python3 -I coverage-site/tools/build_site.py --check         # exit 1 when an input changed after the build
 python3 -I coverage-site/tools/check_agreement.py -- java -jar vecdsl-cli/target/vecdsl-cli.jar
+python3 -I coverage-site/tools/test_site.py                  # the tests of these scripts
+python3 -m http.server -d coverage-site/site                 # then open http://localhost:8000
 ```
 
-Open `coverage-site/site/index.html`. The public copy is <https://evolvec.github.io/vecDSL/>; the workflow `pages.yml`
-publishes it with each release, or when it is started by hand. The site is not committed: it changes with every matrix
-change, so CI builds it (job `site`) and uploads it, and the `coverage-index` job builds it into its work folder so that
-a broken input fails early.
+`code_index.py` is optional: without it the site says that it has no code examples. The site is not committed. CI builds and
+checks it (job `site`), and the workflow `pages.yml` publishes it with each release, or when it is started by hand.
 
-## Inputs
+## Files
+
+| here | what it is |
+|---|---|
+| `app/` | the application: `index.html` (a template), `site.css`, which every page uses, and `site.js` |
+| `fonts/` | Inter and JetBrains Mono, Latin subset, with their licenses (SIL Open Font License 1.1) |
+| `examples/` | short statements for clauses that the samples do not write, for the code examples |
+| `descriptions.json` | what each construct does, in one or two sentences: `constructs` for one construct, `features` for a clause that many statements have; `words` are the everyday words that find a construct in the search (`*.filter` is the clause of every statement). The build stops when a construct has no description or a name is unknown |
+| `start.json` | what the panel "Try this engine" says beyond the generated files, for the engines that need it |
+| `releases/<tag>.json` | the matrix of each release, for the version switch and the list of changes |
+| `tools/` | the scripts above |
+| `code/`, `site/` | written by the scripts, not committed |
+
+The fonts are part of the site so that it looks the same on every system and requests nothing from another host. There is no
+framework and no build step for the script.
+
+## What is in the site
+
+| file | content |
+|---|---|
+| `index.html`, `site.js` | the application. The matrix is embedded in the page: one character per cell, the status (0 native, 1 concealed, 2 unsupported, 3 not applicable) plus 4 when a part of the construct is not generated yet, or plus 8 when the construct is not generated yet, as a hexadecimal digit |
+| `data/<version>/<engine>.json` | the reason, notes, calls, reference and test of every cell, as HTML fragments; loaded when a panel opens. A call that the table shortens with "same" is written out |
+| `data/<version>/<engine>.code.json` | the code examples; loaded with them |
+| `data/<tag>/matrix.json` | the matrix of a release |
+| `generated/` | the program generated for each sample, and for `examples/` on each engine, one page per host language |
+| `vendors/`, `constructs/`, `samples/`, `about.html` | plain pages that work without JavaScript |
+| `badges/` | one SVG per engine with its counts, and `ci.svg` with the CI run given by `--ci-run` |
+| `manifest.json` | the date, the options and the SHA-256 of every input and output, which `--check` compares |
+
+## Where the data comes from
 
 | input | used for |
 |---|---|
-| `org.ftn.vecDSL/src/org/ftn/vecDSL/coverage/index/<vendor>.json` | every row: construct, EClass, feature, rule, status, pending, reason, calls, reference, test, notes, and the source's SHA-256 |
-| `generator/VecDSLOutputConfigurationProvider.java` | the vendors and their order (`VENDORS`), as `vecdsl coverage` lists them |
-| `model/generated/VecDSL.ecore`, `VecDSL.xtext` | the area of each construct |
-| `generator/<vendor>/COVERAGE.md` | checked against the index's SHA-256; its header paragraphs (versions, status definitions) on the vendor page; the `Tier: <n>` line of the header, when there is one |
-| `org.ftn.vecDSL.tests/samples/<vendor>_*.vecDSL` | the sample pages |
-| `coverage-site/style.css`, `tools/build_site.py` | the stylesheet, and the script itself (a changed script makes the site stale) |
+| `org.ftn.vecDSL/src/org/ftn/vecDSL/coverage/index/<engine>.json` | every cell |
+| `generator/VecDSLOutputConfigurationProvider.java` | the engines and their order |
+| `model/generated/VecDSL.ecore`, `VecDSL.xtext` | the area of a construct: the numbered section of the grammar that defines its statement or root class |
+| `generator/<engine>/COVERAGE.md` | the versions and definitions on the engine's page, and its tier; the build stops when the file is newer than its index |
+| `org.ftn.vecDSL.tests/samples/<engine>_*.vecDSL` | the sample pages and the code examples |
 
-The input paths are constants at the top of `build_site.py`.
+A code example is the shortest statement of the engine's samples that uses the construct, with the Python, TypeScript and
+Java method generated for it. Where the samples of the engine do not use it, the statement comes from `examples/`, then from
+the sample of another engine, generated for this one; statements that the engine refuses are left out. Code that uses the runtime module, the file that vecDSL writes beside a program, is shown with the import line
+of the module; the header of the generated program says what the module calls the engine with. To fill a gap, add a
+statement to `examples/clauses.vecDSL`. `vecdsl serve` names the constructs of each statement.
 
-## What the pages show
+The commands of "Try this engine" run `<engine>_demo.vecDSL`. The variables come from its generated `docker-compose.yml`.
 
-- **Areas.** Constructs are grouped by the grammar section of their class: the supertype chain of the EClass in
-  VecDSL.ecore ends at an alternative of `Method` or at a root class, and that class's rule sits under a numbered
-  section comment of VecDSL.xtext: 2 "Schema definition statements (DDL)", 3 "Data manipulation statements (DML)",
-  4 "Operational statements", 5 "Query statements", 9 "Structural concepts", 17 "Extension mechanism". Feature rows
-  (`VectorSearch.highlighted`) follow their class row. A construct whose class has no grammar section stops the build.
-- **Statuses.** Each COVERAGE.md defines the four statuses (native, concealed, unsupported, not-applicable) in its
-  header; the about page quotes the first vendor's and each vendor page shows its own. A row whose generation is pending
-  (`pending: construct` in the index, "generation pending" or "no mapping yet" in the notes) is counted under pending
-  and not under its status, as `vecdsl coverage` counts it; `pending: part` keeps its status and is only marked.
-- **Cells.** N, C, U and "-" for not-applicable, `*` for a pending construct, `+` for a pending part; each cell has the
-  full status as its title and links to the row on the vendor page. The letter carries the meaning and the color is a
-  second signal, so the matrix reads in black and white.
-- **Tiers.** Tier 1: the generated code is checked in CI against a local instance of the system. Tier 2: it is verified
-  against the system at release time. Tier 3: the system is specified (coverage matrix and validation only). A system
-  whose COVERAGE.md has no `Tier:` line shows none; the vendor page names the line the tier came from.
-- **Provenance.** The index page lists each COVERAGE.md with the SHA-256 the index recorded; the build recomputes that
-  hash and stops when the matrix changed after `coverage_index.py` ran. Every page shows the generation date.
-  `manifest.json` records the date, the options, and the SHA-256 of every input and every written file.
-- **Badges.** `badges/<vendor>.svg` shows the vendor (and its tier when assigned) and the five counts. With
-  `--ci-run TEXT` (the CI job passes "passing, run N, date") a third segment shows the run, and `badges/ci.svg` shows
-  that run or "not run in CI".
-- **Links.** The link text of a reference is the host and the last path segment; the link itself is the full URL. Notes
-  are shown on the vendor page only where they say more than the reason.
-- **No JavaScript.** Static HTML and one stylesheet, readable in any browser, in a text browser and when saved. Printing
-  uses A4 (the matrix and the vendor pages in landscape), with repeated table headers and the status colors kept.
+## Search
 
-## Checks
+The search looks at the names and the everyday words, then at the descriptions. When nothing matches, it proposes the known
+words with the fewest typing mistakes and shows the result of the first one. The name of an engine leads to that engine. Constructs whose own
+name is what was typed, or has it, come first, under "Best match".
 
-`--check` compares content, not file times, because a git checkout does not keep modification times. It recomputes the
-SHA-256 of every input and fails when one differs from the manifest, when an input was added or removed, or when a
-written file is missing or was edited. It writes nothing.
+## Links to a view
 
-`check_agreement.py` reads the `data-vendor`, `data-status` and `data-cell` attributes of every count and matrix cell
-and compares them with the summary and the five `--status` listings of the CLI.
+The hash of the address holds the view. Other tools can link to constructs, for example
+`https://evolvec.github.io/vecDSL/#engines=chroma&constructs=VectorSearch.exact,HybridSearch.fusion`. The parameters are
+described on the [About page](https://evolvec.github.io/vecDSL/about.html). Names that the site does not know are ignored and
+counted in the toolbar.
+
+## A new release
+
+Before the tag, record its matrix and commit the file:
+
+```
+python3 -I coverage-site/tools/build_site.py --snapshot v2.1.0
+```
+
+The site then calls itself v2.1.0 and lists the changes since the release before. When a coverage index or a sample changes
+after the newest release, the site calls itself `main` and lists the changes since that release.
+
+## Agreement with the command line
+
+`check_agreement.py` compares the embedded matrix, every row and count of the engine pages (`data-vendor`, `data-construct`,
+`data-cell`, `data-status`) and every badge with what `vecdsl coverage` prints.

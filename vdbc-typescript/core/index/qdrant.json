@@ -1,7 +1,7 @@
 {
  "vendor": "qdrant",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/qdrant/COVERAGE.md",
- "sourceSha256": "95de5ec9160a9412fc2c1f1f8d4ece4a6802cbc5eec5b51e3305e3223c201d44",
+ "sourceSha256": "5a98c07e8c32035f9cc70c0b1f3ce45bda41915a07f0e70a662f3fee81df3b12",
  "rows": 456,
  "constructs": [
   {
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector, sparse and multi-vector inputs; id: the stored vector looked up first; text: unsupported (Cloud Inference)",
+   "reason": "The vector leg takes vector, id, sparse_vector or multi_vector; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text and image.",
    "calls": {
     "python": "`vector=[...]`",
     "typescript": "`vector: [...]`",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://github.com/qdrant/qdrant/blob/v1.20.0/docs/redoc/master/openapi.json (VectorInput)",
    "test": "QdrantGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector, sparse and multi-vector inputs; id: the stored vector looked up first; text: unsupported (Cloud Inference)"
+   "notes": "The vector leg takes vector, id, sparse_vector or multi_vector; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector, sparse and multi-vector inputs; id: the stored vector looked up first; text: unsupported (Cloud Inference)",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
     "python": "`query=\"...\"`",
     "typescript": "`query: \"...\"`",
     "java": "`\"query\", \"...\"`"
    },
-   "reference": "https://github.com/qdrant/qdrant/blob/v1.20.0/docs/redoc/master/openapi.json (VectorInput)",
+   "reference": "https://github.com/qdrant/qdrant/blob/v1.20.0/docs/redoc/master/openapi.json (query_points with a BM25 text query)",
    "test": "QdrantGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector, sparse and multi-vector inputs; id: the stored vector looked up first; text: unsupported (Cloud Inference)"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",
