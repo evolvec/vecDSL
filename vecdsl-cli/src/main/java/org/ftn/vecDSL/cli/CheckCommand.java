@@ -11,10 +11,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 
 import org.eclipse.xtext.diagnostics.Severity;
 import org.eclipse.xtext.resource.XtextResource;
 import org.eclipse.xtext.validation.Issue;
+import org.ftn.vecDSL.coverage.CapabilityMatrix;
+import org.ftn.vecDSL.editor.CoverageCheck;
 import org.ftn.vecDSL.generator.VecDSLOutputConfigurationProvider;
 import org.ftn.vecDSL.ir.Json;
 import org.ftn.vecDSL.ir.VecDSLIr;
@@ -22,7 +25,8 @@ import org.ftn.vecDSL.vecDSL.Script;
 
 /**
  * {@code vecdsl check}: parse and validate programs. Prints {@code file:line:column: severity code message} for every
- * issue, the editor's coverage warnings included; {@code --json} prints the diagnostics document of
+ * issue, the editor's coverage warnings included, then for each engine that refuses a construct a link to these constructs
+ * in the Capability Matrix; {@code --json} prints the diagnostics document of
  * spec/conformance/&lt;name&gt;/diagnostics.json (errors only, as {@link VecDSLIr#diagnostics} writes it). With
  * {@code --target} the findings of each target ({@link TargetFindings}) take the place of the coverage warnings of the
  * targets line, and {@code --json} prints every finding with its severity.
@@ -94,6 +98,7 @@ final class CheckCommand implements Command {
 			warnings += (int) issues.stream().filter(issue -> issue.getSeverity() == Severity.WARNING).count();
 			if (!json) {
 				issues.forEach(issue -> out.println(line(program, issue)));
+				links(issues).forEach(link -> out.println("see " + link));
 			} else if (folder == null) {
 				out.print(document(issues, programErrors, targets));
 			} else {
@@ -118,6 +123,17 @@ final class CheckCommand implements Command {
 		document.put("targets", targets);
 		document.put("diagnostics", issues.stream().map(Preparation::diagnostic).toList());
 		return Json.write(document);
+	}
+
+	/** One link per engine that does not support a construct of the program, in the order of the issues. */
+	static List<String> links(List<Issue> issues) {
+		Map<String, Set<String>> unsupported = new LinkedHashMap<>();
+		for (Issue issue : issues) {
+			if (CoverageCheck.UNSUPPORTED.equals(issue.getCode())) {
+				unsupported.computeIfAbsent(issue.getData()[0], vendor -> new TreeSet<>()).add(issue.getData()[2]);
+			}
+		}
+		return unsupported.entrySet().stream().map(entry -> CapabilityMatrix.link(entry.getKey(), entry.getValue())).toList();
 	}
 
 	static String line(Path program, Issue issue) {

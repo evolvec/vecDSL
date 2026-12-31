@@ -172,9 +172,14 @@ def page(sums: Path, out: Path) -> int:
             if re.fullmatch(r"vecdsl[\w.]*-[\w.-]+(\.whl|\.tar\.gz)", name):
                 url = html.escape(f"{REPOSITORY}/releases/download/{file.parent.name}/{name}#sha256={digest}")
                 links.append(f'<li><a href="{url}">{html.escape(name)}</a></li>')
-    write(out, '<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Python packages of vecDSL</title></head>\n<body>\n'
+    write(out, '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+          '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Python packages of vecDSL</title>\n'
+          '<link rel="stylesheet" href="site.css">\n</head>\n<body>\n'
+          '<header class="top"><a class="brand" href="index.html">vecDSL<span>Python packages</span></a><nav>'
+          f'<a href="index.html">Capability Matrix</a><a href="{REPOSITORY}#readme">Documentation</a><a href="{REPOSITORY}">GitHub</a>'
+          '</nav></header>\n<main class="page">\n'
           "<h1>Python packages of vecDSL</h1>\n<p>Files of the <a href=\"" + REPOSITORY + "/releases\">releases</a>, in the form that "
-          "<code>pip install --find-links</code> reads.</p>\n<ul>\n" + "\n".join(links) + "\n</ul>\n</body>\n</html>\n")
+          "<code>pip install --find-links</code> reads.</p>\n<ul>\n" + "\n".join(links) + "\n</ul>\n</main>\n</body>\n</html>\n")
     print(f"packages page: {len(links)} files")
     return 0 if links else 1
 

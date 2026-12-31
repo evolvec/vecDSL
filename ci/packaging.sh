@@ -7,8 +7,9 @@
 #   3. twine check of every file, and no BuildBackendWarning about the license in the build logs (PEP 639 metadata)
 #   4. the vecdsl-toolchain platform wheel from build-cli's jar on the job's JDK (jlink with jmods); its tag and its
 #      license expression
-#   5. the install test: a clean venv without JAVA_HOME and without java on the PATH, pip install --find-links dist
-#      "vecdsl[duckdb]" plus the toolchain wheel, then the README tutorial of vdbc-python/core
+#   5. the install test: a clean venv without JAVA_HOME and without java on the PATH, pip install of the
+#      built wheels of the core (with its duckdb extra), the DuckDB driver and the toolchain, then the README tutorial
+#      of vdbc-python/core
 # Needs build-cli's jar, a JDK 21 with jmods (JAVA_HOME or jlink on the PATH) and network access to PyPI.
 # shellcheck source=lib.sh
 source "$(dirname "$0")/lib.sh"

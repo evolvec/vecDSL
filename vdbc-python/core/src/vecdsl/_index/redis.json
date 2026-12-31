@@ -1,7 +1,7 @@
 {
  "vendor": "redis",
  "source": "org.ftn.vecDSL/src/org/ftn/vecDSL/generator/redis/COVERAGE.md",
- "sourceSha256": "7600573a299c0384d188b3c29b0a96c0814b180a6b9b1ff0de9cc094811a3c46",
+ "sourceSha256": "57219e4a9f7791cb2a83612027e83cf8be4a1c074fca15ee02d0501e6bc77164",
  "rows": 456,
  "constructs": [
   {
@@ -3564,7 +3564,7 @@
    "rule": "HybridSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: a blob parameter; id: the stored vector read with JSON.MGET first; text and image: unsupported (no models); sparse_vector and multi_vector: unsupported",
+   "reason": "The vector leg takes vector or id; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, sparse_vector, multi_vector and image.",
    "calls": {
     "python": "`blobs={\"vec\": ...}`",
     "typescript": "`blobs: {\"vec\": ...}`",
@@ -3572,7 +3572,7 @@
    },
    "reference": "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/ (FLAT, HNSW, SVS-VAMANA; TYPE, DIM, DISTANCE_METRIC; KNN and runtime attributes)",
    "test": "RedisGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: a blob parameter; id: the stored vector read with JSON.MGET first; text and image: unsupported (no models); sparse_vector and multi_vector: unsupported"
+   "notes": "The vector leg takes vector or id; the keyword leg takes text. A leg without input takes the shared one. The vector leg refuses text, sparse_vector, multi_vector and image."
   },
   {
    "construct": "HybridSearch.fusion",
@@ -4329,15 +4329,15 @@
    "rule": "KeywordSearch",
    "status": "native",
    "pending": "none",
-   "reason": "vector: a blob parameter; id: the stored vector read with JSON.MGET first; text and image: unsupported (no models); sparse_vector and multi_vector: unsupported",
+   "reason": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused.",
    "calls": {
     "python": "`texts={...}`",
     "typescript": "`texts: {...}`",
     "java": "`\"texts\", {...}`"
    },
-   "reference": "https://redis.io/docs/latest/develop/ai/search-and-query/vectors/ (FLAT, HNSW, SVS-VAMANA; TYPE, DIM, DISTANCE_METRIC; KNN and runtime attributes)",
+   "reference": "https://redis.io/docs/latest/commands/ft-search/; https://github.com/RediSearch/RediSearch/blob/v8.10.1/src/ext/default.c (BM25STD, k1 = 1.2, b = 0.75); https://github.com/RediSearch/RediSearch/blob/v8.10.1/redisearch_rs/headers/query_types.h (DEFAULT_SCORER_NAME BM25STD)",
    "test": "RedisGeneratorTest#generatesEveryHostLanguage",
-   "notes": "vector: a blob parameter; id: the stored vector read with JSON.MGET first; text and image: unsupported (no models); sparse_vector and multi_vector: unsupported"
+   "notes": "Takes text only. The inputs vector, id, sparse_vector, multi_vector and image are refused."
   },
   {
    "construct": "KeywordSearch.textQueryType",

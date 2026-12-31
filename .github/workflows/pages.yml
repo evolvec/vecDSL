@@ -26,6 +26,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: vecdsl-cli/pom.xml
+      - name: The code examples, generated from the sample programs
+        run: |
+          mvn -B -q -f vecdsl-cli/pom.xml package -DskipTests
+          python -I coverage-site/tools/code_index.py --workspace . -- java -jar vecdsl-cli/target/vecdsl-cli.jar
       - run: python -I coverage-site/tools/build_site.py --workspace .
       - run: python -I coverage-site/tools/build_site.py --workspace . --check
       - name: packages.html, from the checksums of every published release
@@ -41,8 +51,10 @@ jobs:
         with:
           path: coverage-site/site
 
+  # A run started on another branch only builds the site, to try a change of it or of this file
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

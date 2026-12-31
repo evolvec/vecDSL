@@ -29,7 +29,10 @@ It warns about everything that the engines in the line `targets [...]` do not su
 ```
 $ vecdsl check --target chroma exact.vecDSL
 exact.vecDSL:27:21: warning vecdsl.coverage.unsupported unsupported on chroma: Chroma searches its HNSW graph and has no exhaustive search option
+see https://evolvec.github.io/vecDSL/#engines=chroma&constructs=VectorSearch.exact
 ```
+
+The link shows the constructs that the engine refuses in the Capability Matrix.
 
 | option | meaning |
 |---|---|

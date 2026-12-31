@@ -1,7 +1,14 @@
 package org.ftn.vecDSL.lsp;
 
+import java.util.List;
+
+import org.eclipse.lsp4j.Diagnostic;
+import org.eclipse.lsp4j.DiagnosticCodeDescription;
 import org.eclipse.lsp4j.InitializeParams;
 import org.eclipse.xtext.ide.server.LanguageServerImpl;
+import org.eclipse.xtext.validation.Issue;
+import org.ftn.vecDSL.coverage.CapabilityMatrix;
+import org.ftn.vecDSL.editor.CoverageCheck;
 
 /**
  * Xtext's LanguageServerImpl, started also when the client names no root. Xtext 2.42.0 reads
@@ -17,5 +24,16 @@ public class VecDSLLanguageServer extends LanguageServerImpl {
 	protected boolean clientSupportsWorkspaceFolders() {
 		InitializeParams params = getLanguageServerAccess().getInitializeParams();
 		return super.clientSupportsWorkspaceFolders() || params.getRootUri() == null && params.getRootPath() == null;
+	}
+
+	/** The code of a coverage warning links to the construct in the Capability Matrix. */
+	@Override
+	protected Diagnostic toDiagnostic(Issue issue) {
+		Diagnostic diagnostic = super.toDiagnostic(issue);
+		if (CoverageCheck.UNSUPPORTED.equals(issue.getCode())) {
+			diagnostic.setCodeDescription(new DiagnosticCodeDescription(
+					CapabilityMatrix.link(issue.getData()[0], List.of(issue.getData()[2]))));
+		}
+		return diagnostic;
 	}
 }
